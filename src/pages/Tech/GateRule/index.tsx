@@ -263,7 +263,7 @@ export default function TechGateRulePage() {
               rules={[{ required: true, message: '请输入校验字段' }]}
               style={{ width: 180 }}
             >
-              <Input placeholder="sbom_present" maxLength={64} />
+              <Input placeholder="如 sbom_present 或 vuln_score_lt" maxLength={64} />
             </Form.Item>
           </Space>
           <Space size={12} style={{ width: '100%' }} wrap>

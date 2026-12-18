@@ -136,7 +136,7 @@ export default function TechAuditPage() {
 
   return (
     <PageContainer
-      subTitle="写操作审计（复用 ops_oper_log，不新建存储）"
+      subTitle="写操作审计（复用运维操作审计日志，不新建存储）"
       extra={[
         access.canTechExport ? (
           <Button key="export" icon={<Download size={16} />} onClick={() => void onExport()}>
@@ -149,7 +149,7 @@ export default function TechAuditPage() {
         type="info"
         showIcon
         message="审计口径"
-        description="仅检索 resource 以 tech 开头的事件；导出含 UTF-8 BOM，需 tech:export 权限。"
+        description="仅检索对象标识以技术资产前缀开头的事件；导出文件使用 UTF-8 编码，需技术资产导出权限。"
         style={{ marginBottom: 16 }}
       />
 
@@ -216,7 +216,7 @@ export default function TechAuditPage() {
           }}
         />
         <Typography.Text type="secondary" style={{ fontSize: 12 }}>
-          T4 起已覆盖资产、准入、基线、变更、信创、债务、供应链与例外等写操作；仅检索 resource 以 tech 开头的事件。
+          T4 起已覆盖资产、准入、基线、变更、信创、债务、供应链与例外等写操作；仅检索对象标识以技术资产前缀开头的事件。
         </Typography.Text>
       </Card>
     </PageContainer>

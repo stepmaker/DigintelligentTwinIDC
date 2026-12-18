@@ -194,7 +194,7 @@ function XinchuangMatrixTab() {
               return (
                 <Form.Item
                   name="evidenceChecksum"
-                  label="证据校验和 sha256（64 位十六进制）"
+                  label="证据哈希校验和（SHA-256，64 位十六进制）"
                   rules={needsEvidence ? [{ required: true, pattern: /^[0-9a-fA-F]{64}$/, message: '请输入 64 位十六进制' }] : []}
                 >
                   <Input placeholder={needsEvidence ? '必填 64 位 hex' : '可选'} />
@@ -379,7 +379,7 @@ export default function TechXinchuangPage() {
         type="info"
         showIcon
         message="证据口径"
-        description="适配结论必须登记报告编号与 sha256 校验和；缺失时证据无效，机检 T9 判 fail。"
+        description="适配结论必须登记报告编号与哈希校验和；缺失时证据无效，机检 T9 判定不通过。"
         style={{ marginBottom: 16 }}
       />
       <Tabs

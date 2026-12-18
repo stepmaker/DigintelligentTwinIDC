@@ -295,7 +295,7 @@ export default function TechOverviewPage() {
                   type="success"
                   showIcon
                   message="T4 全量版本"
-                  description="T1–T12 机检已全部落地；未通过项按证据给出失败条数与修复建议，严格区分 pass / fail。"
+                  description="T1–T12 机检已全部落地；未通过项按证据给出失败条数与修复建议，严格区分通过 / 不通过。"
                 />
               </Space>
             </Card>

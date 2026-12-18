@@ -1,0 +1,51 @@
+{
+  "timestamp": "2026-11-27T07:18:27.573Z",
+  "tag": "SMOKE-MWYNGLD6",
+  "itop": {
+    "baseUrl": "http://127.0.0.1:8080",
+    "apiUser": "workorder_api",
+    "orgId": "1"
+  },
+  "opsDb": "itop_ops_test",
+  "results": [
+    {
+      "name": "UserRequest 建单与回读",
+      "detail": {
+        "error": "iTop 错误 [code=100]: Error: Query failed to execute: query = R-000010, exception_class = OQLException, exception_message = Expecting an OQL query - found 'BinaryOqlExpression' at 0 in 'R-000010'"
+      },
+      "pass": false,
+      "note": "iTop 错误 [code=100]: Error: Query failed to execute: query = R-000010, exception_class = OQLException, exception_message = Expecting an OQL query - found 'Binary"
+    },
+    {
+      "name": "Incident 建单与回读",
+      "detail": {
+        "error": "iTop 错误 [code=100]: Error: Query failed to execute: query = I-000011, exception_class = OQLException, exception_message = Expecting an OQL query - found 'BinaryOqlExpression' at 0 in 'I-000011'"
+      },
+      "pass": false,
+      "note": "iTop 错误 [code=100]: Error: Query failed to execute: query = I-000011, exception_class = OQLException, exception_message = Expecting an OQL query - found 'Binary"
+    },
+    {
+      "name": "Change 建单与回读",
+      "detail": {
+        "error": "iTop 错误 [code=100]: Error: Query failed to execute: query = C-000012, exception_class = OQLException, exception_message = Expecting an OQL query - found 'BinaryOqlExpression' at 0 in 'C-000012'"
+      },
+      "pass": false,
+      "note": "iTop 错误 [code=100]: Error: Query failed to execute: query = C-000012, exception_class = OQLException, exception_message = Expecting an OQL query - found 'Binary"
+    },
+    {
+      "name": "告警转工单（createTicketForAlert）",
+      "detail": {
+        "alertId": 11004,
+        "ticketId": "R-000013",
+        "ticketClass": "UserRequest",
+        "relCreated": true,
+        "alertUpdated": true,
+        "duplicated": false
+      },
+      "pass": true,
+      "note": "ticket=R-000013"
+    }
+  ],
+  "pass": false,
+  "note": "SLA/流转需 iTop 组织、服务与触发器配置就绪后补测；本报告仅验证 REST 建单、回读与平台告警转单链路。"
+}

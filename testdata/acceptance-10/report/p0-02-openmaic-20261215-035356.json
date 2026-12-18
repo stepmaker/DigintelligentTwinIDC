@@ -1,0 +1,97 @@
+{
+  "host": "http://127.0.0.1:3000",
+  "health": {
+    "success": true,
+    "status": "ok",
+    "version": "0.1.0",
+    "accessCodeConfigured": false,
+    "capabilities": {
+      "webSearch": false,
+      "imageGeneration": false,
+      "videoGeneration": false,
+      "tts": false
+    },
+    "generation": {
+      "parallelSceneConcurrency": 0
+    }
+  },
+  "homepage": {
+    "concurrency": 8,
+    "totalRequests": 120,
+    "success": 120,
+    "errors": 0,
+    "successRate": 100,
+    "wallSeconds": 4.7,
+    "reqPerSec": 25.54,
+    "statusCounts": {
+      "200": 120
+    },
+    "latency": {
+      "count": 120,
+      "min": 79.57,
+      "max": 625.15,
+      "mean": 312.42,
+      "p50": 301.33,
+      "p95": 483.8,
+      "p99": 614.71,
+      "unit": "ms"
+    }
+  },
+  "health_api": {
+    "success": 120,
+    "errors": 0,
+    "successRate": 100,
+    "latency": {
+      "count": 120,
+      "min": 8.03,
+      "max": 74.18,
+      "mean": 37.91,
+      "p50": 30.33,
+      "p95": 65.27,
+      "p99": 73.83,
+      "unit": "ms"
+    }
+  },
+  "recovery": {
+    "recoveryMs": 42.6532,
+    "attempts": 1,
+    "simulated": true
+  },
+  "postgres": {
+    "success": 10,
+    "errors": 0,
+    "latency": {
+      "count": 10,
+      "min": 1045.42,
+      "max": 1178.26,
+      "mean": 1089.92,
+      "p50": 1089.24,
+      "p95": 1178.26,
+      "p99": 1178.26,
+      "unit": "ms"
+    }
+  },
+  "evaluation": {
+    "criteria": {
+      "home_p95_le_3s": {
+        "pass": true,
+        "value": 483.8,
+        "threshold": 3000,
+        "label": "首页 P95 ≤ 3s"
+      },
+      "health_conc8_sr100": {
+        "pass": true,
+        "value": 100,
+        "threshold": 100,
+        "label": "并发 8 health 成功率 100%"
+      },
+      "recovery_le_30s": {
+        "pass": true,
+        "value": 42.6532,
+        "threshold": 30000,
+        "label": "断点恢复 ≤ 30s"
+      }
+    }
+  },
+  "timestamp": "2026-12-15T03:54:13.508Z"
+}

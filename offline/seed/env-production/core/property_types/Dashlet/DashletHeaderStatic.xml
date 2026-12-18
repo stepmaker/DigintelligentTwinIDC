@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<property_type xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="DashletHeaderStatic" xsi:type="Combodo-PropertyType" xsi:noNamespaceSchemaLocation="https://www.combodo.com/itop-schema/3.3">
+  <extends>Dashlet</extends>
+  <definition xsi:type="Combodo-ValueType-PropertyTree">
+    <nodes>
+      <node id="title" xsi:type="Combodo-ValueType-Label">
+        <label>UI:DashletHeaderStatic:Prop-Title</label>
+      </node>
+      <node id="icon" xsi:type="Combodo-ValueType-Icon">
+        <label>UI:DashletHeaderStatic:Prop-Icon</label>
+      </node>
+    </nodes>
+  </definition>
+</property_type>

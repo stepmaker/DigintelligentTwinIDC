@@ -1,0 +1,70 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+**/node_modules
+# roadhog-api-doc ignore
+/src/utils/request-temp.js
+_roadhog-api-doc
+
+# production
+/dist
+
+# misc
+.DS_Store
+npm-debug.log*
+yarn-error.log
+
+/coverage
+.idea
+# yarn.lock 必须提交 Git，用于离线构建复现依赖版本
+# yarn.lock
+package-lock.json
+*bak
+.vscode
+
+
+# visual studio code
+.history
+*.log
+functions/*
+.temp/**
+
+# umi
+.umi
+.umi-production
+.umi-test
+
+# screenshot
+screenshot
+.firebase
+
+# Docker 本地部署产物
+mock-dist/
+scripts/_mock-entry.generated.ts
+deploy-offline/*.tar
+# 离线镜像包体积大，通过 U 盘/内网单独传输，不进版本库
+offline/images/*.tar
+offline/images/*.tar.gz
+# 审计日志本地持久化目录（开发直跑时生成）
+/data/
+
+build
+# Feature suggestions (not to be committed)
+FEATURE_SUGGESTIONS.md
+PROJECT_ANALYSIS.md
+task.md
+
+# 工单模块：本地敏感配置（.gitignore 确保不进版本控制）=====
+.env.local
+# docker compose 读取的私有环境变量（含 iTop API Key）
+.env
+
+# 离线包导出目录（打包脚本生成，4GB+，不入库）
+dist-offline/
+
+# .tmp 运行时上下文缓存
+.tmp/
+.tmp-runtime-ctx/
+
+# 开源资源（第三方镜像/源码，体积大）
+开源资源源文件代码/

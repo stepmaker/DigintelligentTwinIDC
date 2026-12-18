@@ -1,0 +1,263 @@
+# ============================================================================
+# 3D-DataCenter 本地 Docker 部署编排
+# 启动：docker compose up -d --build
+# 停止：docker compose down
+#
+# 服务清单：
+#   1. 3d-datacenter  — React 前端 + Mock API（本项目）
+#   2. itop           — iTop ITSM（工单引擎，本地导入镜像）
+#   3. itop-db        — MySQL 8.0（iTop 专用）
+# ============================================================================
+
+services:
+
+  # ============ 3D 前端 ============
+  3d-datacenter:
+    build:
+      context: .
+      target: runtime
+      args:
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmjs.org/}
+        NODE_BASE: ${NODE_BASE:-docker.m.daocloud.io/library/node:20-alpine}
+        # 手动 compose build 时也可传入 SOURCE_STAMP，保持与脚本构建一致的过期检测
+        SOURCE_STAMP: ${SOURCE_STAMP:-unknown}
+    image: 3d-datacenter:local
+    container_name: 3d-datacenter
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    environment:
+      - ITOP_BASE_URL=http://itop:80
+      - ITOP_API_USER=${ITOP_API_USER:-workorder_api}
+      - ITOP_API_KEY=${ITOP_API_KEY:-changeme}
+      # 审计日志持久化目录（容器内挂载卷）
+      - AUDIT_DATA_DIR=/app/data
+      # 时区与 MySQL（TZ=Asia/Shanghai）对齐，避免 Node 写 UTC 导致持续时长/时间比较错位
+      - TZ=Asia/Shanghai
+      # ===== 数据治理库（同实例独立 schema）=====
+      - DG_DB_HOST=itop-db
+      - DG_DB_PORT=3306
+      - DG_DB_NAME=${DG_DB_NAME:-itop_dg}
+      - DG_DB_USER=${DG_DB_USER:-itop}
+      - DG_DB_PASSWORD=${ITOP_DB_PWD:-itop_pass}
+      - DG_ENABLE_SCHEDULER=${DG_ENABLE_SCHEDULER:-true}
+      # ===== 智慧运维库（同实例独立 schema）=====
+      - OPS_DB_HOST=itop-db
+      - OPS_DB_PORT=3306
+      - OPS_DB_NAME=${OPS_DB_NAME:-itop_ops}
+      - OPS_DB_USER=itop
+      - OPS_DB_PASSWORD=${ITOP_DB_PWD:-itop_pass}
+      - OPS_DB_POOL_SIZE=${OPS_DB_POOL_SIZE:-10}
+      - OPS_ENABLED=${OPS_ENABLED:-true}
+      - OPS_SKIP_MIGRATION=${OPS_SKIP_MIGRATION:-0}
+      - OPS_ENABLE_SCHEDULER=${OPS_ENABLE_SCHEDULER:-true}
+      - OPS_SCHEDULER_INTERVAL_MS=${OPS_SCHEDULER_INTERVAL_MS:-60000}
+      - OPS_ALERT_SCAN_MS=${OPS_ALERT_SCAN_MS:-60000}
+      - OPS_ALERT_ESCALATE_MIN=${OPS_ALERT_ESCALATE_MIN:-15}
+      - OPS_METRIC_STORE=${OPS_METRIC_STORE:-mysql}
+      - OPS_SNAPSHOT_MODE=${OPS_SNAPSHOT_MODE:-latest}
+      - OPS_SNAPSHOT_RETAIN_DAYS=${OPS_SNAPSHOT_RETAIN_DAYS:-3}
+      - OPS_ROLLUP_5M_RETAIN_DAYS=${OPS_ROLLUP_5M_RETAIN_DAYS:-30}
+      - OPS_ROLLUP_1D_RETAIN_DAYS=${OPS_ROLLUP_1D_RETAIN_DAYS:-365}
+      - OPS_SECRET_KEY=${OPS_SECRET_KEY:-}
+      # ===== 电源管理一级模块（/api/power/v1）=====
+      - POWER_ENABLED=${POWER_ENABLED:-true}
+      - POWER_CONTROL_ENABLED=${POWER_CONTROL_ENABLED:-false}
+      - POWER_HEALTH_VERSION=${POWER_HEALTH_VERSION:-pw-health-v1}
+      - POWER_PUE_SAFETY_FACTOR=${POWER_PUE_SAFETY_FACTOR:-0.8}
+      - POWER_STALE_SEC=${POWER_STALE_SEC:-120}
+      - POWER_CONTROL_IMPACT_LIMIT=${POWER_CONTROL_IMPACT_LIMIT:-50}
+      # ===== 算法治理一级模块（/api/algo/v1）=====
+      # false 时不挂载路由，前端菜单提示“未启用”，作为一键回退手段
+      - ALGO_ENABLED=${ALGO_ENABLED:-true}
+      - ALGO_EVALUATE_WINDOW_DAYS=${ALGO_EVALUATE_WINDOW_DAYS:-30}
+      - ALGO_AUDIT_EXPORT_MAX_ROWS=${ALGO_AUDIT_EXPORT_MAX_ROWS:-20000}
+      # ===== 技术治理一级模块（/api/tech/v1）=====
+      # false 时不挂载路由，前端菜单提示“未启用”，作为一键回退手段
+      - TECH_ENABLED=${TECH_ENABLED:-true}
+      - TECH_SCAN_MAX_BYTES=${TECH_SCAN_MAX_BYTES:-65536}
+      - TECH_SCAN_VALID_DAYS=${TECH_SCAN_VALID_DAYS:-90}
+      - TECH_EXPORT_MAX_ROWS=${TECH_EXPORT_MAX_ROWS:-20000}
+      - TECH_OVERVIEW_CACHE_SEC=${TECH_OVERVIEW_CACHE_SEC:-15}
+      # ===== 智能运维安全默认值（I 阶段）=====
+      # rollout 默认 shadow：可观测异常但不自动告警；off 即一键回退
+      - OPS_AI_ENABLED=${OPS_AI_ENABLED:-true}
+      - OPS_AI_BASELINE_SIGMA=${OPS_AI_BASELINE_SIGMA:-3}
+      - OPS_AI_BASELINE_ALPHA=${OPS_AI_BASELINE_ALPHA:-0.3}
+      - OPS_AI_BASELINE_MIN_SAMPLES=${OPS_AI_BASELINE_MIN_SAMPLES:-5}
+      - OPS_AI_ANOMALY_GAP_SEC=${OPS_AI_ANOMALY_GAP_SEC:-600}
+      - OPS_AI_ANOMALY_MIN_DURATION_SEC=${OPS_AI_ANOMALY_MIN_DURATION_SEC:-300}
+      - OPS_AI_ANOMALY_MIN_CONFIDENCE=${OPS_AI_ANOMALY_MIN_CONFIDENCE:-0.6}
+      - OPS_AI_AGGREGATE_WINDOW_SEC=${OPS_AI_AGGREGATE_WINDOW_SEC:-300}
+      - OPS_AI_LOG_DEDUP_SEC=${OPS_AI_LOG_DEDUP_SEC:-60}
+      - OPS_AI_BASELINE_REFRESH_HOURS=${OPS_AI_BASELINE_REFRESH_HOURS:-6}
+      - OPS_AI_BASE_URL=${OPS_AI_BASE_URL:-}
+      - OPS_DIAGNOSIS_RCA_DEPTH=${OPS_DIAGNOSIS_RCA_DEPTH:-3}
+      - OPS_DIAGNOSIS_RCA_WINDOW_SEC=${OPS_DIAGNOSIS_RCA_WINDOW_SEC:-900}
+      - OPS_DIAGNOSIS_RCA_TOP_N=${OPS_DIAGNOSIS_RCA_TOP_N:-5}
+      - OPS_DIAGNOSIS_IMPACT_DEPTH=${OPS_DIAGNOSIS_IMPACT_DEPTH:-3}
+      - OPS_DIAGNOSIS_CAPACITY_WINDOW_DAYS=${OPS_DIAGNOSIS_CAPACITY_WINDOW_DAYS:-90}
+      - OPS_DIAGNOSIS_CAPACITY_HORIZON_DAYS=${OPS_DIAGNOSIS_CAPACITY_HORIZON_DAYS:-90}
+      - OPS_DIAGNOSIS_CAPACITY_THRESHOLD=${OPS_DIAGNOSIS_CAPACITY_THRESHOLD:-85}
+      - OPS_DIAGNOSIS_CAPACITY_MIN_DAYS=${OPS_DIAGNOSIS_CAPACITY_MIN_DAYS:-7}
+      - OPS_DIAGNOSIS_PART_RISK_THRESHOLD=${OPS_DIAGNOSIS_PART_RISK_THRESHOLD:-0.6}
+      - OPS_EXECUTOR_MODE=${OPS_EXECUTOR_MODE:-dry-run}
+      - OPS_MODEL_DIR=${OPS_MODEL_DIR:-/app/data/models}
+      # ===== VictoriaMetrics 时序库（可选，profile: metrics）=====
+      # 启用方式：docker compose --profile metrics up -d，并设置 OPS_METRIC_STORE=vm
+      - OPS_VM_URL=${OPS_VM_URL:-http://victoriametrics:8428}
+      - OPS_VM_USERNAME=${OPS_VM_USERNAME:-}
+      - OPS_VM_PASSWORD=${OPS_VM_PASSWORD:-}
+      - OPS_VM_TIMEOUT_MS=${OPS_VM_TIMEOUT_MS:-10000}
+      - OPS_VM_MAX_POINTS=${OPS_VM_MAX_POINTS:-5000}
+      # ===== iTop 工单联动（复用上方 ITOP_* 连接）=====
+      - OPS_ITOP_TICKET_CLASS=${OPS_ITOP_TICKET_CLASS:-UserRequest}
+      - OPS_ITOP_ORG_ID=${OPS_ITOP_ORG_ID:-1}
+      - OPS_ITOP_CALLER_ID=${OPS_ITOP_CALLER_ID:-}
+      - OPS_ITOP_TIMEOUT_MS=${OPS_ITOP_TIMEOUT_MS:-10000}
+    volumes:
+      - audit-data:/app/data
+    depends_on:
+      itop:
+        condition: service_healthy
+      itop-db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8000/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+
+  # ============ VictoriaMetrics 时序库（可选）============
+  # 启动：docker compose --profile metrics up -d
+  # 配合 OPS_METRIC_STORE=vm 使用；VM 不可用时运维模块自动降级 MySQL
+  victoriametrics:
+    image: victoriametrics/victoria-metrics:v1.102.1
+    container_name: victoriametrics
+    profiles: ["metrics"]
+    restart: unless-stopped
+    ports:
+      # 仅本机可访问，避免时序库直接暴露
+      - "127.0.0.1:8428:8428"
+    volumes:
+      - vm-data:/victoria-metrics-data
+    command:
+      - "--retentionPeriod=1y"
+      - "--httpListenAddr=:8428"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8428/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  # ============ 真实 MySQL 集成测试（仅按需运行）============
+  # 构建：docker compose --profile test build 3d-datacenter-test
+  # 执行：docker compose --profile test run --rm 3d-datacenter-test
+  3d-datacenter-test:
+    build:
+      context: .
+      target: test
+      args:
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmjs.org/}
+        NODE_BASE: ${NODE_BASE:-docker.m.daocloud.io/library/node:20-alpine}
+    image: 3d-datacenter:test
+    profiles: ["test"]
+    depends_on:
+      itop-db:
+        condition: service_healthy
+    environment:
+      - DG_TEST_DB=1
+      - DG_DB_HOST=itop-db
+      - DG_DB_PORT=3306
+      - DG_DB_NAME=${DG_TEST_DB_NAME:-itop_dg_test}
+      - DG_DB_USER=${DG_DB_USER:-itop}
+      - DG_DB_PASSWORD=${ITOP_DB_PWD:-itop_pass}
+      - OPS_DB_HOST=itop-db
+      - OPS_DB_PORT=3306
+      - OPS_DB_NAME=${OPS_TEST_DB_NAME:-itop_ops_test}
+      - OPS_DB_USER=itop
+      - OPS_DB_PASSWORD=${ITOP_DB_PWD:-itop_pass}
+      - OPS_TEST_DB=1
+      - OPS_ENABLED=true
+      - OPS_SKIP_MIGRATION=0
+      - OPS_SECRET_KEY=${OPS_SECRET_KEY:-}
+
+  # ============ iTop 工单引擎（修补镜像：修正 entrypoint 配置生成缺陷）============
+  itop:
+    build:
+      context: ./docker/itop
+      dockerfile: Dockerfile
+    image: itop:patched
+    container_name: itop
+    restart: unless-stopped
+    ports:
+      # 宿主 8080 → 容器内 80（Apache）
+      - "8080:80"
+    environment:
+      # ===== MySQL 连接（变量名必须与 entrypoint.sh 中的读取逻辑一致）=====
+      - ITOP_DB_HOST=itop-db
+      - ITOP_DB_PORT=3306
+      - ITOP_DB_NAME=itop
+      - ITOP_DB_USER=itop
+      - ITOP_DB_PASSWORD=${ITOP_DB_PWD:-itop_pass}
+      # entrypoint 的 ensure_itop_db() 用管理员账号建库建用户
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PWD:-root_pass}
+      # ===== iTop Admin 初始密码 =====
+      - ITOP_ADMIN_PASSWORD=${ITOP_ADMIN_PWD:-admin123}
+      - TZ=Asia/Shanghai
+    volumes:
+      # 数据目录：附件、日志、配置
+      - itop-data:/var/www/html/data
+      # 编译产物：安装向导生成，必须持久化，否则重启后需要重新安装
+      - itop-env:/var/www/html/env-production
+      # 站点配置：安装向导写入 config-itop.php，必须持久化
+      - itop-conf:/var/www/html/conf/production
+    depends_on:
+      - itop-db
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 90s
+
+  # ============ MySQL（iTop 专用）============
+  itop-db:
+    image: mysql:8.0
+    container_name: itop-db
+    restart: unless-stopped
+    ports:
+      # 仅本机可访问，供治理模块真实 MySQL 集成测试使用（DG_TEST_DB=1）
+      - "127.0.0.1:13306:3306"
+    environment:
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PWD:-root_pass}
+      - MYSQL_DATABASE=itop
+      - MYSQL_USER=itop
+      - MYSQL_PASSWORD=${ITOP_DB_PWD:-itop_pass}
+      - TZ=Asia/Shanghai
+      - MYSQL_CHARSET=utf8mb4
+      - MYSQL_COLLATION=utf8mb4_unicode_ci
+    volumes:
+      - itop-db-data:/var/lib/mysql
+      # 首启建库授权兜底（仅数据目录为空时执行；已有卷不重复执行）
+      - ./docker/mysql/initdb:/docker-entrypoint-initdb.d:ro
+    command:
+      - --default-authentication-plugin=mysql_native_password
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${MYSQL_ROOT_PWD:-root_pass}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+volumes:
+  audit-data:
+  itop-data:
+  itop-env:
+  itop-conf:
+  itop-db-data:
+  vm-data:

@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<itop_design xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="3.3">
+  <classes>
+
+    <class id="Rack" _delta="must_exist">
+      <fields>
+        <field id="external_id" xsi:type="AttributeString" _delta="define">
+          <sql>external_id</sql>
+          <default_value/>
+          <is_null_allowed>true</is_null_allowed>
+        </field>
+        <field id="dc_external_id" xsi:type="AttributeString" _delta="define">
+          <sql>dc_external_id</sql>
+          <default_value/>
+          <is_null_allowed>true</is_null_allowed>
+        </field>
+      </fields>
+    </class>
+
+    <class id="Server" _delta="must_exist">
+      <fields>
+        <field id="external_id" xsi:type="AttributeString" _delta="define">
+          <sql>external_id</sql>
+          <default_value/>
+          <is_null_allowed>true</is_null_allowed>
+        </field>
+        <field id="cabinet_external_id" xsi:type="AttributeString" _delta="define">
+          <sql>cabinet_external_id</sql>
+          <default_value/>
+          <is_null_allowed>true</is_null_allowed>
+        </field>
+      </fields>
+    </class>
+
+    <class id="NetworkDevice" _delta="must_exist">
+      <fields>
+        <field id="external_id" xsi:type="AttributeString" _delta="define">
+          <sql>external_id</sql>
+          <default_value/>
+          <is_null_allowed>true</is_null_allowed>
+        </field>
+        <field id="cabinet_external_id" xsi:type="AttributeString" _delta="define">
+          <sql>cabinet_external_id</sql>
+          <default_value/>
+          <is_null_allowed>true</is_null_allowed>
+        </field>
+      </fields>
+    </class>
+
+    <class id="Incident" _delta="must_exist">
+      <fields>
+        <field id="related_alarm_id" xsi:type="AttributeString" _delta="define">
+          <sql>related_alarm_id</sql>
+          <default_value/>
+          <is_null_allowed>true</is_null_allowed>
+        </field>
+        <field id="ticket_source" xsi:type="AttributeEnum" _delta="define">
+          <sql>ticket_source</sql>
+          <values>
+            <value id="manual">
+              <code>manual</code>
+            </value>
+            <value id="alarm">
+              <code>alarm</code>
+            </value>
+            <value id="change_review">
+              <code>change_review</code>
+            </value>
+          </values>
+          <default_value>manual</default_value>
+          <is_null_allowed>true</is_null_allowed>
+          <display_style>list</display_style>
+        </field>
+      </fields>
+    </class>
+
+    <class id="Change" _delta="must_exist">
+      <fields>
+        <field id="change_risk" xsi:type="AttributeEnum" _delta="define">
+          <sql>change_risk</sql>
+          <values>
+            <value id="high">
+              <code>high</code>
+            </value>
+            <value id="medium">
+              <code>medium</code>
+            </value>
+            <value id="low">
+              <code>low</code>
+            </value>
+          </values>
+          <default_value>medium</default_value>
+          <is_null_allowed>true</is_null_allowed>
+          <display_style>list</display_style>
+        </field>
+        <field id="rollback_plan" xsi:type="AttributeText" _delta="define">
+          <sql>rollback_plan</sql>
+          <default_value/>
+          <is_null_allowed>true</is_null_allowed>
+        </field>
+        <field id="change_window_start" xsi:type="AttributeDateTime" _delta="define">
+          <sql>change_window_start</sql>
+          <default_value/>
+          <is_null_allowed>true</is_null_allowed>
+        </field>
+        <field id="change_window_end" xsi:type="AttributeDateTime" _delta="define">
+          <sql>change_window_end</sql>
+          <default_value/>
+          <is_null_allowed>true</is_null_allowed>
+        </field>
+      </fields>
+    </class>
+
+    <class id="UserRequest" _delta="must_exist">
+      <fields>
+        <field id="request_category" xsi:type="AttributeEnum" _delta="define">
+          <sql>request_category</sql>
+          <values>
+            <value id="resource">
+              <code>resource</code>
+            </value>
+            <value id="permission">
+              <code>permission</code>
+            </value>
+            <value id="patrol">
+              <code>patrol</code>
+            </value>
+          </values>
+          <default_value>resource</default_value>
+          <is_null_allowed>true</is_null_allowed>
+          <display_style>list</display_style>
+        </field>
+      </fields>
+    </class>
+
+  </classes>
+</itop_design>

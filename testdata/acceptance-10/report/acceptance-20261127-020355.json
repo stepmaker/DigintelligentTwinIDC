@@ -1,0 +1,1430 @@
+{
+  "generatedAt": "2026-11-27T03:06:50.337Z",
+  "source": "数智孪生数据中心运维研发平台实开发实施方案.md §10.1–§10.6",
+  "env": {
+    "dg": "itop_dg_test",
+    "ops": "itop_ops_test",
+    "phases": [
+      "static",
+      "unit",
+      "db",
+      "dataset",
+      "quality",
+      "api",
+      "metrics"
+    ]
+  },
+  "summary": {
+    "checks": {
+      "total": 37,
+      "passed": 37
+    },
+    "apiCases": {
+      "total": 16,
+      "passed": 16
+    },
+    "commands": {
+      "total": 10,
+      "passed": 10
+    },
+    "coverage": {
+      "automated": 37,
+      "partial": 11,
+      "manual": 2,
+      "blocked": 5
+    },
+    "verdict": "PASS"
+  },
+  "dataset": {
+    "expectations": {
+      "governance": {
+        "datacenters": 3,
+        "cabinetsPerDatacenter": 12,
+        "cabinetsTotal": 36,
+        "devices": 60,
+        "dirtyByRuleType": {
+          "required": 2,
+          "unique": 2,
+          "range": 2,
+          "regex": 2,
+          "cross_source": 2
+        },
+        "qualityJobs": 2
+      },
+      "ops": {
+        "metricTemplates": 5,
+        "alertRules": 5,
+        "collectDomains": 3,
+        "collectTasks": 3,
+        "runbooks": 3,
+        "serviceMaps": 3,
+        "projectedAssets": 99
+      },
+      "workorders": {
+        "types": [
+          "incident",
+          "change",
+          "service_request"
+        ],
+        "perType": 3,
+        "total": 9
+      }
+    },
+    "counts": {
+      "governance": {
+        "cabinet": 38,
+        "datacenter": 3,
+        "device": 68
+      },
+      "ops": {
+        "datacenter": 3,
+        "cabinet": 36,
+        "device": 60
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "DS-01",
+      "section": "10.5 数据集",
+      "description": "机房数量",
+      "expected": 3,
+      "actual": 3,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "DS-02",
+      "section": "10.5 数据集",
+      "description": "每机房机柜数 ≥10",
+      "expected": "3 个机房 × ≥12",
+      "actual": "DC-ACCA:12,DC-ACCB:12,DC-ACCC:12",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "DS-03",
+      "section": "10.5 数据集",
+      "description": "设备数量 50–1000",
+      "expected": "50–1000",
+      "actual": 60,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "DS-04-required",
+      "section": "10.5 数据集",
+      "description": "脏数据规则 required ≥2",
+      "expected": "≥2",
+      "actual": 2,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "DS-04-unique",
+      "section": "10.5 数据集",
+      "description": "脏数据规则 unique ≥2",
+      "expected": "≥2",
+      "actual": 2,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "DS-04-range",
+      "section": "10.5 数据集",
+      "description": "脏数据规则 range ≥2",
+      "expected": "≥2",
+      "actual": 2,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "DS-04-regex",
+      "section": "10.5 数据集",
+      "description": "脏数据规则 regex ≥2",
+      "expected": "≥2",
+      "actual": 2,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "DS-04-cross_source",
+      "section": "10.5 数据集",
+      "description": "脏数据规则 cross_source ≥2",
+      "expected": "≥2",
+      "actual": 2,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "DS-05",
+      "section": "10.5 数据集",
+      "description": "唯一性脏数据成对存在",
+      "expected": "≥1 组",
+      "actual": 1,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "DS-06",
+      "section": "10.5 数据集",
+      "description": "质量任务（设备/机柜）",
+      "expected": 2,
+      "actual": 2,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "DS-07",
+      "section": "10.5 数据集",
+      "description": "指标模板 ≥5",
+      "expected": "≥5",
+      "actual": 6,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "DS-08",
+      "section": "10.5 数据集",
+      "description": "告警规则 ≥5 且含持续时长+作用域",
+      "expected": "规则 ≥5；带作用域且 duration>0 ≥5",
+      "actual": "规则 6；带作用域 5",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "DS-09",
+      "section": "10.5 数据集",
+      "description": "采集源覆盖 ≥3 域、任务 ≥3",
+      "expected": "3 域 / 3 任务",
+      "actual": "3 域 / 4 任务",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "DS-10",
+      "section": "10.5 数据集",
+      "description": "Runbook ≥3 且验收资产有服务映射",
+      "expected": "Runbook ≥3；映射 ≥3",
+      "actual": "Runbook 3；映射 3",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "DS-11",
+      "section": "10.5 数据集",
+      "description": "XC-01 dg_asset ↔ ops_asset_ref 抽样一致",
+      "expected": "5/5",
+      "actual": "5/5",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "DS-12",
+      "section": "10.5 数据集",
+      "description": "工单夹具三类各 ≥3",
+      "expected": "3 类 × ≥3",
+      "actual": "3 类 / 9 条",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "DS-01（幂等复验）",
+      "section": "10.5 数据集",
+      "description": "机房数量",
+      "expected": 3,
+      "actual": 3,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "DS-02（幂等复验）",
+      "section": "10.5 数据集",
+      "description": "每机房机柜数 ≥10",
+      "expected": "3 个机房 × ≥12",
+      "actual": "DC-ACCA:12,DC-ACCB:12,DC-ACCC:12",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "DS-03（幂等复验）",
+      "section": "10.5 数据集",
+      "description": "设备数量 50–1000",
+      "expected": "50–1000",
+      "actual": 60,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "DS-04-required（幂等复验）",
+      "section": "10.5 数据集",
+      "description": "脏数据规则 required ≥2",
+      "expected": "≥2",
+      "actual": 2,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "DS-04-unique（幂等复验）",
+      "section": "10.5 数据集",
+      "description": "脏数据规则 unique ≥2",
+      "expected": "≥2",
+      "actual": 2,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "DS-04-range（幂等复验）",
+      "section": "10.5 数据集",
+      "description": "脏数据规则 range ≥2",
+      "expected": "≥2",
+      "actual": 2,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "DS-04-regex（幂等复验）",
+      "section": "10.5 数据集",
+      "description": "脏数据规则 regex ≥2",
+      "expected": "≥2",
+      "actual": 2,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "DS-04-cross_source（幂等复验）",
+      "section": "10.5 数据集",
+      "description": "脏数据规则 cross_source ≥2",
+      "expected": "≥2",
+      "actual": 2,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "DS-05（幂等复验）",
+      "section": "10.5 数据集",
+      "description": "唯一性脏数据成对存在",
+      "expected": "≥1 组",
+      "actual": 1,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "DS-06（幂等复验）",
+      "section": "10.5 数据集",
+      "description": "质量任务（设备/机柜）",
+      "expected": 2,
+      "actual": 2,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "DS-07（幂等复验）",
+      "section": "10.5 数据集",
+      "description": "指标模板 ≥5",
+      "expected": "≥5",
+      "actual": 6,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "DS-08（幂等复验）",
+      "section": "10.5 数据集",
+      "description": "告警规则 ≥5 且含持续时长+作用域",
+      "expected": "规则 ≥5；带作用域且 duration>0 ≥5",
+      "actual": "规则 6；带作用域 5",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "DS-09（幂等复验）",
+      "section": "10.5 数据集",
+      "description": "采集源覆盖 ≥3 域、任务 ≥3",
+      "expected": "3 域 / 3 任务",
+      "actual": "3 域 / 4 任务",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "DS-10（幂等复验）",
+      "section": "10.5 数据集",
+      "description": "Runbook ≥3 且验收资产有服务映射",
+      "expected": "Runbook ≥3；映射 ≥3",
+      "actual": "Runbook 3；映射 3",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "DS-11（幂等复验）",
+      "section": "10.5 数据集",
+      "description": "XC-01 dg_asset ↔ ops_asset_ref 抽样一致",
+      "expected": "5/5",
+      "actual": "5/5",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "DS-12（幂等复验）",
+      "section": "10.5 数据集",
+      "description": "工单夹具三类各 ≥3",
+      "expected": "3 类 × ≥3",
+      "actual": "3 类 / 9 条",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "QL-ACC10_QJ_DEVICE-required",
+      "section": "10.2 质量规则",
+      "description": "ACC10_QJ_DEVICE 命中 required 脏数据",
+      "expected": "≥1",
+      "actual": 2,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "QL-ACC10_QJ_DEVICE-unique",
+      "section": "10.2 质量规则",
+      "description": "ACC10_QJ_DEVICE 命中 unique 脏数据",
+      "expected": "≥1",
+      "actual": 1,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "QL-ACC10_QJ_DEVICE-range",
+      "section": "10.2 质量规则",
+      "description": "ACC10_QJ_DEVICE 命中 range 脏数据",
+      "expected": "≥1",
+      "actual": 2,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "QL-ACC10_QJ_DEVICE-regex",
+      "section": "10.2 质量规则",
+      "description": "ACC10_QJ_DEVICE 命中 regex 脏数据",
+      "expected": "≥1",
+      "actual": 2,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "QL-ACC10_QJ_CABINET-cross_source",
+      "section": "10.2 质量规则",
+      "description": "ACC10_QJ_CABINET 命中 cross_source 脏数据",
+      "expected": "≥1",
+      "actual": 2,
+      "pass": true,
+      "note": ""
+    }
+  ],
+  "apiCases": [
+    {
+      "id": "G-01",
+      "scene": "治理健康检查",
+      "method": "GET",
+      "path": "/api/governance/v1/health",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "expectedErrorCode": null,
+      "actualErrorCode": null,
+      "pass": true
+    },
+    {
+      "id": "TC-01-LIST",
+      "scene": "字典列表分页",
+      "method": "GET",
+      "path": "/api/governance/v1/standard/dicts?page=1&pageSize=5",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "expectedErrorCode": null,
+      "actualErrorCode": null,
+      "pass": true
+    },
+    {
+      "id": "TC-02-LIST",
+      "scene": "编码规范列表",
+      "method": "GET",
+      "path": "/api/governance/v1/standard/code-specs?page=1&pageSize=5",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "expectedErrorCode": null,
+      "actualErrorCode": null,
+      "pass": true
+    },
+    {
+      "id": "TC-03-LIST",
+      "scene": "业务规则列表",
+      "method": "GET",
+      "path": "/api/governance/v1/standard/rules?page=1&pageSize=5",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "expectedErrorCode": null,
+      "actualErrorCode": null,
+      "pass": true
+    },
+    {
+      "id": "XC-01-LEDGER",
+      "scene": "资产台账可查（验收数据集）",
+      "method": "GET",
+      "path": "/api/governance/v1/ledger?page=1&pageSize=5&keyword=ACC10",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "expectedErrorCode": null,
+      "actualErrorCode": null,
+      "pass": true
+    },
+    {
+      "id": "M-12-QUALITY",
+      "scene": "质量任务列表",
+      "method": "GET",
+      "path": "/api/governance/v1/quality-jobs?page=1&pageSize=5",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "expectedErrorCode": null,
+      "actualErrorCode": null,
+      "pass": true
+    },
+    {
+      "id": "TC-11-GOV",
+      "scene": "viewer 调治理写接口",
+      "method": "POST",
+      "path": "/api/governance/v1/standard/dicts",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "expectedErrorCode": "DG-4030",
+      "actualErrorCode": "DG-4030",
+      "pass": true
+    },
+    {
+      "id": "TC-404-GOV",
+      "scene": "治理未知路由",
+      "method": "GET",
+      "path": "/api/governance/v1/acceptance-not-exist",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "expectedErrorCode": "DG-4040",
+      "actualErrorCode": "DG-4040",
+      "pass": true
+    },
+    {
+      "id": "OC-HEALTH",
+      "scene": "运维健康检查",
+      "method": "GET",
+      "path": "/api/ops/v1/health",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "expectedErrorCode": null,
+      "actualErrorCode": null,
+      "pass": true
+    },
+    {
+      "id": "IC-RUNBOOK",
+      "scene": "Runbook 列表（3 个智能场景）",
+      "method": "GET",
+      "path": "/api/ops/v1/runbooks",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "expectedErrorCode": null,
+      "actualErrorCode": null,
+      "pass": true
+    },
+    {
+      "id": "L-METRICS",
+      "scene": "L-01～L-07 指标接口",
+      "method": "GET",
+      "path": "/api/ops/v1/operations/metrics",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "expectedErrorCode": null,
+      "actualErrorCode": null,
+      "pass": true
+    },
+    {
+      "id": "I4-OVERVIEW",
+      "scene": "自适应运营总览",
+      "method": "GET",
+      "path": "/api/ops/v1/adaptive/overview",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "expectedErrorCode": null,
+      "actualErrorCode": null,
+      "pass": true
+    },
+    {
+      "id": "OC-03-EVENTS",
+      "scene": "事件列表分页",
+      "method": "GET",
+      "path": "/api/ops/v1/events?page=1&pageSize=5",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "expectedErrorCode": null,
+      "actualErrorCode": null,
+      "pass": true
+    },
+    {
+      "id": "OC-15-OPS",
+      "scene": "viewer 调运维写接口",
+      "method": "POST",
+      "path": "/api/ops/v1/events",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "expectedErrorCode": "OPS-4030",
+      "actualErrorCode": "OPS-4030",
+      "pass": true
+    },
+    {
+      "id": "OC-404-OPS",
+      "scene": "运维未知路由",
+      "method": "GET",
+      "path": "/api/ops/v1/acceptance-not-exist",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "expectedErrorCode": "OPS-4040",
+      "actualErrorCode": "OPS-4040",
+      "pass": true
+    },
+    {
+      "id": "IC-04",
+      "scene": "自动处置演练（dry-run 全链路）",
+      "method": "POST",
+      "path": "/api/ops/v1/events → diagnose → execute",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "expectedErrorCode": null,
+      "actualErrorCode": null,
+      "pass": true,
+      "detail": {
+        "eventId": 7,
+        "planCode": "RB-S09-RESTART-SERVICE",
+        "dryRun": true,
+        "status": "success",
+        "verifyStatus": "dry_run",
+        "failedSteps": []
+      }
+    }
+  ],
+  "commandResults": [
+    {
+      "name": "tsc",
+      "command": "npm run tsc",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 127107,
+      "logFile": "testdata\\acceptance-10\\report\\logs\\tsc.log",
+      "tail": "> ant-design-pro@6.0.0 tsc | > tsc --noEmit"
+    },
+    {
+      "name": "biome",
+      "command": "npm run biome:lint",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 50610,
+      "logFile": "testdata\\acceptance-10\\report\\logs\\biome.log",
+      "tail": "Checked 274 files in 6s. No fixes applied. | Found 3 warnings."
+    },
+    {
+      "name": "unit-ops",
+      "command": "npm run test:ops -- --no-file-parallelism --pool=forks --testTimeout=90000",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 693464,
+      "logFile": "testdata\\acceptance-10\\report\\logs\\unit-ops.log",
+      "tail": "\u001b[2m   Start at \u001b[22m 10:07:04 | \u001b[2m   Duration \u001b[22m 681.66s\u001b[2m (transform 817ms, setup 62.60s, import 80.69s, tests 16.16s, environment 476.32s)\u001b[22m"
+    },
+    {
+      "name": "db-governance",
+      "command": "npm run test:db",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 2306763,
+      "logFile": "testdata\\acceptance-10\\report\\logs\\db-governance.log",
+      "tail": "\u001b[2m   Start at \u001b[22m 10:18:43 | \u001b[2m   Duration \u001b[22m 2291.84s\u001b[2m (transform 2.83s, setup 196.03s, import 341.36s, tests 121.88s, environment 1500.19s)\u001b[22m"
+    },
+    {
+      "name": "db-test-ops-db",
+      "command": "npm run test:ops:db",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 112678,
+      "logFile": "testdata\\acceptance-10\\report\\logs\\db-test-ops-db.log",
+      "tail": "\u001b[2m   Start at \u001b[22m 10:57:12 | \u001b[2m   Duration \u001b[22m 96.10s\u001b[2m (transform 498ms, setup 7.00s, import 17.74s, tests 18.97s, environment 47.16s)\u001b[22m"
+    },
+    {
+      "name": "db-test-i0-db",
+      "command": "npm run test:i0:db",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 105045,
+      "logFile": "testdata\\acceptance-10\\report\\logs\\db-test-i0-db.log",
+      "tail": "\u001b[2m   Start at \u001b[22m 10:59:05 | \u001b[2m   Duration \u001b[22m 88.61s\u001b[2m (transform 359ms, setup 6.46s, import 18.10s, tests 14.19s, environment 45.29s)\u001b[22m"
+    },
+    {
+      "name": "db-test-i1-db",
+      "command": "npm run test:i1:db",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 97464,
+      "logFile": "testdata\\acceptance-10\\report\\logs\\db-test-i1-db.log",
+      "tail": "\u001b[2m   Start at \u001b[22m 11:00:51 | \u001b[2m   Duration \u001b[22m 79.52s\u001b[2m (transform 333ms, setup 6.59s, import 17.91s, tests 10.02s, environment 41.21s)\u001b[22m"
+    },
+    {
+      "name": "db-test-i2-db",
+      "command": "npm run test:i2:db",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 79132,
+      "logFile": "testdata\\acceptance-10\\report\\logs\\db-test-i2-db.log",
+      "tail": "\u001b[2m   Start at \u001b[22m 11:02:23 | \u001b[2m   Duration \u001b[22m 66.91s\u001b[2m (transform 181ms, setup 4.78s, import 10.49s, tests 10.11s, environment 37.91s)\u001b[22m"
+    },
+    {
+      "name": "db-test-i3-db",
+      "command": "npm run test:i3:db",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 96137,
+      "logFile": "testdata\\acceptance-10\\report\\logs\\db-test-i3-db.log",
+      "tail": "\u001b[2m   Start at \u001b[22m 11:03:44 | \u001b[2m   Duration \u001b[22m 81.92s\u001b[2m (transform 306ms, setup 5.53s, import 15.76s, tests 14.48s, environment 42.61s)\u001b[22m"
+    },
+    {
+      "name": "db-test-i4-db",
+      "command": "npm run test:i4:db",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 91355,
+      "logFile": "testdata\\acceptance-10\\report\\logs\\db-test-i4-db.log",
+      "tail": "\u001b[2m   Start at \u001b[22m 11:05:17 | \u001b[2m   Duration \u001b[22m 80.43s\u001b[2m (transform 286ms, setup 6.50s, import 17.33s, tests 13.65s, environment 40.19s)\u001b[22m"
+    }
+  ],
+  "phases": [
+    {
+      "phase": "static",
+      "durationMs": 177722,
+      "summary": {
+        "tsc": 0,
+        "biome": 0
+      }
+    },
+    {
+      "phase": "unit",
+      "durationMs": 693466,
+      "summary": {
+        "opsExitCode": 0
+      }
+    },
+    {
+      "phase": "db",
+      "durationMs": 2891920,
+      "summary": {
+        "governance": 0,
+        "ops": {
+          "test:ops:db": 0,
+          "test:i0:db": 0,
+          "test:i1:db": 0,
+          "test:i2:db": 0,
+          "test:i3:db": 0,
+          "test:i4:db": 0
+        }
+      }
+    },
+    {
+      "phase": "dataset",
+      "durationMs": 710,
+      "summary": {
+        "governance": {
+          "cabinet": 38,
+          "datacenter": 3,
+          "device": 68
+        },
+        "ops": {
+          "datacenter": 3,
+          "cabinet": 36,
+          "device": 60
+        }
+      }
+    },
+    {
+      "phase": "quality",
+      "durationMs": 343,
+      "summary": [
+        {
+          "jobCode": "ACC10_QJ_DEVICE",
+          "score": 89.71,
+          "total": 68,
+          "pass": 61,
+          "fail": 7,
+          "issues": 7,
+          "byRule": {
+            "required": 2,
+            "unique": 1,
+            "range": 2,
+            "regex": 2
+          },
+          "rules": [
+            {
+              "ruleCode": "device_asset_code_required",
+              "ruleType": "required",
+              "fail": 2,
+              "score": 97.06
+            },
+            {
+              "ruleCode": "device_sn_unique",
+              "ruleType": "unique",
+              "fail": 1,
+              "score": 98.53
+            },
+            {
+              "ruleCode": "device_u_range",
+              "ruleType": "range",
+              "fail": 2,
+              "score": 97.06
+            },
+            {
+              "ruleCode": "device_ip_regex",
+              "ruleType": "regex",
+              "fail": 2,
+              "score": 97.06
+            }
+          ],
+          "batchId": "QMWYEGXDYB28553"
+        },
+        {
+          "jobCode": "ACC10_QJ_CABINET",
+          "score": 94.74,
+          "total": 38,
+          "pass": 36,
+          "fail": 2,
+          "issues": 2,
+          "byRule": {
+            "cross_source": 2
+          },
+          "rules": [
+            {
+              "ruleCode": "acc10_cabinet_dc_consistency",
+              "ruleType": "cross_source",
+              "fail": 2,
+              "score": 94.74
+            }
+          ],
+          "batchId": "QMWYEGXKV8E52ED"
+        }
+      ]
+    },
+    {
+      "phase": "api",
+      "durationMs": 10741,
+      "summary": {
+        "total": 16,
+        "passed": 16
+      }
+    },
+    {
+      "phase": "metrics",
+      "durationMs": 20,
+      "summary": {
+        "operations": {
+          "window": {
+            "start": "2026-10-28 11:06:50",
+            "end": "2026-11-27 11:06:51"
+          },
+          "sceneCode": null,
+          "l01": {
+            "label": "L-01 事件闭环率",
+            "total": 0,
+            "closed": 0,
+            "rate": null
+          },
+          "l02": {
+            "label": "L-02 自动闭环率",
+            "total": 0,
+            "autoClosed": 0,
+            "rate": null
+          },
+          "l03": {
+            "label": "L-03 链路断点率",
+            "total": 0,
+            "descriptionBreak": null,
+            "decisionBreak": null,
+            "executeBreak": null,
+            "verifyBreak": null
+          },
+          "l04": {
+            "label": "L-04 平均闭环时长（分钟）",
+            "sample": 0,
+            "mttrMinutes": null
+          },
+          "l05": {
+            "label": "L-05 决策采纳率",
+            "total": 0,
+            "accepted": 0,
+            "rate": null
+          },
+          "l06": {
+            "label": "L-06 知识复用率",
+            "total": 0,
+            "reused": 0,
+            "rate": null
+          },
+          "l07": {
+            "label": "L-07 误动作率",
+            "total": 0,
+            "wrong": 0,
+            "dryRun": 0,
+            "rate": null
+          },
+          "audit": {
+            "label": "审计完整率",
+            "total": 0,
+            "complete": 0,
+            "rate": null
+          },
+          "execution": {
+            "label": "执行成功率（非 dry-run）",
+            "total": 0,
+            "realTotal": 0,
+            "success": 0,
+            "successRate": null,
+            "rollbackSuccessRate": null
+          },
+          "generatedAt": "2026-11-27 11:06:50"
+        },
+        "metrics": [
+          {
+            "id": "M-01",
+            "name": "自动化处置率",
+            "value": null,
+            "source": "ops_execution / ops_event",
+            "note": "测试库无真实自动执行样本时返回 null"
+          },
+          {
+            "id": "M-02",
+            "name": "MTTR",
+            "value": null,
+            "source": "ops_event.verified_at - first_seen",
+            "note": "需基线期对照；当前值仅作演示，不判定降幅"
+          },
+          {
+            "id": "M-03",
+            "name": "告警准确率",
+            "value": null,
+            "source": "告警复盘",
+            "note": "缺少告警复盘标注"
+          },
+          {
+            "id": "M-04",
+            "name": "告警量降幅",
+            "value": null,
+            "source": "告警",
+            "note": "缺少基线期"
+          },
+          {
+            "id": "M-05",
+            "name": "根因命中率",
+            "value": null,
+            "source": "RCA/工单",
+            "note": "缺少真实故障标注"
+          },
+          {
+            "id": "M-06",
+            "name": "预测有效性",
+            "value": null,
+            "source": "预测/实际",
+            "note": "缺少预测到期回验数据"
+          },
+          {
+            "id": "M-07",
+            "name": "人均管理机柜数",
+            "value": null,
+            "source": "组织数据",
+            "note": "测试库无运维人数"
+          },
+          {
+            "id": "M-08",
+            "name": "夜间无人值守时长",
+            "value": null,
+            "source": "执行/工单",
+            "note": "需生产连续运行"
+          },
+          {
+            "id": "M-09",
+            "name": "自动执行可靠性",
+            "value": {
+              "total": 0,
+              "rollbackSuccess": 0,
+              "rollbackFailed": 0
+            },
+            "source": "ops_execution",
+            "note": "回退成功率在无回退样本时为 null"
+          },
+          {
+            "id": "M-10",
+            "name": "变更失败率",
+            "value": null,
+            "source": "工单",
+            "note": "依赖 iTop 变更单"
+          },
+          {
+            "id": "M-11",
+            "name": "数据服务可用性",
+            "value": null,
+            "source": "服务目录度量",
+            "note": "缺少调用度量"
+          },
+          {
+            "id": "M-12",
+            "name": "数据质量六性达标率",
+            "value": 0.8,
+            "source": "dg_quality_result（规则得分 ≥95 视为达标）",
+            "note": "规则 4/5"
+          }
+        ],
+        "qualityRows": 2
+      }
+    }
+  ],
+  "coverage": {
+    "summary": {
+      "automated": 37,
+      "partial": 11,
+      "manual": 2,
+      "blocked": 5
+    },
+    "groups": [
+      {
+        "id": "TC",
+        "name": "治理",
+        "cases": [
+          {
+            "id": "TC-01",
+            "scene": "重复字典编码",
+            "status": "automated",
+            "ref": "standard.api.test.js"
+          },
+          {
+            "id": "TC-02",
+            "scene": "非法正则保存",
+            "status": "automated",
+            "ref": "standard.api.test.js"
+          },
+          {
+            "id": "TC-03",
+            "scene": "采集任务重复触发",
+            "status": "automated",
+            "ref": "metadata.api.test.js"
+          },
+          {
+            "id": "TC-04",
+            "scene": "iTop 不可达",
+            "status": "partial",
+            "ref": "collector.test.js",
+            "note": "适配器层覆盖；真实网络故障注入需 iTop 环境"
+          },
+          {
+            "id": "TC-05",
+            "scene": "连续两次采集",
+            "status": "automated",
+            "ref": "collector.test.js"
+          },
+          {
+            "id": "TC-06",
+            "scene": "IP 重复",
+            "status": "automated",
+            "ref": "quality.test.js + 验收数据集脏数据"
+          },
+          {
+            "id": "TC-07",
+            "scene": "U 位越界/重叠",
+            "status": "automated",
+            "ref": "quality.test.js + 验收数据集脏数据"
+          },
+          {
+            "id": "TC-08",
+            "scene": "编码不合规",
+            "status": "automated",
+            "ref": "quality.test.js + 验收数据集脏数据"
+          },
+          {
+            "id": "TC-09",
+            "scene": "跨源机房不一致",
+            "status": "automated",
+            "ref": "quality.test.js + 验收数据集脏数据"
+          },
+          {
+            "id": "TC-10",
+            "scene": "修改标准留痕",
+            "status": "automated",
+            "ref": "audit.api.test.js"
+          },
+          {
+            "id": "TC-11",
+            "scene": "viewer 调写接口",
+            "status": "automated",
+            "ref": "api-smoke.json + scope.test.js"
+          },
+          {
+            "id": "TC-12",
+            "scene": "导出 1 万行",
+            "status": "partial",
+            "ref": "ledger.test.js",
+            "note": "导出链路覆盖；1 万行压测需批量数据档位"
+          },
+          {
+            "id": "TC-13",
+            "scene": "服务重启迁移幂等",
+            "status": "automated",
+            "ref": "各 *.integration.test.js 迁移断言"
+          },
+          {
+            "id": "TC-14",
+            "scene": "存量接口回归",
+            "status": "automated",
+            "ref": "s5/s6/e2e/health 等套件"
+          },
+          {
+            "id": "TC-15",
+            "scene": "导入模板 BOM",
+            "status": "automated",
+            "ref": "importer.test.js"
+          },
+          {
+            "id": "TC-16",
+            "scene": "导入表头缺列/多列",
+            "status": "automated",
+            "ref": "importer.test.js"
+          },
+          {
+            "id": "TC-17",
+            "scene": "导入父级不存在",
+            "status": "partial",
+            "ref": "importer.test.js",
+            "note": "行级错误码覆盖，端到端需 iTop 数据"
+          },
+          {
+            "id": "TC-18",
+            "scene": "批次内 external_id 重复",
+            "status": "automated",
+            "ref": "importer.test.js"
+          },
+          {
+            "id": "TC-19",
+            "scene": "同文件重复导入",
+            "status": "automated",
+            "ref": "importer.test.js"
+          },
+          {
+            "id": "TC-20",
+            "scene": "导入与采集同码",
+            "status": "partial",
+            "ref": "importer.test.js"
+          },
+          {
+            "id": "TC-21",
+            "scene": "错误报告下载",
+            "status": "automated",
+            "ref": "importer.test.js"
+          },
+          {
+            "id": "TC-22",
+            "scene": "采集/导入自动注册元数据",
+            "status": "automated",
+            "ref": "metadata.api.test.js"
+          },
+          {
+            "id": "TC-23~32",
+            "scene": "元数据判重、标签 CRUD、批量、删除联动、上限与颜色校验",
+            "status": "automated",
+            "ref": "metadata.api.test.js"
+          }
+        ]
+      },
+      {
+        "id": "OC",
+        "name": "运维",
+        "cases": [
+          {
+            "id": "OC-01",
+            "scene": "采集正常/超时/认证失败/离线",
+            "status": "automated",
+            "ref": "ops.collect-adapter.test.js"
+          },
+          {
+            "id": "OC-02",
+            "scene": "阈值触发产生 1 条告警",
+            "status": "automated",
+            "ref": "ops.alert.test.js"
+          },
+          {
+            "id": "OC-03",
+            "scene": "并发重复触发仍 1 条",
+            "status": "automated",
+            "ref": "ops.alert.test.js"
+          },
+          {
+            "id": "OC-04",
+            "scene": "持续时长第 5 分钟才告警",
+            "status": "automated",
+            "ref": "ops.alert.test.js"
+          },
+          {
+            "id": "OC-05",
+            "scene": "重启后计时连续",
+            "status": "automated",
+            "ref": "ops.integration.test.js"
+          },
+          {
+            "id": "OC-06",
+            "scene": "同规则两台设备独立计时",
+            "status": "automated",
+            "ref": "ops.alert.test.js"
+          },
+          {
+            "id": "OC-07",
+            "scene": "机柜根告警不重复通知",
+            "status": "automated",
+            "ref": "ops.alert-scope.test.js"
+          },
+          {
+            "id": "OC-08",
+            "scene": "条件恢复自动清除",
+            "status": "automated",
+            "ref": "ops.alert.test.js"
+          },
+          {
+            "id": "OC-09",
+            "scene": "告警转工单幂等",
+            "status": "partial",
+            "ref": "ops.itop.test.js",
+            "note": "iTop 不可达时返回 OPS-5020 由单测覆盖；真实建单见 WC 组"
+          },
+          {
+            "id": "OC-10",
+            "scene": "3D 30s 内变色",
+            "status": "manual",
+            "ref": "§10.4 第 1 步（/datacenter3d）"
+          },
+          {
+            "id": "OC-11",
+            "scene": "1000 台查询 P95",
+            "status": "partial",
+            "ref": "ops.report.test.js",
+            "note": "查询逻辑覆盖；P95 需 1000 台压测档位"
+          },
+          {
+            "id": "OC-12",
+            "scene": "latest 模式恒 1 行",
+            "status": "automated",
+            "ref": "ops.integration.test.js"
+          },
+          {
+            "id": "OC-13",
+            "scene": "分区清理只删过期",
+            "status": "automated",
+            "ref": "ops.integration.test.js"
+          },
+          {
+            "id": "OC-14",
+            "scene": "凭据无敏感字段",
+            "status": "automated",
+            "ref": "ops.credential.test.js"
+          },
+          {
+            "id": "OC-15",
+            "scene": "权限矩阵",
+            "status": "automated",
+            "ref": "ops.auth.test.js + api-smoke.json"
+          }
+        ]
+      },
+      {
+        "id": "WC",
+        "name": "工单",
+        "cases": [
+          {
+            "id": "WC-01",
+            "scene": "三类工单创建",
+            "status": "blocked",
+            "ref": "fixtures/workorders.json",
+            "note": "依赖 iTop REST；离线/无 iTop 时为 BLOCKED"
+          },
+          {
+            "id": "WC-02",
+            "scene": "流转按钮可用性",
+            "status": "blocked",
+            "ref": "§10.4 第 8 步",
+            "note": "需 iTop 工单实例"
+          },
+          {
+            "id": "WC-03",
+            "scene": "SLA 倒计时",
+            "status": "blocked",
+            "ref": "§10.4 第 8 步",
+            "note": "需 iTop SLA 数据"
+          },
+          {
+            "id": "WC-04",
+            "scene": "3D 定位",
+            "status": "manual",
+            "ref": "§10.4 第 8 步"
+          },
+          {
+            "id": "WC-05",
+            "scene": "告警转工单关联 alarm_id",
+            "status": "blocked",
+            "ref": "fixtures/workorders.json",
+            "note": "需 iTop"
+          },
+          {
+            "id": "WC-06",
+            "scene": "数据权限仅见本机房",
+            "status": "blocked",
+            "ref": "§10.4 第 8 步",
+            "note": "需 iTop 工单样本"
+          },
+          {
+            "id": "WC-07",
+            "scene": "合规导出",
+            "status": "partial",
+            "ref": "audit.api.test.js",
+            "note": "治理侧导出已覆盖；工单导出依赖 iTop"
+          }
+        ]
+      },
+      {
+        "id": "XC",
+        "name": "跨模块",
+        "cases": [
+          {
+            "id": "XC-01",
+            "scene": "资产四层一致性",
+            "status": "partial",
+            "ref": "run-acceptance.mjs dataset 阶段",
+            "note": "校验 dg_asset ↔ ops_asset_ref；3D/iTop 两层需现场环境"
+          },
+          {
+            "id": "XC-02",
+            "scene": "治理字典 → 运维指标引用一致",
+            "status": "partial",
+            "ref": "e2e.api.test.js"
+          },
+          {
+            "id": "XC-03",
+            "scene": "运维元数据 → 治理地图",
+            "status": "partial",
+            "ref": "metadata.api.test.js"
+          },
+          {
+            "id": "XC-04",
+            "scene": "全链路审计",
+            "status": "automated",
+            "ref": "audit.api.test.js + ops.integration.test.js"
+          }
+        ]
+      },
+      {
+        "id": "IC",
+        "name": "智能场景",
+        "cases": [
+          {
+            "id": "IC-01",
+            "scene": "异常检测回放",
+            "status": "automated",
+            "ref": "ops.i1.test.js + ops.i0.test.js"
+          },
+          {
+            "id": "IC-02",
+            "scene": "告警聚合",
+            "status": "automated",
+            "ref": "ops.i1.test.js"
+          },
+          {
+            "id": "IC-03",
+            "scene": "根因回放 Top3",
+            "status": "automated",
+            "ref": "ops.i2.test.js + ops.i2.integration.test.js"
+          },
+          {
+            "id": "IC-04",
+            "scene": "自动处置演练 dry-run/真实/回退",
+            "status": "automated",
+            "ref": "ops.i3.test.js + ops.i3.integration.test.js + api-smoke.json 场景"
+          },
+          {
+            "id": "IC-05",
+            "scene": "自治等级晋升/降级",
+            "status": "automated",
+            "ref": "ops.i3.test.js + ops.i4.test.js"
+          },
+          {
+            "id": "IC-06",
+            "scene": "效果评估 M 指标",
+            "status": "partial",
+            "ref": "run-acceptance.mjs metrics 阶段",
+            "note": "公式与取数可复现；生产基线缺失时返回 null，不伪造达标"
+          }
+        ]
+      }
+    ],
+    "demoSteps": [
+      {
+        "step": 1,
+        "scene": "3D 场景与实时状态",
+        "status": "manual",
+        "ref": "/datacenter3d"
+      },
+      {
+        "step": 2,
+        "scene": "字典新增/修改 + 变更快照",
+        "status": "manual",
+        "ref": "/governance/standard/dict + /governance/audit/change"
+      },
+      {
+        "step": 3,
+        "scene": "机柜模板下载→上传预检→执行→错误报告",
+        "status": "partial",
+        "ref": "importer.test.js"
+      },
+      {
+        "step": 4,
+        "scene": "台账筛选导出 CSV",
+        "status": "partial",
+        "ref": "ledger.test.js"
+      },
+      {
+        "step": 5,
+        "scene": "质量任务 + 血缘图",
+        "status": "partial",
+        "ref": "quality.test.js + lineage.test.js"
+      },
+      {
+        "step": 6,
+        "scene": "手动采集与趋势",
+        "status": "manual",
+        "ref": "/ops/collect"
+      },
+      {
+        "step": 7,
+        "scene": "告警确认→清除→转工单",
+        "status": "partial",
+        "ref": "ops.alert.test.js；转工单依赖 iTop"
+      },
+      {
+        "step": 8,
+        "scene": "工单流转 + 3D 定位",
+        "status": "blocked",
+        "ref": "依赖 iTop 与 3D 实例"
+      },
+      {
+        "step": 9,
+        "scene": "审计导出 + 依赖审计",
+        "status": "partial",
+        "ref": "audit.api.test.js"
+      },
+      {
+        "step": 10,
+        "scene": "断网 compose 重启",
+        "status": "blocked",
+        "ref": "需离线 Docker 环境"
+      }
+    ]
+  }
+}

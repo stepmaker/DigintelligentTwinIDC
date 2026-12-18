@@ -1,0 +1,4557 @@
+{
+  "metadata": {
+    "source": "iTop 联动仿真数据",
+    "generated_at": "2026-12-01 10:00:00",
+    "ticket_scale": 120,
+    "change_scale": 24,
+    "ci_rel_scale": 115,
+    "asset_code_style": "BJ-{SRV/NET-SW/NET-RTR/NET-FW/STOR/RACK/ENV-AC/ENV-UPS/ENC}-NNN",
+    "distribution_by_class": {
+      "Incident": 72,
+      "Change": 24,
+      "Problem": 14,
+      "Request": 10
+    },
+    "distribution_by_recent": {
+      "last_30_days": 60,
+      "30_180_days": 60
+    },
+    "incident_status": {
+      "Resolved": 40,
+      "New": 11,
+      "InProgress": 8,
+      "Closed": 10,
+      "Assigned": 3
+    },
+    "change_status": {
+      "Assigned": 1,
+      "Resolved": 15,
+      "Planned": 1,
+      "Closed": 5,
+      "Approved": 1,
+      "InProgress": 1
+    },
+    "problem_status": {
+      "Closed": 3,
+      "New": 1,
+      "Resolved": 8,
+      "Assigned": 2
+    },
+    "request_status": {
+      "New": 1,
+      "Closed": 2,
+      "Assigned": 1,
+      "Resolved": 6
+    },
+    "change_stats": {
+      "by_type": {
+        "planned": 17,
+        "emergency": 5,
+        "standard": 2
+      },
+      "by_approval": {
+        "approved": 21,
+        "pending": 3
+      },
+      "result_distribution": {
+        "pending": 4,
+        "resolved": 17,
+        "rolledback": 3
+      },
+      "success_count": 17,
+      "rollback_count": 4
+    }
+  },
+  "tickets": [
+    {
+      "ticket_no": "INC-2026-0001",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "CDN 回源带宽打满",
+      "description": "[仿真] CDN 回源带宽打满，影响资产 BJ-SRV-028, BJ-STOR-007，已按 iTop 流程登记。",
+      "priority": 1,
+      "status": "Resolved",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-028",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-STOR-007",
+          "role": "related"
+        }
+      ],
+      "owner": "刘洋",
+      "opened_at": "2026-11-28 22:08:44",
+      "resolved_at": "2026-11-30 11:29:44",
+      "closed_at": null,
+      "failure_code": "FC-SW-003",
+      "root_cause": "容量规划不足",
+      "resolution": "扩容资源并调整告警阈值"
+    },
+    {
+      "ticket_no": "INC-2026-0002",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "MySQL 主从复制延迟 > 60s",
+      "description": "[仿真] MySQL 主从复制延迟 > 60s，影响资产 BJ-SRV-033, BJ-RACK-007，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "Resolved",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-033",
+          "role": "secondary"
+        },
+        {
+          "asset_code": "BJ-RACK-007",
+          "role": "primary"
+        }
+      ],
+      "owner": "网络组",
+      "opened_at": "2026-06-25 02:25:16",
+      "resolved_at": "2026-06-26 23:42:16",
+      "closed_at": null,
+      "failure_code": "FC-HW-001",
+      "root_cause": "容量规划不足",
+      "resolution": "重启异常服务实例并做根因整改"
+    },
+    {
+      "ticket_no": "CHG-2026-0003",
+      "ticket_class": "Change",
+      "ticket_class_label": "变更",
+      "title": "核心交换机固件升级 v7.0.3",
+      "description": "[仿真] 核心交换机固件升级 v7.0.3，影响资产 BJ-NET-FW-005，已按 iTop 流程登记。",
+      "priority": 4,
+      "status": "Assigned",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-FW-005",
+          "role": "secondary"
+        }
+      ],
+      "owner": "网络组",
+      "opened_at": "2026-11-03 02:51:48",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": null,
+      "resolution": null
+    },
+    {
+      "ticket_no": "CHG-2026-0004",
+      "ticket_class": "Change",
+      "ticket_class_label": "变更",
+      "title": "MySQL 参数调优上线",
+      "description": "[仿真] MySQL 参数调优上线，影响资产 BJ-STOR-007，已按 iTop 流程登记。",
+      "priority": 1,
+      "status": "Resolved",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-STOR-007",
+          "role": "primary"
+        }
+      ],
+      "owner": "网络组",
+      "opened_at": "2026-11-13 19:04:29",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "日志量异常膨胀",
+      "resolution": "升级固件至稳定版本"
+    },
+    {
+      "ticket_no": "CHG-2026-0005",
+      "ticket_class": "Change",
+      "ticket_class_label": "变更",
+      "title": "机房精密空调回风风道改造",
+      "description": "[仿真] 机房精密空调回风风道改造，影响资产 BJ-SRV-021, BJ-SRV-034, BJ-NET-SW-020，已按 iTop 流程登记。",
+      "priority": 5,
+      "status": "Planned",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-021",
+          "role": "related"
+        },
+        {
+          "asset_code": "BJ-SRV-034",
+          "role": "related"
+        },
+        {
+          "asset_code": "BJ-NET-SW-020",
+          "role": "primary"
+        }
+      ],
+      "owner": "张伟",
+      "opened_at": "2026-11-18 05:04:29",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": null,
+      "resolution": null
+    },
+    {
+      "ticket_no": "INC-2026-0006",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "数据库主库连接数打满",
+      "description": "[仿真] 数据库主库连接数打满，影响资产 BJ-NET-SW-002，已按 iTop 流程登记。",
+      "priority": 4,
+      "status": "New",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-SW-002",
+          "role": "related"
+        }
+      ],
+      "owner": "DBA组",
+      "opened_at": "2026-11-14 16:13:30",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": null,
+      "resolution": null
+    },
+    {
+      "ticket_no": "INC-2026-0007",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "HTTP 5xx 错误率突增",
+      "description": "[仿真] HTTP 5xx 错误率突增，影响资产 BJ-NET-FW-002, BJ-ENC-003，已按 iTop 流程登记。",
+      "priority": 4,
+      "status": "Resolved",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-FW-002",
+          "role": "related"
+        },
+        {
+          "asset_code": "BJ-ENC-003",
+          "role": "related"
+        }
+      ],
+      "owner": "陈明",
+      "opened_at": "2026-06-24 00:22:10",
+      "resolved_at": "2026-06-25 19:06:10",
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "磁盘空间耗尽",
+      "resolution": "补充缺失监控并闭环"
+    },
+    {
+      "ticket_no": "PRB-2026-0008",
+      "ticket_class": "Problem",
+      "ticket_class_label": "问题",
+      "title": "存储阵列控制器随机重启调查",
+      "description": "[仿真] 存储阵列控制器随机重启调查，影响资产 BJ-ENV-AC-003, BJ-SRV-033，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "Closed",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-ENV-AC-003",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-SRV-033",
+          "role": "secondary"
+        }
+      ],
+      "owner": "运维一组",
+      "opened_at": "2026-08-19 15:37:09",
+      "resolved_at": "2026-08-21 12:18:09",
+      "closed_at": "2026-08-21 13:15:09",
+      "failure_code": null,
+      "root_cause": "时钟不同步",
+      "resolution": "清理磁盘空间并设置自动清理"
+    },
+    {
+      "ticket_no": "INC-2026-0009",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "HTTP 5xx 错误率突增",
+      "description": "[仿真] HTTP 5xx 错误率突增，影响资产 BJ-ENC-002，已按 iTop 流程登记。",
+      "priority": 2,
+      "status": "InProgress",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-ENC-002",
+          "role": "secondary"
+        }
+      ],
+      "owner": "网络组",
+      "opened_at": "2026-11-07 20:17:52",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": null,
+      "resolution": null
+    },
+    {
+      "ticket_no": "CHG-2026-0010",
+      "ticket_class": "Change",
+      "ticket_class_label": "变更",
+      "title": "Kubernetes 集群节点扩容",
+      "description": "[仿真] Kubernetes 集群节点扩容，影响资产 BJ-RACK-002, BJ-NET-FW-006，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "Resolved",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-RACK-002",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-NET-FW-006",
+          "role": "related"
+        }
+      ],
+      "owner": "刘洋",
+      "opened_at": "2026-11-22 07:09:10",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "资源容量不足",
+      "resolution": "补充缺失监控并闭环"
+    },
+    {
+      "ticket_no": "INC-2026-0011",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "主机磁盘 /var 使用率超过 95%",
+      "description": "[仿真] 主机磁盘 /var 使用率超过 95%，影响资产 BJ-ENV-UPS-003，已按 iTop 流程登记。",
+      "priority": 2,
+      "status": "Resolved",
+      "impact_level": "critical",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-ENV-UPS-003",
+          "role": "secondary"
+        }
+      ],
+      "owner": "王磊",
+      "opened_at": "2026-07-26 13:16:42",
+      "resolved_at": "2026-07-26 23:55:42",
+      "closed_at": null,
+      "failure_code": "FC-ENV-002",
+      "root_cause": "时钟不同步",
+      "resolution": "补充缺失监控并闭环"
+    },
+    {
+      "ticket_no": "REQ-2026-0012",
+      "ticket_class": "Request",
+      "ticket_class_label": "请求",
+      "title": "申请 VPN 账号开通",
+      "description": "[仿真] 申请 VPN 账号开通，影响资产 BJ-NET-SW-018，已按 iTop 流程登记。",
+      "priority": 5,
+      "status": "New",
+      "impact_level": "low",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-SW-018",
+          "role": "secondary"
+        }
+      ],
+      "owner": "运维二组",
+      "opened_at": "2026-11-14 20:49:47",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": null,
+      "resolution": null
+    },
+    {
+      "ticket_no": "INC-2026-0013",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "日志采集器断流",
+      "description": "[仿真] 日志采集器断流，影响资产 BJ-ENV-UPS-004，已按 iTop 流程登记。",
+      "priority": 5,
+      "status": "InProgress",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-ENV-UPS-004",
+          "role": "secondary"
+        }
+      ],
+      "owner": "王磊",
+      "opened_at": "2026-11-14 14:33:45",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": null,
+      "resolution": null
+    },
+    {
+      "ticket_no": "CHG-2026-0014",
+      "ticket_class": "Change",
+      "ticket_class_label": "变更",
+      "title": "机房精密空调回风风道改造",
+      "description": "[仿真] 机房精密空调回风风道改造，影响资产 BJ-NET-SW-003, BJ-RACK-004, BJ-NET-RTR-003，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "Resolved",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-SW-003",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-RACK-004",
+          "role": "secondary"
+        },
+        {
+          "asset_code": "BJ-NET-RTR-003",
+          "role": "secondary"
+        }
+      ],
+      "owner": "网络组",
+      "opened_at": "2026-09-11 17:38:57",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "磁盘空间耗尽",
+      "resolution": "调整参数至推荐值"
+    },
+    {
+      "ticket_no": "PRB-2026-0015",
+      "ticket_class": "Problem",
+      "ticket_class_label": "问题",
+      "title": "机柜温度异常热点排查",
+      "description": "[仿真] 机柜温度异常热点排查，影响资产 BJ-NET-SW-020, BJ-NET-SW-009, BJ-SRV-016，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "New",
+      "impact_level": "low",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-SW-020",
+          "role": "secondary"
+        },
+        {
+          "asset_code": "BJ-NET-SW-009",
+          "role": "secondary"
+        },
+        {
+          "asset_code": "BJ-SRV-016",
+          "role": "related"
+        }
+      ],
+      "owner": "网络组",
+      "opened_at": "2026-11-30 06:35:08",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "调查中",
+      "resolution": "待制定根因修复方案"
+    },
+    {
+      "ticket_no": "CHG-2026-0016",
+      "ticket_class": "Change",
+      "ticket_class_label": "变更",
+      "title": "数据库主从切换演练",
+      "description": "[仿真] 数据库主从切换演练，影响资产 BJ-NET-SW-015，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "Resolved",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-SW-015",
+          "role": "secondary"
+        }
+      ],
+      "owner": "网络组",
+      "opened_at": "2026-10-20 03:45:27",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "磁盘空间耗尽",
+      "resolution": "补充缺失监控并闭环"
+    },
+    {
+      "ticket_no": "REQ-2026-0017",
+      "ticket_class": "Request",
+      "ticket_class_label": "请求",
+      "title": "申请 CDN 域名接入",
+      "description": "[仿真] 申请 CDN 域名接入，影响资产 BJ-SRV-029, BJ-SRV-002，已按 iTop 流程登记。",
+      "priority": 4,
+      "status": "Closed",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-029",
+          "role": "secondary"
+        },
+        {
+          "asset_code": "BJ-SRV-002",
+          "role": "secondary"
+        }
+      ],
+      "owner": "网络组",
+      "opened_at": "2026-07-22 05:56:51",
+      "resolved_at": "2026-07-24 16:25:51",
+      "closed_at": "2026-07-24 17:17:51",
+      "failure_code": null,
+      "root_cause": null,
+      "resolution": null
+    },
+    {
+      "ticket_no": "CHG-2026-0018",
+      "ticket_class": "Change",
+      "ticket_class_label": "变更",
+      "title": "MySQL 参数调优上线",
+      "description": "[仿真] MySQL 参数调优上线，影响资产 BJ-SRV-014，已按 iTop 流程登记。",
+      "priority": 2,
+      "status": "Resolved",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-014",
+          "role": "secondary"
+        }
+      ],
+      "owner": "刘洋",
+      "opened_at": "2026-08-04 17:08:48",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "磁盘空间耗尽",
+      "resolution": "扩容资源并调整告警阈值"
+    },
+    {
+      "ticket_no": "PRB-2026-0019",
+      "ticket_class": "Problem",
+      "ticket_class_label": "问题",
+      "title": "某业务系统响应缓慢共性问题",
+      "description": "[仿真] 某业务系统响应缓慢共性问题，影响资产 BJ-SRV-029, BJ-SRV-004, BJ-STOR-005，已按 iTop 流程登记。",
+      "priority": 4,
+      "status": "Resolved",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-029",
+          "role": "secondary"
+        },
+        {
+          "asset_code": "BJ-SRV-004",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-STOR-005",
+          "role": "related"
+        }
+      ],
+      "owner": "DBA组",
+      "opened_at": "2026-11-17 17:48:12",
+      "resolved_at": "2026-11-19 09:37:12",
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "供应商固件缺陷",
+      "resolution": "调整参数至推荐值"
+    },
+    {
+      "ticket_no": "INC-2026-0020",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "DNS 解析超时",
+      "description": "[仿真] DNS 解析超时，影响资产 BJ-SRV-005，已按 iTop 流程登记。",
+      "priority": 1,
+      "status": "Resolved",
+      "impact_level": "critical",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-005",
+          "role": "primary"
+        }
+      ],
+      "owner": "DBA组",
+      "opened_at": "2026-09-19 16:56:12",
+      "resolved_at": "2026-09-22 04:05:12",
+      "closed_at": null,
+      "failure_code": "FC-STORAGE-004",
+      "root_cause": "磁盘空间耗尽",
+      "resolution": "切换备机 / 备用链路"
+    },
+    {
+      "ticket_no": "INC-2026-0021",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "Prometheus target scrape failed",
+      "description": "[仿真] Prometheus target scrape failed，影响资产 BJ-NET-SW-009, BJ-SRV-031, BJ-ENC-003，已按 iTop 流程登记。",
+      "priority": 4,
+      "status": "New",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-SW-009",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-SRV-031",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-ENC-003",
+          "role": "primary"
+        }
+      ],
+      "owner": "赵刚",
+      "opened_at": "2026-11-21 17:26:12",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": null,
+      "resolution": null
+    },
+    {
+      "ticket_no": "INC-2026-0022",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "主机磁盘 /var 使用率超过 95%",
+      "description": "[仿真] 主机磁盘 /var 使用率超过 95%，影响资产 BJ-NET-SW-007, BJ-SRV-003, BJ-NET-SW-011，已按 iTop 流程登记。",
+      "priority": 2,
+      "status": "Resolved",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-SW-007",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-SRV-003",
+          "role": "related"
+        },
+        {
+          "asset_code": "BJ-NET-SW-011",
+          "role": "primary"
+        }
+      ],
+      "owner": "王磊",
+      "opened_at": "2026-07-05 07:43:14",
+      "resolved_at": "2026-07-05 19:15:14",
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "时钟不同步",
+      "resolution": "重启异常服务实例并做根因整改"
+    },
+    {
+      "ticket_no": "INC-2026-0023",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "负载均衡后端节点健康检查失败",
+      "description": "[仿真] 负载均衡后端节点健康检查失败，影响资产 BJ-NET-SW-002, BJ-ENV-AC-002，已按 iTop 流程登记。",
+      "priority": 2,
+      "status": "New",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-SW-002",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-ENV-AC-002",
+          "role": "secondary"
+        }
+      ],
+      "owner": "赵刚",
+      "opened_at": "2026-11-05 10:21:32",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": null,
+      "resolution": null
+    },
+    {
+      "ticket_no": "INC-2026-0024",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "精密空调回风温度超限",
+      "description": "[仿真] 精密空调回风温度超限，影响资产 BJ-STOR-007, BJ-SRV-023，已按 iTop 流程登记。",
+      "priority": 2,
+      "status": "New",
+      "impact_level": "low",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-STOR-007",
+          "role": "related"
+        },
+        {
+          "asset_code": "BJ-SRV-023",
+          "role": "related"
+        }
+      ],
+      "owner": "运维二组",
+      "opened_at": "2026-11-30 02:30:26",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": null,
+      "resolution": null
+    },
+    {
+      "ticket_no": "CHG-2026-0025",
+      "ticket_class": "Change",
+      "ticket_class_label": "变更",
+      "title": "vSphere 集群 ESXi 6.7 → 8.0 升级",
+      "description": "[仿真] vSphere 集群 ESXi 6.7 → 8.0 升级，影响资产 BJ-ENV-UPS-004, BJ-SRV-014，已按 iTop 流程登记。",
+      "priority": 4,
+      "status": "Closed",
+      "impact_level": "critical",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-ENV-UPS-004",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-SRV-014",
+          "role": "primary"
+        }
+      ],
+      "owner": "DBA组",
+      "opened_at": "2026-06-14 03:08:10",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "容量规划不足",
+      "resolution": "调整参数至推荐值"
+    },
+    {
+      "ticket_no": "INC-2026-0026",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "日志采集器断流",
+      "description": "[仿真] 日志采集器断流，影响资产 BJ-NET-SW-007, BJ-SRV-039, BJ-SRV-005，已按 iTop 流程登记。",
+      "priority": 2,
+      "status": "Closed",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-SW-007",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-SRV-039",
+          "role": "related"
+        },
+        {
+          "asset_code": "BJ-SRV-005",
+          "role": "primary"
+        }
+      ],
+      "owner": "刘洋",
+      "opened_at": "2026-11-12 11:38:11",
+      "resolved_at": "2026-11-14 07:10:11",
+      "closed_at": "2026-11-14 08:56:11",
+      "failure_code": "FC-HW-001",
+      "root_cause": "硬件老化故障",
+      "resolution": "清理磁盘空间并设置自动清理"
+    },
+    {
+      "ticket_no": "INC-2026-0027",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "日志采集器断流",
+      "description": "[仿真] 日志采集器断流，影响资产 BJ-NET-SW-017, BJ-SRV-036, BJ-SRV-025，已按 iTop 流程登记。",
+      "priority": 2,
+      "status": "Resolved",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-SW-017",
+          "role": "related"
+        },
+        {
+          "asset_code": "BJ-SRV-036",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-SRV-025",
+          "role": "related"
+        }
+      ],
+      "owner": "李强",
+      "opened_at": "2026-10-13 06:23:06",
+      "resolved_at": "2026-10-15 01:15:06",
+      "closed_at": null,
+      "failure_code": "FC-HW-001",
+      "root_cause": "时钟不同步",
+      "resolution": "更换故障硬件"
+    },
+    {
+      "ticket_no": "INC-2026-0028",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "KVM over IP 无响应",
+      "description": "[仿真] KVM over IP 无响应，影响资产 BJ-NET-RTR-006, BJ-NET-RTR-004，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "Closed",
+      "impact_level": "critical",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-RTR-006",
+          "role": "related"
+        },
+        {
+          "asset_code": "BJ-NET-RTR-004",
+          "role": "secondary"
+        }
+      ],
+      "owner": "王磊",
+      "opened_at": "2026-08-26 22:10:22",
+      "resolved_at": "2026-08-29 02:31:22",
+      "closed_at": "2026-08-29 05:22:22",
+      "failure_code": "FC-STORAGE-004",
+      "root_cause": "安全策略误拦截",
+      "resolution": "切换备机 / 备用链路"
+    },
+    {
+      "ticket_no": "INC-2026-0029",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "CDN 回源带宽打满",
+      "description": "[仿真] CDN 回源带宽打满，影响资产 BJ-STOR-010, BJ-NET-FW-006, BJ-ENV-AC-003，已按 iTop 流程登记。",
+      "priority": 1,
+      "status": "Resolved",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-STOR-010",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-NET-FW-006",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-ENV-AC-003",
+          "role": "primary"
+        }
+      ],
+      "owner": "陈明",
+      "opened_at": "2026-06-24 19:56:30",
+      "resolved_at": "2026-06-25 06:51:30",
+      "closed_at": null,
+      "failure_code": "FC-SW-003",
+      "root_cause": "容量规划不足",
+      "resolution": "补充缺失监控并闭环"
+    },
+    {
+      "ticket_no": "INC-2026-0030",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "KVM over IP 无响应",
+      "description": "[仿真] KVM over IP 无响应，影响资产 BJ-ENV-UPS-004, BJ-STOR-008，已按 iTop 流程登记。",
+      "priority": 2,
+      "status": "New",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-ENV-UPS-004",
+          "role": "secondary"
+        },
+        {
+          "asset_code": "BJ-STOR-008",
+          "role": "primary"
+        }
+      ],
+      "owner": "刘洋",
+      "opened_at": "2026-11-29 21:34:01",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": null,
+      "resolution": null
+    },
+    {
+      "ticket_no": "INC-2026-0031",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "Elasticsearch 集群 red",
+      "description": "[仿真] Elasticsearch 集群 red，影响资产 BJ-NET-SW-018, BJ-SRV-012，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "Closed",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-SW-018",
+          "role": "related"
+        },
+        {
+          "asset_code": "BJ-SRV-012",
+          "role": "related"
+        }
+      ],
+      "owner": "平台组",
+      "opened_at": "2026-07-18 10:57:10",
+      "resolved_at": "2026-07-18 13:53:10",
+      "closed_at": "2026-07-18 16:16:10",
+      "failure_code": "FC-ENV-002",
+      "root_cause": "供应商固件缺陷",
+      "resolution": "扩容资源并调整告警阈值"
+    },
+    {
+      "ticket_no": "CHG-2026-0032",
+      "ticket_class": "Change",
+      "ticket_class_label": "变更",
+      "title": "MySQL 参数调优上线",
+      "description": "[仿真] MySQL 参数调优上线，影响资产 BJ-SRV-012，已按 iTop 流程登记。",
+      "priority": 2,
+      "status": "Closed",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-012",
+          "role": "secondary"
+        }
+      ],
+      "owner": "刘洋",
+      "opened_at": "2026-11-29 15:54:32",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "升级引入回归",
+      "resolution": "调整参数至推荐值"
+    },
+    {
+      "ticket_no": "INC-2026-0033",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "Kafka broker 磁盘水位告警",
+      "description": "[仿真] Kafka broker 磁盘水位告警，影响资产 BJ-SRV-021，已按 iTop 流程登记。",
+      "priority": 2,
+      "status": "Assigned",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-021",
+          "role": "primary"
+        }
+      ],
+      "owner": "刘洋",
+      "opened_at": "2026-11-03 17:45:45",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": null,
+      "resolution": null
+    },
+    {
+      "ticket_no": "CHG-2026-0034",
+      "ticket_class": "Change",
+      "ticket_class_label": "变更",
+      "title": "MySQL 参数调优上线",
+      "description": "[仿真] MySQL 参数调优上线，影响资产 BJ-RACK-005, BJ-RACK-004，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "Resolved",
+      "impact_level": "critical",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-RACK-005",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-RACK-004",
+          "role": "related"
+        }
+      ],
+      "owner": "赵刚",
+      "opened_at": "2026-11-20 08:23:41",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "配置错误",
+      "resolution": "重启异常服务实例并做根因整改"
+    },
+    {
+      "ticket_no": "INC-2026-0035",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "精密空调回风温度超限",
+      "description": "[仿真] 精密空调回风温度超限，影响资产 BJ-SRV-038, BJ-RACK-011，已按 iTop 流程登记。",
+      "priority": 5,
+      "status": "InProgress",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-038",
+          "role": "secondary"
+        },
+        {
+          "asset_code": "BJ-RACK-011",
+          "role": "secondary"
+        }
+      ],
+      "owner": "王磊",
+      "opened_at": "2026-11-23 11:35:23",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": null,
+      "resolution": null
+    },
+    {
+      "ticket_no": "INC-2026-0036",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "DHCP 地址池耗尽",
+      "description": "[仿真] DHCP 地址池耗尽，影响资产 BJ-NET-RTR-007, BJ-ENV-UPS-002，已按 iTop 流程登记。",
+      "priority": 1,
+      "status": "Resolved",
+      "impact_level": "critical",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-RTR-007",
+          "role": "related"
+        },
+        {
+          "asset_code": "BJ-ENV-UPS-002",
+          "role": "secondary"
+        }
+      ],
+      "owner": "刘洋",
+      "opened_at": "2026-07-17 20:33:05",
+      "resolved_at": "2026-07-18 14:59:05",
+      "closed_at": null,
+      "failure_code": "FC-ENV-002",
+      "root_cause": "容量规划不足",
+      "resolution": "升级固件至稳定版本"
+    },
+    {
+      "ticket_no": "PRB-2026-0037",
+      "ticket_class": "Problem",
+      "ticket_class_label": "问题",
+      "title": "批次服务器周期性 OOM 根因分析",
+      "description": "[仿真] 批次服务器周期性 OOM 根因分析，影响资产 BJ-NET-FW-006，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "Resolved",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-FW-006",
+          "role": "primary"
+        }
+      ],
+      "owner": "陈明",
+      "opened_at": "2026-10-22 13:40:59",
+      "resolved_at": "2026-10-24 21:10:59",
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "升级引入回归",
+      "resolution": "调整参数至推荐值"
+    },
+    {
+      "ticket_no": "CHG-2026-0038",
+      "ticket_class": "Change",
+      "ticket_class_label": "变更",
+      "title": "存储阵列固件补丁 PL12 安装",
+      "description": "[仿真] 存储阵列固件补丁 PL12 安装，影响资产 BJ-STOR-009, BJ-ENC-001，已按 iTop 流程登记。",
+      "priority": 4,
+      "status": "Resolved",
+      "impact_level": "critical",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-STOR-009",
+          "role": "related"
+        },
+        {
+          "asset_code": "BJ-ENC-001",
+          "role": "primary"
+        }
+      ],
+      "owner": "平台组",
+      "opened_at": "2026-06-19 21:37:54",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "磁盘空间耗尽",
+      "resolution": "补充缺失监控并闭环"
+    },
+    {
+      "ticket_no": "CHG-2026-0039",
+      "ticket_class": "Change",
+      "ticket_class_label": "变更",
+      "title": "核心交换机固件升级 v7.0.3",
+      "description": "[仿真] 核心交换机固件升级 v7.0.3，影响资产 BJ-STOR-009, BJ-SRV-003，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "Resolved",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-STOR-009",
+          "role": "related"
+        },
+        {
+          "asset_code": "BJ-SRV-003",
+          "role": "primary"
+        }
+      ],
+      "owner": "张伟",
+      "opened_at": "2026-08-03 08:52:12",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "配置错误",
+      "resolution": "补充缺失监控并闭环"
+    },
+    {
+      "ticket_no": "INC-2026-0040",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "HTTP 5xx 错误率突增",
+      "description": "[仿真] HTTP 5xx 错误率突增，影响资产 BJ-SRV-026，已按 iTop 流程登记。",
+      "priority": 2,
+      "status": "Assigned",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-026",
+          "role": "secondary"
+        }
+      ],
+      "owner": "平台组",
+      "opened_at": "2026-11-12 19:49:48",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": null,
+      "resolution": null
+    },
+    {
+      "ticket_no": "INC-2026-0041",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "数据库主库连接数打满",
+      "description": "[仿真] 数据库主库连接数打满，影响资产 BJ-NET-SW-017, BJ-NET-SW-018, BJ-NET-RTR-005，已按 iTop 流程登记。",
+      "priority": 4,
+      "status": "Closed",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-SW-017",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-NET-SW-018",
+          "role": "secondary"
+        },
+        {
+          "asset_code": "BJ-NET-RTR-005",
+          "role": "related"
+        }
+      ],
+      "owner": "刘洋",
+      "opened_at": "2026-08-07 10:27:16",
+      "resolved_at": "2026-08-09 01:39:16",
+      "closed_at": "2026-08-09 04:09:16",
+      "failure_code": null,
+      "root_cause": "资源容量不足",
+      "resolution": "修复 ACL / 安全组 规则"
+    },
+    {
+      "ticket_no": "CHG-2026-0042",
+      "ticket_class": "Change",
+      "ticket_class_label": "变更",
+      "title": "防火墙 ACL 规则批量调整",
+      "description": "[仿真] 防火墙 ACL 规则批量调整，影响资产 BJ-STOR-006, BJ-SRV-001, BJ-SRV-025，已按 iTop 流程登记。",
+      "priority": 5,
+      "status": "Closed",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-STOR-006",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-SRV-001",
+          "role": "secondary"
+        },
+        {
+          "asset_code": "BJ-SRV-025",
+          "role": "related"
+        }
+      ],
+      "owner": "刘洋",
+      "opened_at": "2026-08-17 19:35:34",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "容量规划不足",
+      "resolution": "扩容资源并调整告警阈值"
+    },
+    {
+      "ticket_no": "INC-2026-0043",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "KVM over IP 无响应",
+      "description": "[仿真] KVM over IP 无响应，影响资产 BJ-NET-FW-003, BJ-SRV-020，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "Resolved",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-FW-003",
+          "role": "secondary"
+        },
+        {
+          "asset_code": "BJ-SRV-020",
+          "role": "primary"
+        }
+      ],
+      "owner": "张伟",
+      "opened_at": "2026-07-29 13:54:52",
+      "resolved_at": "2026-07-29 18:41:52",
+      "closed_at": null,
+      "failure_code": "FC-CFG-011",
+      "root_cause": "容量规划不足",
+      "resolution": "清理磁盘空间并设置自动清理"
+    },
+    {
+      "ticket_no": "REQ-2026-0044",
+      "ticket_class": "Request",
+      "ticket_class_label": "请求",
+      "title": "申请新增监控指标",
+      "description": "[仿真] 申请新增监控指标，影响资产 BJ-SRV-027，已按 iTop 流程登记。",
+      "priority": 4,
+      "status": "Assigned",
+      "impact_level": "low",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-027",
+          "role": "primary"
+        }
+      ],
+      "owner": "网络组",
+      "opened_at": "2026-11-10 19:45:59",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": null,
+      "resolution": null
+    },
+    {
+      "ticket_no": "INC-2026-0045",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "核心交换机端口 flap",
+      "description": "[仿真] 核心交换机端口 flap，影响资产 BJ-SRV-005, BJ-NET-SW-014, BJ-SRV-028，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "Resolved",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-005",
+          "role": "related"
+        },
+        {
+          "asset_code": "BJ-NET-SW-014",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-SRV-028",
+          "role": "primary"
+        }
+      ],
+      "owner": "王磊",
+      "opened_at": "2026-10-20 15:26:57",
+      "resolved_at": "2026-10-22 21:41:57",
+      "closed_at": null,
+      "failure_code": "FC-APP-021",
+      "root_cause": "供应商固件缺陷",
+      "resolution": "清理磁盘空间并设置自动清理"
+    },
+    {
+      "ticket_no": "INC-2026-0046",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "Elasticsearch 集群 red",
+      "description": "[仿真] Elasticsearch 集群 red，影响资产 BJ-NET-RTR-007, BJ-NET-RTR-003，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "InProgress",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-RTR-007",
+          "role": "secondary"
+        },
+        {
+          "asset_code": "BJ-NET-RTR-003",
+          "role": "secondary"
+        }
+      ],
+      "owner": "张伟",
+      "opened_at": "2026-11-06 01:34:14",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": null,
+      "resolution": null
+    },
+    {
+      "ticket_no": "CHG-2026-0047",
+      "ticket_class": "Change",
+      "ticket_class_label": "变更",
+      "title": "数据库主从切换演练",
+      "description": "[仿真] 数据库主从切换演练，影响资产 BJ-SRV-005, BJ-NET-FW-006, BJ-NET-SW-007，已按 iTop 流程登记。",
+      "priority": 1,
+      "status": "Resolved",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-005",
+          "role": "related"
+        },
+        {
+          "asset_code": "BJ-NET-FW-006",
+          "role": "secondary"
+        },
+        {
+          "asset_code": "BJ-NET-SW-007",
+          "role": "primary"
+        }
+      ],
+      "owner": "安全组",
+      "opened_at": "2026-10-13 01:14:48",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "供应商固件缺陷",
+      "resolution": "切换备机 / 备用链路"
+    },
+    {
+      "ticket_no": "INC-2026-0048",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "UPS 电池告警",
+      "description": "[仿真] UPS 电池告警，影响资产 BJ-SRV-018，已按 iTop 流程登记。",
+      "priority": 4,
+      "status": "InProgress",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-018",
+          "role": "secondary"
+        }
+      ],
+      "owner": "运维一组",
+      "opened_at": "2026-11-21 04:45:33",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": null,
+      "resolution": null
+    },
+    {
+      "ticket_no": "REQ-2026-0049",
+      "ticket_class": "Request",
+      "ticket_class_label": "请求",
+      "title": "申请磁盘空间扩容",
+      "description": "[仿真] 申请磁盘空间扩容，影响资产 BJ-SRV-026, BJ-NET-SW-001，已按 iTop 流程登记。",
+      "priority": 5,
+      "status": "Resolved",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-026",
+          "role": "related"
+        },
+        {
+          "asset_code": "BJ-NET-SW-001",
+          "role": "primary"
+        }
+      ],
+      "owner": "王磊",
+      "opened_at": "2026-11-23 23:44:46",
+      "resolved_at": "2026-11-25 04:01:46",
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": null,
+      "resolution": null
+    },
+    {
+      "ticket_no": "CHG-2026-0050",
+      "ticket_class": "Change",
+      "ticket_class_label": "变更",
+      "title": "业务系统证书更换",
+      "description": "[仿真] 业务系统证书更换，影响资产 BJ-STOR-003，已按 iTop 流程登记。",
+      "priority": 1,
+      "status": "Approved",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-STOR-003",
+          "role": "secondary"
+        }
+      ],
+      "owner": "刘洋",
+      "opened_at": "2026-11-08 21:34:25",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": null,
+      "resolution": null
+    },
+    {
+      "ticket_no": "INC-2026-0051",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "负载均衡后端节点健康检查失败",
+      "description": "[仿真] 负载均衡后端节点健康检查失败，影响资产 BJ-ENC-004，已按 iTop 流程登记。",
+      "priority": 1,
+      "status": "InProgress",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-ENC-004",
+          "role": "primary"
+        }
+      ],
+      "owner": "运维一组",
+      "opened_at": "2026-11-13 01:16:56",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": null,
+      "resolution": null
+    },
+    {
+      "ticket_no": "REQ-2026-0052",
+      "ticket_class": "Request",
+      "ticket_class_label": "请求",
+      "title": "申请 CDN 域名接入",
+      "description": "[仿真] 申请 CDN 域名接入，影响资产 BJ-STOR-009, BJ-STOR-006, BJ-NET-SW-009，已按 iTop 流程登记。",
+      "priority": 4,
+      "status": "Closed",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-STOR-009",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-STOR-006",
+          "role": "secondary"
+        },
+        {
+          "asset_code": "BJ-NET-SW-009",
+          "role": "related"
+        }
+      ],
+      "owner": "运维一组",
+      "opened_at": "2026-10-26 05:51:17",
+      "resolved_at": "2026-10-28 13:21:17",
+      "closed_at": "2026-10-28 14:29:17",
+      "failure_code": null,
+      "root_cause": null,
+      "resolution": null
+    },
+    {
+      "ticket_no": "INC-2026-0053",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "服务器内存 ECC 纠错激增",
+      "description": "[仿真] 服务器内存 ECC 纠错激增，影响资产 BJ-SRV-002, BJ-ENV-UPS-001, BJ-SRV-006，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "New",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-002",
+          "role": "related"
+        },
+        {
+          "asset_code": "BJ-ENV-UPS-001",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-SRV-006",
+          "role": "primary"
+        }
+      ],
+      "owner": "赵刚",
+      "opened_at": "2026-11-12 13:41:59",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": null,
+      "resolution": null
+    },
+    {
+      "ticket_no": "INC-2026-0054",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "DHCP 地址池耗尽",
+      "description": "[仿真] DHCP 地址池耗尽，影响资产 BJ-SRV-032, BJ-NET-SW-016, BJ-SRV-034，已按 iTop 流程登记。",
+      "priority": 5,
+      "status": "Closed",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-032",
+          "role": "secondary"
+        },
+        {
+          "asset_code": "BJ-NET-SW-016",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-SRV-034",
+          "role": "secondary"
+        }
+      ],
+      "owner": "运维二组",
+      "opened_at": "2026-11-06 12:00:44",
+      "resolved_at": "2026-11-06 21:43:44",
+      "closed_at": "2026-11-06 23:52:44",
+      "failure_code": "FC-HW-001",
+      "root_cause": "供应商固件缺陷",
+      "resolution": "修复 ACL / 安全组 规则"
+    },
+    {
+      "ticket_no": "INC-2026-0055",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "DNS 解析超时",
+      "description": "[仿真] DNS 解析超时，影响资产 BJ-STOR-002, BJ-SRV-031，已按 iTop 流程登记。",
+      "priority": 4,
+      "status": "InProgress",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-STOR-002",
+          "role": "related"
+        },
+        {
+          "asset_code": "BJ-SRV-031",
+          "role": "related"
+        }
+      ],
+      "owner": "陈明",
+      "opened_at": "2026-11-02 15:54:08",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": null,
+      "resolution": null
+    },
+    {
+      "ticket_no": "INC-2026-0056",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "Elasticsearch 集群 red",
+      "description": "[仿真] Elasticsearch 集群 red，影响资产 BJ-STOR-002，已按 iTop 流程登记。",
+      "priority": 4,
+      "status": "Resolved",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-STOR-002",
+          "role": "related"
+        }
+      ],
+      "owner": "陈明",
+      "opened_at": "2026-11-26 17:35:10",
+      "resolved_at": "2026-11-27 03:11:10",
+      "closed_at": null,
+      "failure_code": "FC-NET-002",
+      "root_cause": "日志量异常膨胀",
+      "resolution": "扩容资源并调整告警阈值"
+    },
+    {
+      "ticket_no": "INC-2026-0057",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "数据库主库连接数打满",
+      "description": "[仿真] 数据库主库连接数打满，影响资产 BJ-SRV-023，已按 iTop 流程登记。",
+      "priority": 4,
+      "status": "New",
+      "impact_level": "critical",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-023",
+          "role": "primary"
+        }
+      ],
+      "owner": "王磊",
+      "opened_at": "2026-11-04 16:42:05",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": null,
+      "resolution": null
+    },
+    {
+      "ticket_no": "INC-2026-0058",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "数据库主库连接数打满",
+      "description": "[仿真] 数据库主库连接数打满，影响资产 BJ-NET-SW-012, BJ-NET-FW-003，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "Resolved",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-SW-012",
+          "role": "related"
+        },
+        {
+          "asset_code": "BJ-NET-FW-003",
+          "role": "related"
+        }
+      ],
+      "owner": "刘洋",
+      "opened_at": "2026-08-23 18:03:44",
+      "resolved_at": "2026-08-25 15:52:44",
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "磁盘空间耗尽",
+      "resolution": "补充缺失监控并闭环"
+    },
+    {
+      "ticket_no": "REQ-2026-0059",
+      "ticket_class": "Request",
+      "ticket_class_label": "请求",
+      "title": "申请证书签发",
+      "description": "[仿真] 申请证书签发，影响资产 BJ-ENC-001, BJ-SRV-015, BJ-NET-RTR-004，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "Resolved",
+      "impact_level": "critical",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-ENC-001",
+          "role": "related"
+        },
+        {
+          "asset_code": "BJ-SRV-015",
+          "role": "related"
+        },
+        {
+          "asset_code": "BJ-NET-RTR-004",
+          "role": "primary"
+        }
+      ],
+      "owner": "刘洋",
+      "opened_at": "2026-11-11 05:34:53",
+      "resolved_at": "2026-11-12 09:05:53",
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": null,
+      "resolution": null
+    },
+    {
+      "ticket_no": "INC-2026-0060",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "服务器 CPU 持续高于 95%",
+      "description": "[仿真] 服务器 CPU 持续高于 95%，影响资产 BJ-NET-FW-006, BJ-NET-RTR-008, BJ-SRV-033，已按 iTop 流程登记。",
+      "priority": 4,
+      "status": "Resolved",
+      "impact_level": "critical",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-FW-006",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-NET-RTR-008",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-SRV-033",
+          "role": "primary"
+        }
+      ],
+      "owner": "运维一组",
+      "opened_at": "2026-10-06 14:48:26",
+      "resolved_at": "2026-10-08 05:48:26",
+      "closed_at": null,
+      "failure_code": "FC-STORAGE-004",
+      "root_cause": "资源容量不足",
+      "resolution": "调整参数至推荐值"
+    },
+    {
+      "ticket_no": "INC-2026-0061",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "核心交换机端口 flap",
+      "description": "[仿真] 核心交换机端口 flap，影响资产 BJ-SRV-023, BJ-STOR-008，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "Resolved",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-023",
+          "role": "related"
+        },
+        {
+          "asset_code": "BJ-STOR-008",
+          "role": "secondary"
+        }
+      ],
+      "owner": "赵刚",
+      "opened_at": "2026-07-31 08:37:57",
+      "resolved_at": "2026-08-02 20:19:57",
+      "closed_at": null,
+      "failure_code": "FC-DB-005",
+      "root_cause": "供应商固件缺陷",
+      "resolution": "修复 ACL / 安全组 规则"
+    },
+    {
+      "ticket_no": "PRB-2026-0062",
+      "ticket_class": "Problem",
+      "ticket_class_label": "问题",
+      "title": "负载均衡后端连接泄漏问题",
+      "description": "[仿真] 负载均衡后端连接泄漏问题，影响资产 BJ-SRV-040, BJ-RACK-004，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "Resolved",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-040",
+          "role": "related"
+        },
+        {
+          "asset_code": "BJ-RACK-004",
+          "role": "primary"
+        }
+      ],
+      "owner": "网络组",
+      "opened_at": "2026-11-03 02:26:00",
+      "resolved_at": "2026-11-04 16:32:00",
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "供应商固件缺陷",
+      "resolution": "修复 ACL / 安全组 规则"
+    },
+    {
+      "ticket_no": "INC-2026-0063",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "CDN 回源带宽打满",
+      "description": "[仿真] CDN 回源带宽打满，影响资产 BJ-SRV-030, BJ-RACK-009，已按 iTop 流程登记。",
+      "priority": 4,
+      "status": "New",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-030",
+          "role": "secondary"
+        },
+        {
+          "asset_code": "BJ-RACK-009",
+          "role": "primary"
+        }
+      ],
+      "owner": "网络组",
+      "opened_at": "2026-11-25 16:03:18",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": null,
+      "resolution": null
+    },
+    {
+      "ticket_no": "INC-2026-0064",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "精密空调回风温度超限",
+      "description": "[仿真] 精密空调回风温度超限，影响资产 BJ-SRV-026, BJ-NET-SW-008, BJ-SRV-039，已按 iTop 流程登记。",
+      "priority": 2,
+      "status": "Resolved",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-026",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-NET-SW-008",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-SRV-039",
+          "role": "primary"
+        }
+      ],
+      "owner": "李强",
+      "opened_at": "2026-10-03 04:35:34",
+      "resolved_at": "2026-10-04 16:35:34",
+      "closed_at": null,
+      "failure_code": "FC-CFG-011",
+      "root_cause": "配置错误",
+      "resolution": "升级固件至稳定版本"
+    },
+    {
+      "ticket_no": "PRB-2026-0065",
+      "ticket_class": "Problem",
+      "ticket_class_label": "问题",
+      "title": "机柜温度异常热点排查",
+      "description": "[仿真] 机柜温度异常热点排查，影响资产 BJ-NET-SW-015，已按 iTop 流程登记。",
+      "priority": 2,
+      "status": "Resolved",
+      "impact_level": "critical",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-SW-015",
+          "role": "related"
+        }
+      ],
+      "owner": "李强",
+      "opened_at": "2026-07-14 18:37:28",
+      "resolved_at": "2026-07-14 20:12:28",
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "磁盘空间耗尽",
+      "resolution": "扩容资源并调整告警阈值"
+    },
+    {
+      "ticket_no": "INC-2026-0066",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "负载均衡后端节点健康检查失败",
+      "description": "[仿真] 负载均衡后端节点健康检查失败，影响资产 BJ-NET-SW-014，已按 iTop 流程登记。",
+      "priority": 4,
+      "status": "Closed",
+      "impact_level": "critical",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-SW-014",
+          "role": "primary"
+        }
+      ],
+      "owner": "运维二组",
+      "opened_at": "2026-08-07 10:05:09",
+      "resolved_at": "2026-08-09 07:38:09",
+      "closed_at": "2026-08-09 09:25:09",
+      "failure_code": null,
+      "root_cause": "升级引入回归",
+      "resolution": "调整参数至推荐值"
+    },
+    {
+      "ticket_no": "INC-2026-0067",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "核心交换机端口 flap",
+      "description": "[仿真] 核心交换机端口 flap，影响资产 BJ-NET-RTR-006，已按 iTop 流程登记。",
+      "priority": 1,
+      "status": "Resolved",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-RTR-006",
+          "role": "related"
+        }
+      ],
+      "owner": "李强",
+      "opened_at": "2026-09-15 06:44:33",
+      "resolved_at": "2026-09-17 05:02:33",
+      "closed_at": null,
+      "failure_code": "FC-STORAGE-004",
+      "root_cause": "升级引入回归",
+      "resolution": "调整参数至推荐值"
+    },
+    {
+      "ticket_no": "CHG-2026-0068",
+      "ticket_class": "Change",
+      "ticket_class_label": "变更",
+      "title": "UPS 蓄电池更换",
+      "description": "[仿真] UPS 蓄电池更换，影响资产 BJ-STOR-002, BJ-STOR-005, BJ-SRV-033，已按 iTop 流程登记。",
+      "priority": 1,
+      "status": "Resolved",
+      "impact_level": "critical",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-STOR-002",
+          "role": "related"
+        },
+        {
+          "asset_code": "BJ-STOR-005",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-SRV-033",
+          "role": "primary"
+        }
+      ],
+      "owner": "网络组",
+      "opened_at": "2026-11-05 19:54:51",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "广播风暴",
+      "resolution": "调整参数至推荐值"
+    },
+    {
+      "ticket_no": "INC-2026-0069",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "DHCP 地址池耗尽",
+      "description": "[仿真] DHCP 地址池耗尽，影响资产 BJ-NET-FW-005, BJ-SRV-016, BJ-SRV-023，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "Resolved",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-FW-005",
+          "role": "secondary"
+        },
+        {
+          "asset_code": "BJ-SRV-016",
+          "role": "related"
+        },
+        {
+          "asset_code": "BJ-SRV-023",
+          "role": "related"
+        }
+      ],
+      "owner": "运维一组",
+      "opened_at": "2026-09-30 21:44:39",
+      "resolved_at": "2026-10-03 07:22:39",
+      "closed_at": null,
+      "failure_code": "FC-HW-001",
+      "root_cause": "硬件老化故障",
+      "resolution": "修复 ACL / 安全组 规则"
+    },
+    {
+      "ticket_no": "INC-2026-0070",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "Kafka broker 磁盘水位告警",
+      "description": "[仿真] Kafka broker 磁盘水位告警，影响资产 BJ-SRV-040, BJ-SRV-034，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "New",
+      "impact_level": "critical",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-040",
+          "role": "secondary"
+        },
+        {
+          "asset_code": "BJ-SRV-034",
+          "role": "related"
+        }
+      ],
+      "owner": "张伟",
+      "opened_at": "2026-11-15 20:06:22",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": null,
+      "resolution": null
+    },
+    {
+      "ticket_no": "INC-2026-0071",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "NTP 时钟漂移",
+      "description": "[仿真] NTP 时钟漂移，影响资产 BJ-SRV-019，已按 iTop 流程登记。",
+      "priority": 4,
+      "status": "Resolved",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-019",
+          "role": "related"
+        }
+      ],
+      "owner": "刘洋",
+      "opened_at": "2026-10-09 00:36:32",
+      "resolved_at": "2026-10-11 06:21:32",
+      "closed_at": null,
+      "failure_code": "FC-DB-005",
+      "root_cause": "日志量异常膨胀",
+      "resolution": "更换故障硬件"
+    },
+    {
+      "ticket_no": "INC-2026-0072",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "容器 Pod 反复 CrashLoop",
+      "description": "[仿真] 容器 Pod 反复 CrashLoop，影响资产 BJ-NET-SW-012, BJ-ENV-AC-003，已按 iTop 流程登记。",
+      "priority": 1,
+      "status": "Assigned",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-SW-012",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-ENV-AC-003",
+          "role": "primary"
+        }
+      ],
+      "owner": "陈明",
+      "opened_at": "2026-11-13 15:00:04",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": null,
+      "resolution": null
+    },
+    {
+      "ticket_no": "INC-2026-0073",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "防火墙会话表满导致丢包",
+      "description": "[仿真] 防火墙会话表满导致丢包，影响资产 BJ-SRV-008, BJ-NET-SW-010，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "Resolved",
+      "impact_level": "low",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-008",
+          "role": "secondary"
+        },
+        {
+          "asset_code": "BJ-NET-SW-010",
+          "role": "related"
+        }
+      ],
+      "owner": "陈明",
+      "opened_at": "2026-11-21 09:50:07",
+      "resolved_at": "2026-11-23 16:51:07",
+      "closed_at": null,
+      "failure_code": "FC-HW-001",
+      "root_cause": "配置错误",
+      "resolution": "调整参数至推荐值"
+    },
+    {
+      "ticket_no": "PRB-2026-0074",
+      "ticket_class": "Problem",
+      "ticket_class_label": "问题",
+      "title": "核心机房凌晨定时网络抖动",
+      "description": "[仿真] 核心机房凌晨定时网络抖动，影响资产 BJ-SRV-038, BJ-ENV-AC-001，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "Closed",
+      "impact_level": "critical",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-038",
+          "role": "related"
+        },
+        {
+          "asset_code": "BJ-ENV-AC-001",
+          "role": "primary"
+        }
+      ],
+      "owner": "平台组",
+      "opened_at": "2026-11-27 02:10:37",
+      "resolved_at": "2026-11-28 04:00:37",
+      "closed_at": "2026-11-28 05:15:37",
+      "failure_code": null,
+      "root_cause": "日志量异常膨胀",
+      "resolution": "补充缺失监控并闭环"
+    },
+    {
+      "ticket_no": "INC-2026-0075",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "Kafka broker 磁盘水位告警",
+      "description": "[仿真] Kafka broker 磁盘水位告警，影响资产 BJ-SRV-034，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "Resolved",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-034",
+          "role": "secondary"
+        }
+      ],
+      "owner": "陈明",
+      "opened_at": "2026-07-25 21:37:03",
+      "resolved_at": "2026-07-26 09:50:03",
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "时钟不同步",
+      "resolution": "修复 ACL / 安全组 规则"
+    },
+    {
+      "ticket_no": "INC-2026-0076",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "容器 Pod 反复 CrashLoop",
+      "description": "[仿真] 容器 Pod 反复 CrashLoop，影响资产 BJ-NET-RTR-001, BJ-NET-SW-008, BJ-RACK-008，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "New",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-RTR-001",
+          "role": "secondary"
+        },
+        {
+          "asset_code": "BJ-NET-SW-008",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-RACK-008",
+          "role": "primary"
+        }
+      ],
+      "owner": "赵刚",
+      "opened_at": "2026-11-09 08:35:49",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": null,
+      "resolution": null
+    },
+    {
+      "ticket_no": "INC-2026-0077",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "VPN 网关并发超限",
+      "description": "[仿真] VPN 网关并发超限，影响资产 BJ-NET-SW-002, BJ-NET-SW-009, BJ-SRV-030，已按 iTop 流程登记。",
+      "priority": 5,
+      "status": "Closed",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-SW-002",
+          "role": "secondary"
+        },
+        {
+          "asset_code": "BJ-NET-SW-009",
+          "role": "related"
+        },
+        {
+          "asset_code": "BJ-SRV-030",
+          "role": "secondary"
+        }
+      ],
+      "owner": "平台组",
+      "opened_at": "2026-11-28 01:31:54",
+      "resolved_at": "2026-11-29 11:32:54",
+      "closed_at": "2026-11-29 11:51:54",
+      "failure_code": null,
+      "root_cause": "磁盘空间耗尽",
+      "resolution": "修复 ACL / 安全组 规则"
+    },
+    {
+      "ticket_no": "INC-2026-0078",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "服务器电源 1+1 冗余丢失",
+      "description": "[仿真] 服务器电源 1+1 冗余丢失，影响资产 BJ-NET-SW-016，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "Resolved",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-SW-016",
+          "role": "related"
+        }
+      ],
+      "owner": "运维一组",
+      "opened_at": "2026-11-25 05:14:32",
+      "resolved_at": "2026-11-26 08:14:32",
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "安全策略误拦截",
+      "resolution": "清理磁盘空间并设置自动清理"
+    },
+    {
+      "ticket_no": "INC-2026-0079",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "DHCP 地址池耗尽",
+      "description": "[仿真] DHCP 地址池耗尽，影响资产 BJ-RACK-006，已按 iTop 流程登记。",
+      "priority": 2,
+      "status": "Resolved",
+      "impact_level": "critical",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-RACK-006",
+          "role": "primary"
+        }
+      ],
+      "owner": "张伟",
+      "opened_at": "2026-06-06 12:50:57",
+      "resolved_at": "2026-06-07 01:32:57",
+      "closed_at": null,
+      "failure_code": "FC-APP-021",
+      "root_cause": "应用代码缺陷",
+      "resolution": "更换故障硬件"
+    },
+    {
+      "ticket_no": "INC-2026-0080",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "存储 LUN I/O 延迟突增",
+      "description": "[仿真] 存储 LUN I/O 延迟突增，影响资产 BJ-SRV-026，已按 iTop 流程登记。",
+      "priority": 2,
+      "status": "Resolved",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-026",
+          "role": "secondary"
+        }
+      ],
+      "owner": "平台组",
+      "opened_at": "2026-11-04 18:16:34",
+      "resolved_at": "2026-11-04 19:37:34",
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "应用代码缺陷",
+      "resolution": "切换备机 / 备用链路"
+    },
+    {
+      "ticket_no": "INC-2026-0081",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "精密空调回风温度超限",
+      "description": "[仿真] 精密空调回风温度超限，影响资产 BJ-STOR-009, BJ-SRV-019, BJ-NET-SW-001，已按 iTop 流程登记。",
+      "priority": 4,
+      "status": "Resolved",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-STOR-009",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-SRV-019",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-NET-SW-001",
+          "role": "primary"
+        }
+      ],
+      "owner": "李强",
+      "opened_at": "2026-09-13 22:20:52",
+      "resolved_at": "2026-09-14 15:26:52",
+      "closed_at": null,
+      "failure_code": "FC-ENV-002",
+      "root_cause": "日志量异常膨胀",
+      "resolution": "调整参数至推荐值"
+    },
+    {
+      "ticket_no": "CHG-2026-0082",
+      "ticket_class": "Change",
+      "ticket_class_label": "变更",
+      "title": "存储阵列固件补丁 PL12 安装",
+      "description": "[仿真] 存储阵列固件补丁 PL12 安装，影响资产 BJ-ENV-UPS-004，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "InProgress",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-ENV-UPS-004",
+          "role": "primary"
+        }
+      ],
+      "owner": "李强",
+      "opened_at": "2026-11-07 11:57:14",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": null,
+      "resolution": null
+    },
+    {
+      "ticket_no": "INC-2026-0083",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "Prometheus target scrape failed",
+      "description": "[仿真] Prometheus target scrape failed，影响资产 BJ-SRV-024，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "Resolved",
+      "impact_level": "critical",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-024",
+          "role": "primary"
+        }
+      ],
+      "owner": "网络组",
+      "opened_at": "2026-07-11 04:30:05",
+      "resolved_at": "2026-07-11 07:05:05",
+      "closed_at": null,
+      "failure_code": "FC-HW-001",
+      "root_cause": "磁盘空间耗尽",
+      "resolution": "调整参数至推荐值"
+    },
+    {
+      "ticket_no": "REQ-2026-0084",
+      "ticket_class": "Request",
+      "ticket_class_label": "请求",
+      "title": "申请开放防火墙端口",
+      "description": "[仿真] 申请开放防火墙端口，影响资产 BJ-NET-SW-007, BJ-ENV-AC-004, BJ-SRV-005，已按 iTop 流程登记。",
+      "priority": 5,
+      "status": "Resolved",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-SW-007",
+          "role": "related"
+        },
+        {
+          "asset_code": "BJ-ENV-AC-004",
+          "role": "related"
+        },
+        {
+          "asset_code": "BJ-SRV-005",
+          "role": "secondary"
+        }
+      ],
+      "owner": "刘洋",
+      "opened_at": "2026-11-02 11:45:48",
+      "resolved_at": "2026-11-02 21:49:48",
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": null,
+      "resolution": null
+    },
+    {
+      "ticket_no": "CHG-2026-0085",
+      "ticket_class": "Change",
+      "ticket_class_label": "变更",
+      "title": "防火墙 ACL 规则批量调整",
+      "description": "[仿真] 防火墙 ACL 规则批量调整，影响资产 BJ-RACK-012，已按 iTop 流程登记。",
+      "priority": 2,
+      "status": "Resolved",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-RACK-012",
+          "role": "related"
+        }
+      ],
+      "owner": "陈明",
+      "opened_at": "2026-11-05 09:06:06",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "配置错误",
+      "resolution": "清理磁盘空间并设置自动清理"
+    },
+    {
+      "ticket_no": "INC-2026-0086",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "MySQL 主从复制延迟 > 60s",
+      "description": "[仿真] MySQL 主从复制延迟 > 60s，影响资产 BJ-ENV-AC-003，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "Resolved",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-ENV-AC-003",
+          "role": "primary"
+        }
+      ],
+      "owner": "李强",
+      "opened_at": "2026-11-01 14:37:37",
+      "resolved_at": "2026-11-02 17:55:37",
+      "closed_at": null,
+      "failure_code": "FC-SW-003",
+      "root_cause": "资源容量不足",
+      "resolution": "重启异常服务实例并做根因整改"
+    },
+    {
+      "ticket_no": "INC-2026-0087",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "KVM over IP 无响应",
+      "description": "[仿真] KVM over IP 无响应，影响资产 BJ-SRV-021，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "Resolved",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-021",
+          "role": "related"
+        }
+      ],
+      "owner": "王磊",
+      "opened_at": "2026-06-27 14:47:08",
+      "resolved_at": "2026-06-28 07:31:08",
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "上游依赖服务异常",
+      "resolution": "清理磁盘空间并设置自动清理"
+    },
+    {
+      "ticket_no": "CHG-2026-0088",
+      "ticket_class": "Change",
+      "ticket_class_label": "变更",
+      "title": "存储阵列固件补丁 PL12 安装",
+      "description": "[仿真] 存储阵列固件补丁 PL12 安装，影响资产 BJ-SRV-007, BJ-SRV-025，已按 iTop 流程登记。",
+      "priority": 2,
+      "status": "Resolved",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-007",
+          "role": "secondary"
+        },
+        {
+          "asset_code": "BJ-SRV-025",
+          "role": "primary"
+        }
+      ],
+      "owner": "安全组",
+      "opened_at": "2026-06-18 09:46:33",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "广播风暴",
+      "resolution": "更换故障硬件"
+    },
+    {
+      "ticket_no": "INC-2026-0089",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "负载均衡后端节点健康检查失败",
+      "description": "[仿真] 负载均衡后端节点健康检查失败，影响资产 BJ-SRV-022, BJ-ENV-AC-004, BJ-SRV-026，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "Resolved",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-022",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-ENV-AC-004",
+          "role": "secondary"
+        },
+        {
+          "asset_code": "BJ-SRV-026",
+          "role": "related"
+        }
+      ],
+      "owner": "DBA组",
+      "opened_at": "2026-09-13 20:39:11",
+      "resolved_at": "2026-09-15 06:47:11",
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "上游依赖服务异常",
+      "resolution": "补充缺失监控并闭环"
+    },
+    {
+      "ticket_no": "INC-2026-0090",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "DHCP 地址池耗尽",
+      "description": "[仿真] DHCP 地址池耗尽，影响资产 BJ-SRV-037, BJ-ENV-UPS-004，已按 iTop 流程登记。",
+      "priority": 2,
+      "status": "Resolved",
+      "impact_level": "critical",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-037",
+          "role": "secondary"
+        },
+        {
+          "asset_code": "BJ-ENV-UPS-004",
+          "role": "primary"
+        }
+      ],
+      "owner": "运维一组",
+      "opened_at": "2026-11-26 12:35:07",
+      "resolved_at": "2026-11-28 11:56:07",
+      "closed_at": null,
+      "failure_code": "FC-NET-002",
+      "root_cause": "时钟不同步",
+      "resolution": "扩容资源并调整告警阈值"
+    },
+    {
+      "ticket_no": "PRB-2026-0091",
+      "ticket_class": "Problem",
+      "ticket_class_label": "问题",
+      "title": "某业务系统响应缓慢共性问题",
+      "description": "[仿真] 某业务系统响应缓慢共性问题，影响资产 BJ-NET-SW-011，已按 iTop 流程登记。",
+      "priority": 4,
+      "status": "Resolved",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-SW-011",
+          "role": "secondary"
+        }
+      ],
+      "owner": "安全组",
+      "opened_at": "2026-11-18 10:12:41",
+      "resolved_at": "2026-11-20 19:33:41",
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "应用代码缺陷",
+      "resolution": "扩容资源并调整告警阈值"
+    },
+    {
+      "ticket_no": "INC-2026-0092",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "NTP 时钟漂移",
+      "description": "[仿真] NTP 时钟漂移，影响资产 BJ-NET-SW-009, BJ-NET-RTR-004, BJ-RACK-002，已按 iTop 流程登记。",
+      "priority": 2,
+      "status": "Resolved",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-SW-009",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-NET-RTR-004",
+          "role": "secondary"
+        },
+        {
+          "asset_code": "BJ-RACK-002",
+          "role": "secondary"
+        }
+      ],
+      "owner": "运维二组",
+      "opened_at": "2026-07-22 06:15:57",
+      "resolved_at": "2026-07-22 16:26:57",
+      "closed_at": null,
+      "failure_code": "FC-SW-003",
+      "root_cause": "广播风暴",
+      "resolution": "修复 ACL / 安全组 规则"
+    },
+    {
+      "ticket_no": "CHG-2026-0093",
+      "ticket_class": "Change",
+      "ticket_class_label": "变更",
+      "title": "机房精密空调回风风道改造",
+      "description": "[仿真] 机房精密空调回风风道改造，影响资产 BJ-NET-SW-017, BJ-SRV-009，已按 iTop 流程登记。",
+      "priority": 1,
+      "status": "Closed",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-SW-017",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-SRV-009",
+          "role": "related"
+        }
+      ],
+      "owner": "运维一组",
+      "opened_at": "2026-11-30 16:56:08",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "升级引入回归",
+      "resolution": "修复 ACL / 安全组 规则"
+    },
+    {
+      "ticket_no": "CHG-2026-0094",
+      "ticket_class": "Change",
+      "ticket_class_label": "变更",
+      "title": "数据库主从切换演练",
+      "description": "[仿真] 数据库主从切换演练，影响资产 BJ-SRV-005，已按 iTop 流程登记。",
+      "priority": 4,
+      "status": "Resolved",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-005",
+          "role": "related"
+        }
+      ],
+      "owner": "安全组",
+      "opened_at": "2026-08-20 04:33:48",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "磁盘空间耗尽",
+      "resolution": "调整参数至推荐值"
+    },
+    {
+      "ticket_no": "INC-2026-0095",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "MySQL 主从复制延迟 > 60s",
+      "description": "[仿真] MySQL 主从复制延迟 > 60s，影响资产 BJ-RACK-007, BJ-STOR-006，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "Resolved",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-RACK-007",
+          "role": "secondary"
+        },
+        {
+          "asset_code": "BJ-STOR-006",
+          "role": "related"
+        }
+      ],
+      "owner": "王磊",
+      "opened_at": "2026-10-25 13:49:33",
+      "resolved_at": "2026-10-25 18:39:33",
+      "closed_at": null,
+      "failure_code": "FC-DB-005",
+      "root_cause": "上游依赖服务异常",
+      "resolution": "扩容资源并调整告警阈值"
+    },
+    {
+      "ticket_no": "INC-2026-0096",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "VPN 网关并发超限",
+      "description": "[仿真] VPN 网关并发超限，影响资产 BJ-NET-RTR-007, BJ-SRV-027，已按 iTop 流程登记。",
+      "priority": 1,
+      "status": "InProgress",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-RTR-007",
+          "role": "secondary"
+        },
+        {
+          "asset_code": "BJ-SRV-027",
+          "role": "secondary"
+        }
+      ],
+      "owner": "刘洋",
+      "opened_at": "2026-11-05 12:52:20",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": null,
+      "resolution": null
+    },
+    {
+      "ticket_no": "INC-2026-0097",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "存储 LUN I/O 延迟突增",
+      "description": "[仿真] 存储 LUN I/O 延迟突增，影响资产 BJ-STOR-004, BJ-NET-SW-009，已按 iTop 流程登记。",
+      "priority": 1,
+      "status": "Closed",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-STOR-004",
+          "role": "secondary"
+        },
+        {
+          "asset_code": "BJ-NET-SW-009",
+          "role": "primary"
+        }
+      ],
+      "owner": "运维二组",
+      "opened_at": "2026-09-30 17:09:58",
+      "resolved_at": "2026-10-02 03:26:58",
+      "closed_at": "2026-10-02 05:40:58",
+      "failure_code": null,
+      "root_cause": "升级引入回归",
+      "resolution": "升级固件至稳定版本"
+    },
+    {
+      "ticket_no": "INC-2026-0098",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "VPN 网关并发超限",
+      "description": "[仿真] VPN 网关并发超限，影响资产 BJ-NET-SW-004, BJ-RACK-004, BJ-NET-SW-015，已按 iTop 流程登记。",
+      "priority": 4,
+      "status": "Resolved",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-SW-004",
+          "role": "related"
+        },
+        {
+          "asset_code": "BJ-RACK-004",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-NET-SW-015",
+          "role": "secondary"
+        }
+      ],
+      "owner": "张伟",
+      "opened_at": "2026-11-03 12:24:28",
+      "resolved_at": "2026-11-05 13:03:28",
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "广播风暴",
+      "resolution": "清理磁盘空间并设置自动清理"
+    },
+    {
+      "ticket_no": "PRB-2026-0099",
+      "ticket_class": "Problem",
+      "ticket_class_label": "问题",
+      "title": "跨站点 DNS 解析延迟根因",
+      "description": "[仿真] 跨站点 DNS 解析延迟根因，影响资产 BJ-SRV-034，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "Resolved",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-034",
+          "role": "secondary"
+        }
+      ],
+      "owner": "DBA组",
+      "opened_at": "2026-07-16 16:49:51",
+      "resolved_at": "2026-07-16 18:36:51",
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "磁盘空间耗尽",
+      "resolution": "清理磁盘空间并设置自动清理"
+    },
+    {
+      "ticket_no": "INC-2026-0100",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "NTP 时钟漂移",
+      "description": "[仿真] NTP 时钟漂移，影响资产 BJ-NET-SW-005, BJ-NET-SW-010，已按 iTop 流程登记。",
+      "priority": 2,
+      "status": "Resolved",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-SW-005",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-NET-SW-010",
+          "role": "primary"
+        }
+      ],
+      "owner": "运维二组",
+      "opened_at": "2026-06-10 06:35:35",
+      "resolved_at": "2026-06-10 11:14:35",
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "上游依赖服务异常",
+      "resolution": "补充缺失监控并闭环"
+    },
+    {
+      "ticket_no": "INC-2026-0101",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "Prometheus target scrape failed",
+      "description": "[仿真] Prometheus target scrape failed，影响资产 BJ-RACK-012, BJ-NET-RTR-006, BJ-NET-SW-008，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "Resolved",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-RACK-012",
+          "role": "secondary"
+        },
+        {
+          "asset_code": "BJ-NET-RTR-006",
+          "role": "related"
+        },
+        {
+          "asset_code": "BJ-NET-SW-008",
+          "role": "related"
+        }
+      ],
+      "owner": "DBA组",
+      "opened_at": "2026-11-24 03:27:25",
+      "resolved_at": "2026-11-24 23:18:25",
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "资源容量不足",
+      "resolution": "升级固件至稳定版本"
+    },
+    {
+      "ticket_no": "INC-2026-0102",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "存储 LUN I/O 延迟突增",
+      "description": "[仿真] 存储 LUN I/O 延迟突增，影响资产 BJ-ENV-UPS-004, BJ-RACK-007，已按 iTop 流程登记。",
+      "priority": 2,
+      "status": "Resolved",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-ENV-UPS-004",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-RACK-007",
+          "role": "secondary"
+        }
+      ],
+      "owner": "王磊",
+      "opened_at": "2026-08-11 20:59:40",
+      "resolved_at": "2026-08-12 02:10:40",
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "硬件老化故障",
+      "resolution": "清理磁盘空间并设置自动清理"
+    },
+    {
+      "ticket_no": "PRB-2026-0103",
+      "ticket_class": "Problem",
+      "ticket_class_label": "问题",
+      "title": "存储阵列控制器随机重启调查",
+      "description": "[仿真] 存储阵列控制器随机重启调查，影响资产 BJ-NET-SW-016，已按 iTop 流程登记。",
+      "priority": 4,
+      "status": "Resolved",
+      "impact_level": "critical",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-SW-016",
+          "role": "related"
+        }
+      ],
+      "owner": "运维一组",
+      "opened_at": "2026-07-31 12:20:59",
+      "resolved_at": "2026-07-31 22:31:59",
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "网络环路",
+      "resolution": "调整参数至推荐值"
+    },
+    {
+      "ticket_no": "REQ-2026-0104",
+      "ticket_class": "Request",
+      "ticket_class_label": "请求",
+      "title": "申请服务器 root 权限临时提权",
+      "description": "[仿真] 申请服务器 root 权限临时提权，影响资产 BJ-NET-SW-009, BJ-SRV-016, BJ-STOR-001，已按 iTop 流程登记。",
+      "priority": 5,
+      "status": "Resolved",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-SW-009",
+          "role": "related"
+        },
+        {
+          "asset_code": "BJ-SRV-016",
+          "role": "related"
+        },
+        {
+          "asset_code": "BJ-STOR-001",
+          "role": "secondary"
+        }
+      ],
+      "owner": "王磊",
+      "opened_at": "2026-08-09 08:58:47",
+      "resolved_at": "2026-08-10 01:24:47",
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": null,
+      "resolution": null
+    },
+    {
+      "ticket_no": "PRB-2026-0105",
+      "ticket_class": "Problem",
+      "ticket_class_label": "问题",
+      "title": "JVM 应用频繁 Full GC 分析",
+      "description": "[仿真] JVM 应用频繁 Full GC 分析，影响资产 BJ-NET-SW-011，已按 iTop 流程登记。",
+      "priority": 4,
+      "status": "Assigned",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-SW-011",
+          "role": "primary"
+        }
+      ],
+      "owner": "网络组",
+      "opened_at": "2026-11-29 00:15:11",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "调查中",
+      "resolution": "待制定根因修复方案"
+    },
+    {
+      "ticket_no": "REQ-2026-0106",
+      "ticket_class": "Request",
+      "ticket_class_label": "请求",
+      "title": "申请数据库只读账号",
+      "description": "[仿真] 申请数据库只读账号，影响资产 BJ-NET-RTR-004, BJ-STOR-001，已按 iTop 流程登记。",
+      "priority": 4,
+      "status": "Resolved",
+      "impact_level": "low",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-RTR-004",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-STOR-001",
+          "role": "secondary"
+        }
+      ],
+      "owner": "运维二组",
+      "opened_at": "2026-07-17 19:41:04",
+      "resolved_at": "2026-07-19 09:12:04",
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": null,
+      "resolution": null
+    },
+    {
+      "ticket_no": "INC-2026-0107",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "Prometheus target scrape failed",
+      "description": "[仿真] Prometheus target scrape failed，影响资产 BJ-NET-SW-013, BJ-NET-SW-006, BJ-NET-RTR-005，已按 iTop 流程登记。",
+      "priority": 4,
+      "status": "New",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-SW-013",
+          "role": "secondary"
+        },
+        {
+          "asset_code": "BJ-NET-SW-006",
+          "role": "related"
+        },
+        {
+          "asset_code": "BJ-NET-RTR-005",
+          "role": "related"
+        }
+      ],
+      "owner": "张伟",
+      "opened_at": "2026-11-16 11:56:02",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": null,
+      "resolution": null
+    },
+    {
+      "ticket_no": "INC-2026-0108",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "负载均衡后端节点健康检查失败",
+      "description": "[仿真] 负载均衡后端节点健康检查失败，影响资产 BJ-SRV-021，已按 iTop 流程登记。",
+      "priority": 4,
+      "status": "Resolved",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-021",
+          "role": "secondary"
+        }
+      ],
+      "owner": "安全组",
+      "opened_at": "2026-06-22 01:41:19",
+      "resolved_at": "2026-06-22 09:57:19",
+      "closed_at": null,
+      "failure_code": "FC-SW-003",
+      "root_cause": "磁盘空间耗尽",
+      "resolution": "更换故障硬件"
+    },
+    {
+      "ticket_no": "CHG-2026-0109",
+      "ticket_class": "Change",
+      "ticket_class_label": "变更",
+      "title": "UPS 蓄电池更换",
+      "description": "[仿真] UPS 蓄电池更换，影响资产 BJ-SRV-040, BJ-SRV-023, BJ-NET-SW-003，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "Resolved",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-040",
+          "role": "related"
+        },
+        {
+          "asset_code": "BJ-SRV-023",
+          "role": "related"
+        },
+        {
+          "asset_code": "BJ-NET-SW-003",
+          "role": "secondary"
+        }
+      ],
+      "owner": "安全组",
+      "opened_at": "2026-11-25 07:12:12",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "日志量异常膨胀",
+      "resolution": "修复 ACL / 安全组 规则"
+    },
+    {
+      "ticket_no": "INC-2026-0110",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "存储 LUN I/O 延迟突增",
+      "description": "[仿真] 存储 LUN I/O 延迟突增，影响资产 BJ-STOR-001, BJ-ENC-003, BJ-SRV-014，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "Resolved",
+      "impact_level": "critical",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-STOR-001",
+          "role": "related"
+        },
+        {
+          "asset_code": "BJ-ENC-003",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-SRV-014",
+          "role": "primary"
+        }
+      ],
+      "owner": "陈明",
+      "opened_at": "2026-07-25 20:04:27",
+      "resolved_at": "2026-07-27 16:00:27",
+      "closed_at": null,
+      "failure_code": "FC-STORAGE-004",
+      "root_cause": "时钟不同步",
+      "resolution": "修复 ACL / 安全组 规则"
+    },
+    {
+      "ticket_no": "PRB-2026-0111",
+      "ticket_class": "Problem",
+      "ticket_class_label": "问题",
+      "title": "存储阵列控制器随机重启调查",
+      "description": "[仿真] 存储阵列控制器随机重启调查，影响资产 BJ-NET-SW-005, BJ-SRV-040, BJ-NET-SW-006，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "Closed",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-SW-005",
+          "role": "related"
+        },
+        {
+          "asset_code": "BJ-SRV-040",
+          "role": "secondary"
+        },
+        {
+          "asset_code": "BJ-NET-SW-006",
+          "role": "secondary"
+        }
+      ],
+      "owner": "运维一组",
+      "opened_at": "2026-10-14 15:04:37",
+      "resolved_at": "2026-10-15 13:08:37",
+      "closed_at": "2026-10-15 13:25:37",
+      "failure_code": null,
+      "root_cause": "上游依赖服务异常",
+      "resolution": "清理磁盘空间并设置自动清理"
+    },
+    {
+      "ticket_no": "INC-2026-0112",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "存储 LUN I/O 延迟突增",
+      "description": "[仿真] 存储 LUN I/O 延迟突增，影响资产 BJ-NET-SW-003, BJ-SRV-033, BJ-ENV-UPS-001，已按 iTop 流程登记。",
+      "priority": 5,
+      "status": "Resolved",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-SW-003",
+          "role": "secondary"
+        },
+        {
+          "asset_code": "BJ-SRV-033",
+          "role": "secondary"
+        },
+        {
+          "asset_code": "BJ-ENV-UPS-001",
+          "role": "related"
+        }
+      ],
+      "owner": "运维二组",
+      "opened_at": "2026-11-02 09:13:17",
+      "resolved_at": "2026-11-03 20:42:17",
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "磁盘空间耗尽",
+      "resolution": "调整参数至推荐值"
+    },
+    {
+      "ticket_no": "PRB-2026-0113",
+      "ticket_class": "Problem",
+      "ticket_class_label": "问题",
+      "title": "核心机房凌晨定时网络抖动",
+      "description": "[仿真] 核心机房凌晨定时网络抖动，影响资产 BJ-ENC-003, BJ-STOR-002，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "Assigned",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-ENC-003",
+          "role": "related"
+        },
+        {
+          "asset_code": "BJ-STOR-002",
+          "role": "related"
+        }
+      ],
+      "owner": "网络组",
+      "opened_at": "2026-11-04 16:24:56",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "调查中",
+      "resolution": "待制定根因修复方案"
+    },
+    {
+      "ticket_no": "INC-2026-0114",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "服务器 CPU 持续高于 95%",
+      "description": "[仿真] 服务器 CPU 持续高于 95%，影响资产 BJ-SRV-023, BJ-RACK-001，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "Closed",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-023",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-RACK-001",
+          "role": "primary"
+        }
+      ],
+      "owner": "运维二组",
+      "opened_at": "2026-09-24 03:20:29",
+      "resolved_at": "2026-09-25 00:52:29",
+      "closed_at": "2026-09-25 02:25:29",
+      "failure_code": null,
+      "root_cause": "配置错误",
+      "resolution": "补充缺失监控并闭环"
+    },
+    {
+      "ticket_no": "CHG-2026-0115",
+      "ticket_class": "Change",
+      "ticket_class_label": "变更",
+      "title": "核心交换机固件升级 v7.0.3",
+      "description": "[仿真] 核心交换机固件升级 v7.0.3，影响资产 BJ-RACK-002，已按 iTop 流程登记。",
+      "priority": 2,
+      "status": "Resolved",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-RACK-002",
+          "role": "related"
+        }
+      ],
+      "owner": "王磊",
+      "opened_at": "2026-07-22 14:54:26",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "配置错误",
+      "resolution": "更换故障硬件"
+    },
+    {
+      "ticket_no": "INC-2026-0116",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "服务器内存 ECC 纠错激增",
+      "description": "[仿真] 服务器内存 ECC 纠错激增，影响资产 BJ-NET-SW-014，已按 iTop 流程登记。",
+      "priority": 2,
+      "status": "Resolved",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-NET-SW-014",
+          "role": "related"
+        }
+      ],
+      "owner": "运维二组",
+      "opened_at": "2026-10-16 23:51:51",
+      "resolved_at": "2026-10-19 05:51:51",
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "容量规划不足",
+      "resolution": "清理磁盘空间并设置自动清理"
+    },
+    {
+      "ticket_no": "CHG-2026-0117",
+      "ticket_class": "Change",
+      "ticket_class_label": "变更",
+      "title": "防火墙 ACL 规则批量调整",
+      "description": "[仿真] 防火墙 ACL 规则批量调整，影响资产 BJ-RACK-006, BJ-NET-SW-012, BJ-SRV-016，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "Closed",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-RACK-006",
+          "role": "related"
+        },
+        {
+          "asset_code": "BJ-NET-SW-012",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-SRV-016",
+          "role": "related"
+        }
+      ],
+      "owner": "平台组",
+      "opened_at": "2026-07-19 19:23:27",
+      "resolved_at": null,
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "应用代码缺陷",
+      "resolution": "切换备机 / 备用链路"
+    },
+    {
+      "ticket_no": "PRB-2026-0118",
+      "ticket_class": "Problem",
+      "ticket_class_label": "问题",
+      "title": "负载均衡后端连接泄漏问题",
+      "description": "[仿真] 负载均衡后端连接泄漏问题，影响资产 BJ-STOR-010, BJ-STOR-002, BJ-RACK-008，已按 iTop 流程登记。",
+      "priority": 1,
+      "status": "Resolved",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-STOR-010",
+          "role": "secondary"
+        },
+        {
+          "asset_code": "BJ-STOR-002",
+          "role": "related"
+        },
+        {
+          "asset_code": "BJ-RACK-008",
+          "role": "related"
+        }
+      ],
+      "owner": "陈明",
+      "opened_at": "2026-10-20 22:56:33",
+      "resolved_at": "2026-10-22 18:34:33",
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": "磁盘空间耗尽",
+      "resolution": "升级固件至稳定版本"
+    },
+    {
+      "ticket_no": "REQ-2026-0119",
+      "ticket_class": "Request",
+      "ticket_class_label": "请求",
+      "title": "申请数据库只读账号",
+      "description": "[仿真] 申请数据库只读账号，影响资产 BJ-SRV-004, BJ-SRV-020，已按 iTop 流程登记。",
+      "priority": 4,
+      "status": "Resolved",
+      "impact_level": "high",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-004",
+          "role": "primary"
+        },
+        {
+          "asset_code": "BJ-SRV-020",
+          "role": "secondary"
+        }
+      ],
+      "owner": "平台组",
+      "opened_at": "2026-07-25 12:57:59",
+      "resolved_at": "2026-07-27 01:39:59",
+      "closed_at": null,
+      "failure_code": null,
+      "root_cause": null,
+      "resolution": null
+    },
+    {
+      "ticket_no": "INC-2026-0120",
+      "ticket_class": "Incident",
+      "ticket_class_label": "事件",
+      "title": "Elasticsearch 集群 red",
+      "description": "[仿真] Elasticsearch 集群 red，影响资产 BJ-SRV-026，已按 iTop 流程登记。",
+      "priority": 3,
+      "status": "Closed",
+      "impact_level": "medium",
+      "impact_devices": [
+        {
+          "asset_code": "BJ-SRV-026",
+          "role": "secondary"
+        }
+      ],
+      "owner": "运维一组",
+      "opened_at": "2026-11-06 02:10:56",
+      "resolved_at": "2026-11-08 06:24:56",
+      "closed_at": "2026-11-08 08:25:56",
+      "failure_code": null,
+      "root_cause": "硬件老化故障",
+      "resolution": "补充缺失监控并闭环"
+    }
+  ],
+  "changes": [
+    {
+      "change_no": "CR-2026-0003",
+      "ticket_no": "CHG-2026-0003",
+      "change_type": "planned",
+      "change_type_label": "计划变更",
+      "risk_level": "medium",
+      "fallback_plan": "回滚至变更前快照，5 分钟内可完成",
+      "approval_status": "approved",
+      "executor": "运维一组",
+      "scheduled_time": "2026-11-03 10:51:48",
+      "actual_start": null,
+      "actual_end": null,
+      "rollback_flag": false,
+      "result": "pending",
+      "related_alerts": [
+        "AL-20260218-003"
+      ],
+      "notes": "执行中"
+    },
+    {
+      "change_no": "CR-2026-0004",
+      "ticket_no": "CHG-2026-0004",
+      "change_type": "emergency",
+      "change_type_label": "紧急变更",
+      "risk_level": "high",
+      "fallback_plan": "停止增量写入，保留现有数据",
+      "approval_status": "approved",
+      "executor": "张伟",
+      "scheduled_time": "2026-11-14 02:04:29",
+      "actual_start": "2026-11-14 02:43:29",
+      "actual_end": "2026-11-14 08:06:29",
+      "rollback_flag": false,
+      "result": "resolved",
+      "related_alerts": [
+        "AL-20260302-022",
+        "AL-20260302-025"
+      ],
+      "notes": "升级固件至稳定版本"
+    },
+    {
+      "change_no": "CR-2026-0005",
+      "ticket_no": "CHG-2026-0005",
+      "change_type": "planned",
+      "change_type_label": "计划变更",
+      "risk_level": "high",
+      "fallback_plan": "停用新增节点，维持现网规模",
+      "approval_status": "approved",
+      "executor": "王磊",
+      "scheduled_time": "2026-11-20 17:04:29",
+      "actual_start": null,
+      "actual_end": null,
+      "rollback_flag": false,
+      "result": "pending",
+      "related_alerts": [
+        "AL-20260302-022",
+        "AL-20260302-025"
+      ],
+      "notes": "执行中"
+    },
+    {
+      "change_no": "CR-2026-0010",
+      "ticket_no": "CHG-2026-0010",
+      "change_type": "planned",
+      "change_type_label": "计划变更",
+      "risk_level": "medium",
+      "fallback_plan": "回退防火墙 ACL 版本至生效前",
+      "approval_status": "approved",
+      "executor": "陈明",
+      "scheduled_time": "2026-11-22 15:09:10",
+      "actual_start": "2026-11-22 16:04:10",
+      "actual_end": "2026-11-22 21:34:10",
+      "rollback_flag": false,
+      "result": "resolved",
+      "related_alerts": [],
+      "notes": "补充缺失监控并闭环"
+    },
+    {
+      "change_no": "CR-2026-0014",
+      "ticket_no": "CHG-2026-0014",
+      "change_type": "emergency",
+      "change_type_label": "紧急变更",
+      "risk_level": "medium",
+      "fallback_plan": "回滚至变更前快照，5 分钟内可完成",
+      "approval_status": "approved",
+      "executor": "张伟",
+      "scheduled_time": "2026-09-12 14:38:57",
+      "actual_start": "2026-09-12 15:09:57",
+      "actual_end": "2026-09-12 18:03:57",
+      "rollback_flag": false,
+      "result": "resolved",
+      "related_alerts": [
+        "AL-20260203-011",
+        "AL-20260203-015",
+        "AL-20260203-019"
+      ],
+      "notes": "调整参数至推荐值"
+    },
+    {
+      "change_no": "CR-2026-0016",
+      "ticket_no": "CHG-2026-0016",
+      "change_type": "planned",
+      "change_type_label": "计划变更",
+      "risk_level": "high",
+      "fallback_plan": "回退防火墙 ACL 版本至生效前",
+      "approval_status": "approved",
+      "executor": "刘洋",
+      "scheduled_time": "2026-10-20 20:45:27",
+      "actual_start": "2026-10-20 20:45:27",
+      "actual_end": "2026-10-21 01:29:27",
+      "rollback_flag": false,
+      "result": "resolved",
+      "related_alerts": [
+        "AL-20260120-007"
+      ],
+      "notes": "补充缺失监控并闭环"
+    },
+    {
+      "change_no": "CR-2026-0018",
+      "ticket_no": "CHG-2026-0018",
+      "change_type": "planned",
+      "change_type_label": "计划变更",
+      "risk_level": "low",
+      "fallback_plan": "切换至容灾机房冷备节点",
+      "approval_status": "approved",
+      "executor": "王磊",
+      "scheduled_time": "2026-08-06 10:08:48",
+      "actual_start": "2026-08-06 10:45:48",
+      "actual_end": "2026-08-06 18:35:48",
+      "rollback_flag": true,
+      "result": "rolledback",
+      "related_alerts": [],
+      "notes": "扩容资源并调整告警阈值"
+    },
+    {
+      "change_no": "CR-2026-0025",
+      "ticket_no": "CHG-2026-0025",
+      "change_type": "planned",
+      "change_type_label": "计划变更",
+      "risk_level": "medium",
+      "fallback_plan": "启动备用交换机并切换上联链路",
+      "approval_status": "pending",
+      "executor": "刘洋",
+      "scheduled_time": "2026-06-15 16:08:10",
+      "actual_start": "2026-06-15 16:07:10",
+      "actual_end": "2026-06-15 23:35:10",
+      "rollback_flag": true,
+      "result": "rolledback",
+      "related_alerts": [
+        "AL-20260203-011",
+        "AL-20260203-015",
+        "AL-20260203-019"
+      ],
+      "notes": "调整参数至推荐值"
+    },
+    {
+      "change_no": "CR-2026-0032",
+      "ticket_no": "CHG-2026-0032",
+      "change_type": "planned",
+      "change_type_label": "计划变更",
+      "risk_level": "medium",
+      "fallback_plan": "回退防火墙 ACL 版本至生效前",
+      "approval_status": "approved",
+      "executor": "运维一组",
+      "scheduled_time": "2026-12-01 14:54:32",
+      "actual_start": "2026-12-01 15:32:32",
+      "actual_end": "2026-12-01 19:22:32",
+      "rollback_flag": false,
+      "result": "resolved",
+      "related_alerts": [],
+      "notes": "调整参数至推荐值"
+    },
+    {
+      "change_no": "CR-2026-0034",
+      "ticket_no": "CHG-2026-0034",
+      "change_type": "emergency",
+      "change_type_label": "紧急变更",
+      "risk_level": "medium",
+      "fallback_plan": "启动备用交换机并切换上联链路",
+      "approval_status": "approved",
+      "executor": "刘洋",
+      "scheduled_time": "2026-11-20 20:23:41",
+      "actual_start": "2026-11-20 20:51:41",
+      "actual_end": "2026-11-21 03:26:41",
+      "rollback_flag": false,
+      "result": "resolved",
+      "related_alerts": [
+        "AL-20260203-011",
+        "AL-20260203-015",
+        "AL-20260203-019"
+      ],
+      "notes": "重启异常服务实例并做根因整改"
+    },
+    {
+      "change_no": "CR-2026-0038",
+      "ticket_no": "CHG-2026-0038",
+      "change_type": "planned",
+      "change_type_label": "计划变更",
+      "risk_level": "medium",
+      "fallback_plan": "回退防火墙 ACL 版本至生效前",
+      "approval_status": "approved",
+      "executor": "陈明",
+      "scheduled_time": "2026-06-19 23:37:54",
+      "actual_start": "2026-06-19 23:19:54",
+      "actual_end": "2026-06-20 00:37:54",
+      "rollback_flag": false,
+      "result": "resolved",
+      "related_alerts": [
+        "AL-20260302-022",
+        "AL-20260302-025"
+      ],
+      "notes": "补充缺失监控并闭环"
+    },
+    {
+      "change_no": "CR-2026-0039",
+      "ticket_no": "CHG-2026-0039",
+      "change_type": "planned",
+      "change_type_label": "计划变更",
+      "risk_level": "medium",
+      "fallback_plan": "回退防火墙 ACL 版本至生效前",
+      "approval_status": "approved",
+      "executor": "刘洋",
+      "scheduled_time": "2026-08-05 01:52:12",
+      "actual_start": "2026-08-05 01:39:12",
+      "actual_end": "2026-08-05 04:59:12",
+      "rollback_flag": true,
+      "result": "rolledback",
+      "related_alerts": [
+        "AL-20260120-007"
+      ],
+      "notes": "补充缺失监控并闭环"
+    },
+    {
+      "change_no": "CR-2026-0042",
+      "ticket_no": "CHG-2026-0042",
+      "change_type": "planned",
+      "change_type_label": "计划变更",
+      "risk_level": "high",
+      "fallback_plan": "启动备用交换机并切换上联链路",
+      "approval_status": "approved",
+      "executor": "李强",
+      "scheduled_time": "2026-08-18 20:35:34",
+      "actual_start": "2026-08-18 20:17:34",
+      "actual_end": "2026-08-18 20:55:34",
+      "rollback_flag": false,
+      "result": "resolved",
+      "related_alerts": [
+        "AL-20260115-001",
+        "AL-20260115-002"
+      ],
+      "notes": "扩容资源并调整告警阈值"
+    },
+    {
+      "change_no": "CR-2026-0047",
+      "ticket_no": "CHG-2026-0047",
+      "change_type": "planned",
+      "change_type_label": "计划变更",
+      "risk_level": "high",
+      "fallback_plan": "回滚至变更前快照，5 分钟内可完成",
+      "approval_status": "pending",
+      "executor": "刘洋",
+      "scheduled_time": "2026-10-13 10:14:48",
+      "actual_start": "2026-10-13 11:12:48",
+      "actual_end": "2026-10-13 16:56:48",
+      "rollback_flag": false,
+      "result": "resolved",
+      "related_alerts": [
+        "AL-20260218-003"
+      ],
+      "notes": "切换备机 / 备用链路"
+    },
+    {
+      "change_no": "CR-2026-0050",
+      "ticket_no": "CHG-2026-0050",
+      "change_type": "planned",
+      "change_type_label": "计划变更",
+      "risk_level": "high",
+      "fallback_plan": "启动备用交换机并切换上联链路",
+      "approval_status": "pending",
+      "executor": "张伟",
+      "scheduled_time": "2026-11-09 16:34:25",
+      "actual_start": "2026-11-09 17:13:25",
+      "actual_end": "2026-11-10 00:05:25",
+      "rollback_flag": false,
+      "result": "pending",
+      "related_alerts": [
+        "AL-20260302-022",
+        "AL-20260302-025"
+      ],
+      "notes": "执行中"
+    },
+    {
+      "change_no": "CR-2026-0068",
+      "ticket_no": "CHG-2026-0068",
+      "change_type": "planned",
+      "change_type_label": "计划变更",
+      "risk_level": "medium",
+      "fallback_plan": "切换至容灾机房冷备节点",
+      "approval_status": "approved",
+      "executor": "刘洋",
+      "scheduled_time": "2026-11-07 04:54:51",
+      "actual_start": "2026-11-07 05:43:51",
+      "actual_end": "2026-11-07 11:32:51",
+      "rollback_flag": false,
+      "result": "resolved",
+      "related_alerts": [
+        "AL-20260203-011",
+        "AL-20260203-015",
+        "AL-20260203-019"
+      ],
+      "notes": "调整参数至推荐值"
+    },
+    {
+      "change_no": "CR-2026-0082",
+      "ticket_no": "CHG-2026-0082",
+      "change_type": "emergency",
+      "change_type_label": "紧急变更",
+      "risk_level": "medium",
+      "fallback_plan": "立即拉起保留的 vSphere 6.7 主机",
+      "approval_status": "approved",
+      "executor": "赵刚",
+      "scheduled_time": "2026-11-08 20:57:14",
+      "actual_start": "2026-11-08 21:32:14",
+      "actual_end": "2026-11-08 22:33:14",
+      "rollback_flag": true,
+      "result": "pending",
+      "related_alerts": [],
+      "notes": "执行中"
+    },
+    {
+      "change_no": "CR-2026-0085",
+      "ticket_no": "CHG-2026-0085",
+      "change_type": "standard",
+      "change_type_label": "标准变更",
+      "risk_level": "medium",
+      "fallback_plan": "立即拉起保留的 vSphere 6.7 主机",
+      "approval_status": "approved",
+      "executor": "刘洋",
+      "scheduled_time": "2026-11-06 14:06:06",
+      "actual_start": "2026-11-06 14:56:06",
+      "actual_end": "2026-11-06 16:29:06",
+      "rollback_flag": false,
+      "result": "resolved",
+      "related_alerts": [],
+      "notes": "清理磁盘空间并设置自动清理"
+    },
+    {
+      "change_no": "CR-2026-0088",
+      "ticket_no": "CHG-2026-0088",
+      "change_type": "planned",
+      "change_type_label": "计划变更",
+      "risk_level": "low",
+      "fallback_plan": "立即拉起保留的 vSphere 6.7 主机",
+      "approval_status": "approved",
+      "executor": "李强",
+      "scheduled_time": "2026-06-19 07:46:33",
+      "actual_start": "2026-06-19 08:21:33",
+      "actual_end": "2026-06-19 12:35:33",
+      "rollback_flag": false,
+      "result": "resolved",
+      "related_alerts": [
+        "AL-20260203-011",
+        "AL-20260203-015",
+        "AL-20260203-019"
+      ],
+      "notes": "更换故障硬件"
+    },
+    {
+      "change_no": "CR-2026-0093",
+      "ticket_no": "CHG-2026-0093",
+      "change_type": "standard",
+      "change_type_label": "标准变更",
+      "risk_level": "high",
+      "fallback_plan": "切换至容灾机房冷备节点",
+      "approval_status": "approved",
+      "executor": "运维一组",
+      "scheduled_time": "2026-12-01 02:56:08",
+      "actual_start": "2026-12-01 03:06:08",
+      "actual_end": "2026-12-01 06:15:08",
+      "rollback_flag": false,
+      "result": "resolved",
+      "related_alerts": [],
+      "notes": "修复 ACL / 安全组 规则"
+    },
+    {
+      "change_no": "CR-2026-0094",
+      "ticket_no": "CHG-2026-0094",
+      "change_type": "planned",
+      "change_type_label": "计划变更",
+      "risk_level": "critical",
+      "fallback_plan": "回退防火墙 ACL 版本至生效前",
+      "approval_status": "approved",
+      "executor": "赵刚",
+      "scheduled_time": "2026-08-20 08:33:48",
+      "actual_start": "2026-08-20 09:29:48",
+      "actual_end": "2026-08-20 10:19:48",
+      "rollback_flag": false,
+      "result": "resolved",
+      "related_alerts": [
+        "AL-20260302-022",
+        "AL-20260302-025"
+      ],
+      "notes": "调整参数至推荐值"
+    },
+    {
+      "change_no": "CR-2026-0109",
+      "ticket_no": "CHG-2026-0109",
+      "change_type": "planned",
+      "change_type_label": "计划变更",
+      "risk_level": "high",
+      "fallback_plan": "切换至容灾机房冷备节点",
+      "approval_status": "approved",
+      "executor": "王磊",
+      "scheduled_time": "2026-11-27 00:12:12",
+      "actual_start": "2026-11-27 00:13:12",
+      "actual_end": "2026-11-27 04:03:12",
+      "rollback_flag": false,
+      "result": "resolved",
+      "related_alerts": [
+        "AL-20260302-022",
+        "AL-20260302-025"
+      ],
+      "notes": "修复 ACL / 安全组 规则"
+    },
+    {
+      "change_no": "CR-2026-0115",
+      "ticket_no": "CHG-2026-0115",
+      "change_type": "planned",
+      "change_type_label": "计划变更",
+      "risk_level": "high",
+      "fallback_plan": "立即拉起保留的 vSphere 6.7 主机",
+      "approval_status": "approved",
+      "executor": "李强",
+      "scheduled_time": "2026-07-23 07:54:26",
+      "actual_start": "2026-07-23 08:28:26",
+      "actual_end": "2026-07-23 16:15:26",
+      "rollback_flag": false,
+      "result": "resolved",
+      "related_alerts": [
+        "AL-20260120-007"
+      ],
+      "notes": "更换故障硬件"
+    },
+    {
+      "change_no": "CR-2026-0117",
+      "ticket_no": "CHG-2026-0117",
+      "change_type": "emergency",
+      "change_type_label": "紧急变更",
+      "risk_level": "medium",
+      "fallback_plan": "回退防火墙 ACL 版本至生效前",
+      "approval_status": "approved",
+      "executor": "李强",
+      "scheduled_time": "2026-07-21 02:23:27",
+      "actual_start": "2026-07-21 02:01:27",
+      "actual_end": "2026-07-21 09:33:27",
+      "rollback_flag": false,
+      "result": "resolved",
+      "related_alerts": [
+        "AL-20260120-007"
+      ],
+      "notes": "切换备机 / 备用链路"
+    }
+  ],
+  "ci_rel": [
+    {
+      "ticket_no": "INC-2026-0001",
+      "ci_from": "BJ-SRV-028",
+      "ci_to": "BJ-STOR-007",
+      "relation": "impacted_by",
+      "weight": 0.91
+    },
+    {
+      "ticket_no": "INC-2026-0002",
+      "ci_from": "BJ-SRV-033",
+      "ci_to": "BJ-RACK-007",
+      "relation": "impacted_by",
+      "weight": 0.66
+    },
+    {
+      "ticket_no": "CHG-2026-0005",
+      "ci_from": "BJ-SRV-021",
+      "ci_to": "BJ-SRV-034",
+      "relation": "impacted_by",
+      "weight": 0.86
+    },
+    {
+      "ticket_no": "CHG-2026-0005",
+      "ci_from": "BJ-SRV-034",
+      "ci_to": "BJ-NET-SW-020",
+      "relation": "impacted_by",
+      "weight": 0.78
+    },
+    {
+      "ticket_no": "INC-2026-0007",
+      "ci_from": "BJ-NET-FW-002",
+      "ci_to": "BJ-ENC-003",
+      "relation": "impacted_by",
+      "weight": 0.54
+    },
+    {
+      "ticket_no": "PRB-2026-0008",
+      "ci_from": "BJ-ENV-AC-003",
+      "ci_to": "BJ-SRV-033",
+      "relation": "impacted_by",
+      "weight": 1.0
+    },
+    {
+      "ticket_no": "CHG-2026-0010",
+      "ci_from": "BJ-RACK-002",
+      "ci_to": "BJ-NET-FW-006",
+      "relation": "impacted_by",
+      "weight": 0.75
+    },
+    {
+      "ticket_no": "CHG-2026-0014",
+      "ci_from": "BJ-NET-SW-003",
+      "ci_to": "BJ-RACK-004",
+      "relation": "impacted_by",
+      "weight": 0.6
+    },
+    {
+      "ticket_no": "CHG-2026-0014",
+      "ci_from": "BJ-RACK-004",
+      "ci_to": "BJ-NET-RTR-003",
+      "relation": "impacted_by",
+      "weight": 0.51
+    },
+    {
+      "ticket_no": "PRB-2026-0015",
+      "ci_from": "BJ-NET-SW-020",
+      "ci_to": "BJ-NET-SW-009",
+      "relation": "impacted_by",
+      "weight": 0.56
+    },
+    {
+      "ticket_no": "PRB-2026-0015",
+      "ci_from": "BJ-NET-SW-009",
+      "ci_to": "BJ-SRV-016",
+      "relation": "impacted_by",
+      "weight": 0.95
+    },
+    {
+      "ticket_no": "REQ-2026-0017",
+      "ci_from": "BJ-SRV-029",
+      "ci_to": "BJ-SRV-002",
+      "relation": "impacted_by",
+      "weight": 0.9
+    },
+    {
+      "ticket_no": "PRB-2026-0019",
+      "ci_from": "BJ-SRV-029",
+      "ci_to": "BJ-SRV-004",
+      "relation": "impacted_by",
+      "weight": 0.9
+    },
+    {
+      "ticket_no": "PRB-2026-0019",
+      "ci_from": "BJ-SRV-004",
+      "ci_to": "BJ-STOR-005",
+      "relation": "impacted_by",
+      "weight": 0.9
+    },
+    {
+      "ticket_no": "INC-2026-0021",
+      "ci_from": "BJ-NET-SW-009",
+      "ci_to": "BJ-SRV-031",
+      "relation": "impacted_by",
+      "weight": 0.99
+    },
+    {
+      "ticket_no": "INC-2026-0021",
+      "ci_from": "BJ-SRV-031",
+      "ci_to": "BJ-ENC-003",
+      "relation": "impacted_by",
+      "weight": 0.72
+    },
+    {
+      "ticket_no": "INC-2026-0022",
+      "ci_from": "BJ-NET-SW-007",
+      "ci_to": "BJ-SRV-003",
+      "relation": "impacted_by",
+      "weight": 0.54
+    },
+    {
+      "ticket_no": "INC-2026-0022",
+      "ci_from": "BJ-SRV-003",
+      "ci_to": "BJ-NET-SW-011",
+      "relation": "impacted_by",
+      "weight": 0.83
+    },
+    {
+      "ticket_no": "INC-2026-0023",
+      "ci_from": "BJ-NET-SW-002",
+      "ci_to": "BJ-ENV-AC-002",
+      "relation": "impacted_by",
+      "weight": 0.53
+    },
+    {
+      "ticket_no": "INC-2026-0024",
+      "ci_from": "BJ-STOR-007",
+      "ci_to": "BJ-SRV-023",
+      "relation": "impacted_by",
+      "weight": 1.0
+    },
+    {
+      "ticket_no": "CHG-2026-0025",
+      "ci_from": "BJ-ENV-UPS-004",
+      "ci_to": "BJ-SRV-014",
+      "relation": "impacted_by",
+      "weight": 0.96
+    },
+    {
+      "ticket_no": "INC-2026-0026",
+      "ci_from": "BJ-NET-SW-007",
+      "ci_to": "BJ-SRV-039",
+      "relation": "impacted_by",
+      "weight": 0.72
+    },
+    {
+      "ticket_no": "INC-2026-0026",
+      "ci_from": "BJ-SRV-039",
+      "ci_to": "BJ-SRV-005",
+      "relation": "impacted_by",
+      "weight": 0.67
+    },
+    {
+      "ticket_no": "INC-2026-0027",
+      "ci_from": "BJ-NET-SW-017",
+      "ci_to": "BJ-SRV-036",
+      "relation": "impacted_by",
+      "weight": 0.51
+    },
+    {
+      "ticket_no": "INC-2026-0027",
+      "ci_from": "BJ-SRV-036",
+      "ci_to": "BJ-SRV-025",
+      "relation": "impacted_by",
+      "weight": 0.82
+    },
+    {
+      "ticket_no": "INC-2026-0028",
+      "ci_from": "BJ-NET-RTR-006",
+      "ci_to": "BJ-NET-RTR-004",
+      "relation": "impacted_by",
+      "weight": 0.75
+    },
+    {
+      "ticket_no": "INC-2026-0029",
+      "ci_from": "BJ-STOR-010",
+      "ci_to": "BJ-NET-FW-006",
+      "relation": "impacted_by",
+      "weight": 0.78
+    },
+    {
+      "ticket_no": "INC-2026-0029",
+      "ci_from": "BJ-NET-FW-006",
+      "ci_to": "BJ-ENV-AC-003",
+      "relation": "impacted_by",
+      "weight": 0.73
+    },
+    {
+      "ticket_no": "INC-2026-0030",
+      "ci_from": "BJ-ENV-UPS-004",
+      "ci_to": "BJ-STOR-008",
+      "relation": "impacted_by",
+      "weight": 0.61
+    },
+    {
+      "ticket_no": "INC-2026-0031",
+      "ci_from": "BJ-NET-SW-018",
+      "ci_to": "BJ-SRV-012",
+      "relation": "impacted_by",
+      "weight": 0.94
+    },
+    {
+      "ticket_no": "CHG-2026-0034",
+      "ci_from": "BJ-RACK-005",
+      "ci_to": "BJ-RACK-004",
+      "relation": "impacted_by",
+      "weight": 0.76
+    },
+    {
+      "ticket_no": "INC-2026-0035",
+      "ci_from": "BJ-SRV-038",
+      "ci_to": "BJ-RACK-011",
+      "relation": "impacted_by",
+      "weight": 0.98
+    },
+    {
+      "ticket_no": "INC-2026-0036",
+      "ci_from": "BJ-NET-RTR-007",
+      "ci_to": "BJ-ENV-UPS-002",
+      "relation": "impacted_by",
+      "weight": 0.7
+    },
+    {
+      "ticket_no": "CHG-2026-0038",
+      "ci_from": "BJ-STOR-009",
+      "ci_to": "BJ-ENC-001",
+      "relation": "impacted_by",
+      "weight": 0.85
+    },
+    {
+      "ticket_no": "CHG-2026-0039",
+      "ci_from": "BJ-STOR-009",
+      "ci_to": "BJ-SRV-003",
+      "relation": "impacted_by",
+      "weight": 1.0
+    },
+    {
+      "ticket_no": "INC-2026-0041",
+      "ci_from": "BJ-NET-SW-017",
+      "ci_to": "BJ-NET-SW-018",
+      "relation": "impacted_by",
+      "weight": 0.9
+    },
+    {
+      "ticket_no": "INC-2026-0041",
+      "ci_from": "BJ-NET-SW-018",
+      "ci_to": "BJ-NET-RTR-005",
+      "relation": "impacted_by",
+      "weight": 0.94
+    },
+    {
+      "ticket_no": "CHG-2026-0042",
+      "ci_from": "BJ-STOR-006",
+      "ci_to": "BJ-SRV-001",
+      "relation": "impacted_by",
+      "weight": 1.0
+    },
+    {
+      "ticket_no": "CHG-2026-0042",
+      "ci_from": "BJ-SRV-001",
+      "ci_to": "BJ-SRV-025",
+      "relation": "impacted_by",
+      "weight": 0.82
+    },
+    {
+      "ticket_no": "INC-2026-0043",
+      "ci_from": "BJ-NET-FW-003",
+      "ci_to": "BJ-SRV-020",
+      "relation": "impacted_by",
+      "weight": 0.8
+    },
+    {
+      "ticket_no": "INC-2026-0045",
+      "ci_from": "BJ-SRV-005",
+      "ci_to": "BJ-NET-SW-014",
+      "relation": "impacted_by",
+      "weight": 0.54
+    },
+    {
+      "ticket_no": "INC-2026-0045",
+      "ci_from": "BJ-NET-SW-014",
+      "ci_to": "BJ-SRV-028",
+      "relation": "impacted_by",
+      "weight": 0.73
+    },
+    {
+      "ticket_no": "INC-2026-0046",
+      "ci_from": "BJ-NET-RTR-007",
+      "ci_to": "BJ-NET-RTR-003",
+      "relation": "impacted_by",
+      "weight": 0.83
+    },
+    {
+      "ticket_no": "CHG-2026-0047",
+      "ci_from": "BJ-SRV-005",
+      "ci_to": "BJ-NET-FW-006",
+      "relation": "impacted_by",
+      "weight": 0.57
+    },
+    {
+      "ticket_no": "CHG-2026-0047",
+      "ci_from": "BJ-NET-FW-006",
+      "ci_to": "BJ-NET-SW-007",
+      "relation": "impacted_by",
+      "weight": 0.93
+    },
+    {
+      "ticket_no": "REQ-2026-0049",
+      "ci_from": "BJ-SRV-026",
+      "ci_to": "BJ-NET-SW-001",
+      "relation": "impacted_by",
+      "weight": 0.64
+    },
+    {
+      "ticket_no": "REQ-2026-0052",
+      "ci_from": "BJ-STOR-009",
+      "ci_to": "BJ-STOR-006",
+      "relation": "impacted_by",
+      "weight": 0.96
+    },
+    {
+      "ticket_no": "REQ-2026-0052",
+      "ci_from": "BJ-STOR-006",
+      "ci_to": "BJ-NET-SW-009",
+      "relation": "impacted_by",
+      "weight": 0.82
+    },
+    {
+      "ticket_no": "INC-2026-0053",
+      "ci_from": "BJ-SRV-002",
+      "ci_to": "BJ-ENV-UPS-001",
+      "relation": "impacted_by",
+      "weight": 0.67
+    },
+    {
+      "ticket_no": "INC-2026-0053",
+      "ci_from": "BJ-ENV-UPS-001",
+      "ci_to": "BJ-SRV-006",
+      "relation": "impacted_by",
+      "weight": 0.64
+    },
+    {
+      "ticket_no": "INC-2026-0054",
+      "ci_from": "BJ-SRV-032",
+      "ci_to": "BJ-NET-SW-016",
+      "relation": "impacted_by",
+      "weight": 0.74
+    },
+    {
+      "ticket_no": "INC-2026-0054",
+      "ci_from": "BJ-NET-SW-016",
+      "ci_to": "BJ-SRV-034",
+      "relation": "impacted_by",
+      "weight": 0.85
+    },
+    {
+      "ticket_no": "INC-2026-0055",
+      "ci_from": "BJ-STOR-002",
+      "ci_to": "BJ-SRV-031",
+      "relation": "impacted_by",
+      "weight": 0.81
+    },
+    {
+      "ticket_no": "INC-2026-0058",
+      "ci_from": "BJ-NET-SW-012",
+      "ci_to": "BJ-NET-FW-003",
+      "relation": "impacted_by",
+      "weight": 1.0
+    },
+    {
+      "ticket_no": "REQ-2026-0059",
+      "ci_from": "BJ-ENC-001",
+      "ci_to": "BJ-SRV-015",
+      "relation": "impacted_by",
+      "weight": 0.87
+    },
+    {
+      "ticket_no": "REQ-2026-0059",
+      "ci_from": "BJ-SRV-015",
+      "ci_to": "BJ-NET-RTR-004",
+      "relation": "impacted_by",
+      "weight": 0.56
+    },
+    {
+      "ticket_no": "INC-2026-0060",
+      "ci_from": "BJ-NET-FW-006",
+      "ci_to": "BJ-NET-RTR-008",
+      "relation": "impacted_by",
+      "weight": 0.84
+    },
+    {
+      "ticket_no": "INC-2026-0060",
+      "ci_from": "BJ-NET-RTR-008",
+      "ci_to": "BJ-SRV-033",
+      "relation": "impacted_by",
+      "weight": 0.73
+    },
+    {
+      "ticket_no": "INC-2026-0061",
+      "ci_from": "BJ-SRV-023",
+      "ci_to": "BJ-STOR-008",
+      "relation": "impacted_by",
+      "weight": 0.87
+    },
+    {
+      "ticket_no": "PRB-2026-0062",
+      "ci_from": "BJ-SRV-040",
+      "ci_to": "BJ-RACK-004",
+      "relation": "impacted_by",
+      "weight": 0.67
+    },
+    {
+      "ticket_no": "INC-2026-0063",
+      "ci_from": "BJ-SRV-030",
+      "ci_to": "BJ-RACK-009",
+      "relation": "impacted_by",
+      "weight": 0.75
+    },
+    {
+      "ticket_no": "INC-2026-0064",
+      "ci_from": "BJ-SRV-026",
+      "ci_to": "BJ-NET-SW-008",
+      "relation": "impacted_by",
+      "weight": 0.6
+    },
+    {
+      "ticket_no": "INC-2026-0064",
+      "ci_from": "BJ-NET-SW-008",
+      "ci_to": "BJ-SRV-039",
+      "relation": "impacted_by",
+      "weight": 0.72
+    },
+    {
+      "ticket_no": "CHG-2026-0068",
+      "ci_from": "BJ-STOR-002",
+      "ci_to": "BJ-STOR-005",
+      "relation": "impacted_by",
+      "weight": 0.6
+    },
+    {
+      "ticket_no": "CHG-2026-0068",
+      "ci_from": "BJ-STOR-005",
+      "ci_to": "BJ-SRV-033",
+      "relation": "impacted_by",
+      "weight": 0.98
+    },
+    {
+      "ticket_no": "INC-2026-0069",
+      "ci_from": "BJ-NET-FW-005",
+      "ci_to": "BJ-SRV-016",
+      "relation": "impacted_by",
+      "weight": 0.57
+    },
+    {
+      "ticket_no": "INC-2026-0069",
+      "ci_from": "BJ-SRV-016",
+      "ci_to": "BJ-SRV-023",
+      "relation": "impacted_by",
+      "weight": 0.98
+    },
+    {
+      "ticket_no": "INC-2026-0070",
+      "ci_from": "BJ-SRV-040",
+      "ci_to": "BJ-SRV-034",
+      "relation": "impacted_by",
+      "weight": 0.75
+    },
+    {
+      "ticket_no": "INC-2026-0072",
+      "ci_from": "BJ-NET-SW-012",
+      "ci_to": "BJ-ENV-AC-003",
+      "relation": "impacted_by",
+      "weight": 0.85
+    },
+    {
+      "ticket_no": "INC-2026-0073",
+      "ci_from": "BJ-SRV-008",
+      "ci_to": "BJ-NET-SW-010",
+      "relation": "impacted_by",
+      "weight": 0.97
+    },
+    {
+      "ticket_no": "PRB-2026-0074",
+      "ci_from": "BJ-SRV-038",
+      "ci_to": "BJ-ENV-AC-001",
+      "relation": "impacted_by",
+      "weight": 0.97
+    },
+    {
+      "ticket_no": "INC-2026-0076",
+      "ci_from": "BJ-NET-RTR-001",
+      "ci_to": "BJ-NET-SW-008",
+      "relation": "impacted_by",
+      "weight": 0.79
+    },
+    {
+      "ticket_no": "INC-2026-0076",
+      "ci_from": "BJ-NET-SW-008",
+      "ci_to": "BJ-RACK-008",
+      "relation": "impacted_by",
+      "weight": 0.97
+    },
+    {
+      "ticket_no": "INC-2026-0077",
+      "ci_from": "BJ-NET-SW-002",
+      "ci_to": "BJ-NET-SW-009",
+      "relation": "impacted_by",
+      "weight": 0.55
+    },
+    {
+      "ticket_no": "INC-2026-0077",
+      "ci_from": "BJ-NET-SW-009",
+      "ci_to": "BJ-SRV-030",
+      "relation": "impacted_by",
+      "weight": 0.88
+    },
+    {
+      "ticket_no": "INC-2026-0081",
+      "ci_from": "BJ-STOR-009",
+      "ci_to": "BJ-SRV-019",
+      "relation": "impacted_by",
+      "weight": 0.95
+    },
+    {
+      "ticket_no": "INC-2026-0081",
+      "ci_from": "BJ-SRV-019",
+      "ci_to": "BJ-NET-SW-001",
+      "relation": "impacted_by",
+      "weight": 0.94
+    },
+    {
+      "ticket_no": "REQ-2026-0084",
+      "ci_from": "BJ-NET-SW-007",
+      "ci_to": "BJ-ENV-AC-004",
+      "relation": "impacted_by",
+      "weight": 0.85
+    },
+    {
+      "ticket_no": "REQ-2026-0084",
+      "ci_from": "BJ-ENV-AC-004",
+      "ci_to": "BJ-SRV-005",
+      "relation": "impacted_by",
+      "weight": 0.64
+    },
+    {
+      "ticket_no": "CHG-2026-0088",
+      "ci_from": "BJ-SRV-007",
+      "ci_to": "BJ-SRV-025",
+      "relation": "impacted_by",
+      "weight": 0.65
+    },
+    {
+      "ticket_no": "INC-2026-0089",
+      "ci_from": "BJ-SRV-022",
+      "ci_to": "BJ-ENV-AC-004",
+      "relation": "impacted_by",
+      "weight": 0.77
+    },
+    {
+      "ticket_no": "INC-2026-0089",
+      "ci_from": "BJ-ENV-AC-004",
+      "ci_to": "BJ-SRV-026",
+      "relation": "impacted_by",
+      "weight": 0.72
+    },
+    {
+      "ticket_no": "INC-2026-0090",
+      "ci_from": "BJ-SRV-037",
+      "ci_to": "BJ-ENV-UPS-004",
+      "relation": "impacted_by",
+      "weight": 0.82
+    },
+    {
+      "ticket_no": "INC-2026-0092",
+      "ci_from": "BJ-NET-SW-009",
+      "ci_to": "BJ-NET-RTR-004",
+      "relation": "impacted_by",
+      "weight": 0.62
+    },
+    {
+      "ticket_no": "INC-2026-0092",
+      "ci_from": "BJ-NET-RTR-004",
+      "ci_to": "BJ-RACK-002",
+      "relation": "impacted_by",
+      "weight": 0.6
+    },
+    {
+      "ticket_no": "CHG-2026-0093",
+      "ci_from": "BJ-NET-SW-017",
+      "ci_to": "BJ-SRV-009",
+      "relation": "impacted_by",
+      "weight": 0.71
+    },
+    {
+      "ticket_no": "INC-2026-0095",
+      "ci_from": "BJ-RACK-007",
+      "ci_to": "BJ-STOR-006",
+      "relation": "impacted_by",
+      "weight": 0.52
+    },
+    {
+      "ticket_no": "INC-2026-0096",
+      "ci_from": "BJ-NET-RTR-007",
+      "ci_to": "BJ-SRV-027",
+      "relation": "impacted_by",
+      "weight": 0.53
+    },
+    {
+      "ticket_no": "INC-2026-0097",
+      "ci_from": "BJ-STOR-004",
+      "ci_to": "BJ-NET-SW-009",
+      "relation": "impacted_by",
+      "weight": 0.75
+    },
+    {
+      "ticket_no": "INC-2026-0098",
+      "ci_from": "BJ-NET-SW-004",
+      "ci_to": "BJ-RACK-004",
+      "relation": "impacted_by",
+      "weight": 0.56
+    },
+    {
+      "ticket_no": "INC-2026-0098",
+      "ci_from": "BJ-RACK-004",
+      "ci_to": "BJ-NET-SW-015",
+      "relation": "impacted_by",
+      "weight": 0.56
+    },
+    {
+      "ticket_no": "INC-2026-0100",
+      "ci_from": "BJ-NET-SW-005",
+      "ci_to": "BJ-NET-SW-010",
+      "relation": "impacted_by",
+      "weight": 0.89
+    },
+    {
+      "ticket_no": "INC-2026-0101",
+      "ci_from": "BJ-RACK-012",
+      "ci_to": "BJ-NET-RTR-006",
+      "relation": "impacted_by",
+      "weight": 0.83
+    },
+    {
+      "ticket_no": "INC-2026-0101",
+      "ci_from": "BJ-NET-RTR-006",
+      "ci_to": "BJ-NET-SW-008",
+      "relation": "impacted_by",
+      "weight": 0.8
+    },
+    {
+      "ticket_no": "INC-2026-0102",
+      "ci_from": "BJ-ENV-UPS-004",
+      "ci_to": "BJ-RACK-007",
+      "relation": "impacted_by",
+      "weight": 0.88
+    },
+    {
+      "ticket_no": "REQ-2026-0104",
+      "ci_from": "BJ-NET-SW-009",
+      "ci_to": "BJ-SRV-016",
+      "relation": "impacted_by",
+      "weight": 0.63
+    },
+    {
+      "ticket_no": "REQ-2026-0104",
+      "ci_from": "BJ-SRV-016",
+      "ci_to": "BJ-STOR-001",
+      "relation": "impacted_by",
+      "weight": 0.88
+    },
+    {
+      "ticket_no": "REQ-2026-0106",
+      "ci_from": "BJ-NET-RTR-004",
+      "ci_to": "BJ-STOR-001",
+      "relation": "impacted_by",
+      "weight": 0.98
+    },
+    {
+      "ticket_no": "INC-2026-0107",
+      "ci_from": "BJ-NET-SW-013",
+      "ci_to": "BJ-NET-SW-006",
+      "relation": "impacted_by",
+      "weight": 0.88
+    },
+    {
+      "ticket_no": "INC-2026-0107",
+      "ci_from": "BJ-NET-SW-006",
+      "ci_to": "BJ-NET-RTR-005",
+      "relation": "impacted_by",
+      "weight": 0.76
+    },
+    {
+      "ticket_no": "CHG-2026-0109",
+      "ci_from": "BJ-SRV-040",
+      "ci_to": "BJ-SRV-023",
+      "relation": "impacted_by",
+      "weight": 0.85
+    },
+    {
+      "ticket_no": "CHG-2026-0109",
+      "ci_from": "BJ-SRV-023",
+      "ci_to": "BJ-NET-SW-003",
+      "relation": "impacted_by",
+      "weight": 0.7
+    },
+    {
+      "ticket_no": "INC-2026-0110",
+      "ci_from": "BJ-STOR-001",
+      "ci_to": "BJ-ENC-003",
+      "relation": "impacted_by",
+      "weight": 0.59
+    },
+    {
+      "ticket_no": "INC-2026-0110",
+      "ci_from": "BJ-ENC-003",
+      "ci_to": "BJ-SRV-014",
+      "relation": "impacted_by",
+      "weight": 0.93
+    },
+    {
+      "ticket_no": "PRB-2026-0111",
+      "ci_from": "BJ-NET-SW-005",
+      "ci_to": "BJ-SRV-040",
+      "relation": "impacted_by",
+      "weight": 0.96
+    },
+    {
+      "ticket_no": "PRB-2026-0111",
+      "ci_from": "BJ-SRV-040",
+      "ci_to": "BJ-NET-SW-006",
+      "relation": "impacted_by",
+      "weight": 0.61
+    },
+    {
+      "ticket_no": "INC-2026-0112",
+      "ci_from": "BJ-NET-SW-003",
+      "ci_to": "BJ-SRV-033",
+      "relation": "impacted_by",
+      "weight": 0.79
+    },
+    {
+      "ticket_no": "INC-2026-0112",
+      "ci_from": "BJ-SRV-033",
+      "ci_to": "BJ-ENV-UPS-001",
+      "relation": "impacted_by",
+      "weight": 0.55
+    },
+    {
+      "ticket_no": "PRB-2026-0113",
+      "ci_from": "BJ-ENC-003",
+      "ci_to": "BJ-STOR-002",
+      "relation": "impacted_by",
+      "weight": 0.7
+    },
+    {
+      "ticket_no": "INC-2026-0114",
+      "ci_from": "BJ-SRV-023",
+      "ci_to": "BJ-RACK-001",
+      "relation": "impacted_by",
+      "weight": 0.73
+    },
+    {
+      "ticket_no": "CHG-2026-0117",
+      "ci_from": "BJ-RACK-006",
+      "ci_to": "BJ-NET-SW-012",
+      "relation": "impacted_by",
+      "weight": 0.64
+    },
+    {
+      "ticket_no": "CHG-2026-0117",
+      "ci_from": "BJ-NET-SW-012",
+      "ci_to": "BJ-SRV-016",
+      "relation": "impacted_by",
+      "weight": 0.61
+    },
+    {
+      "ticket_no": "PRB-2026-0118",
+      "ci_from": "BJ-STOR-010",
+      "ci_to": "BJ-STOR-002",
+      "relation": "impacted_by",
+      "weight": 0.8
+    },
+    {
+      "ticket_no": "PRB-2026-0118",
+      "ci_from": "BJ-STOR-002",
+      "ci_to": "BJ-RACK-008",
+      "relation": "impacted_by",
+      "weight": 0.59
+    },
+    {
+      "ticket_no": "REQ-2026-0119",
+      "ci_from": "BJ-SRV-004",
+      "ci_to": "BJ-SRV-020",
+      "relation": "impacted_by",
+      "weight": 0.98
+    }
+  ]
+}

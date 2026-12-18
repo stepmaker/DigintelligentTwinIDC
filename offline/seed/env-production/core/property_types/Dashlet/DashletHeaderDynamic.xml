@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<property_type xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="DashletHeaderDynamic" xsi:type="Combodo-PropertyType" xsi:noNamespaceSchemaLocation="https://www.combodo.com/itop-schema/3.3">
+  <extends>Dashlet</extends>
+  <definition xsi:type="Combodo-ValueType-PropertyTree">
+    <label>UI:DashletHeaderDynamic:Title</label>
+    <nodes>
+      <node id="title" xsi:type="Combodo-ValueType-Label">
+        <label>UI:DashletHeaderDynamic:Prop-Title</label>
+      </node>
+      <node id="icon" xsi:type="Combodo-ValueType-Icon">
+        <label>UI:DashletHeaderDynamic:Prop-Icon</label>
+      </node>
+      <node id="subtitle" xsi:type="Combodo-ValueType-Label">
+        <label>UI:DashletHeaderDynamic:Prop-Subtitle</label>
+      </node>
+      <node id="query" xsi:type="Combodo-ValueType-OQL">
+        <label>UI:DashletHeaderDynamic:Prop-Query</label>
+      </node>
+      <node id="group_by" xsi:type="Combodo-ValueType-ClassAttribute">
+        <label>UI:DashletHeaderDynamic:Prop-GroupBy</label>
+        <class>{{query.selected_class}}</class>
+        <category>enum</category>
+      </node>
+      <node id="values" xsi:type="Combodo-ValueType-CollectionOfValues">
+        <label>UI:DashletHeaderDynamic:Prop-Values</label>
+        <xml-format xsi:type="Combodo-XMLFormat-CSV"/>
+        <value-type xsi:type="Combodo-ValueType-ClassAttributeValue">
+          <class>{{query.selected_class}}</class>
+          <attribute>{{group_by.attribute}}</attribute>
+        </value-type>
+      </node>
+    </nodes>
+  </definition>
+</property_type>

@@ -1,0 +1,2 @@
+asset_code,asset_name,category,sub_type,provider_type,license_code,current_version,criticality,xinchuang_flag,risk_level,owner,department,dg_asset_id,ops_device_id,description
+DEMO-TECH-TPL-001,模板示例组件,platform,mq,open_source,Apache-2.0,1.0.0,2,0,2,engineer,平台架构部,,,仅示例行，导入前请删除

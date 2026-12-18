@@ -1,0 +1,45 @@
+{
+  "generatedAt": "2026-12-02T03:09:08.629Z",
+  "status": "PASS",
+  "baseUrl": "http://localhost:8000",
+  "marker": "[P4-ACCEPT] 20261202-110906",
+  "agentId": null,
+  "ticket": {
+    "ref": "I-000012",
+    "itopKey": "12",
+    "finalStatus": "closed"
+  },
+  "reason": null,
+  "steps": [
+    {
+      "name": "创建工单",
+      "ok": true,
+      "detail": "I-000012",
+      "note": "12"
+    },
+    {
+      "name": "指派",
+      "ok": true,
+      "detail": "status=assigned",
+      "note": "未指定 agent-id"
+    },
+    {
+      "name": "处理完成",
+      "ok": true,
+      "detail": "status=resolved",
+      "note": ""
+    },
+    {
+      "name": "验收关闭",
+      "ok": true,
+      "detail": "status=closed",
+      "note": ""
+    },
+    {
+      "name": "审计留痕",
+      "ok": true,
+      "detail": "solution 49 字符，public_log 14 字符",
+      "note": "iTop 未记录 public_log，以 solution 为留痕依据"
+    }
+  ]
+}

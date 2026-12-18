@@ -1,0 +1,99 @@
+{
+  "timestamp": "2026-11-27T07:16:13.035Z",
+  "env": {
+    "node": "v25.2.1",
+    "platform": "win32",
+    "opsDb": "itop_ops_bench_test",
+    "assets": 1000,
+    "metricsPerAsset": 20,
+    "trendAssets": 100,
+    "trendPoints": 24,
+    "iterations": 20,
+    "poolSize": "10",
+    "snapshotMode": "history"
+  },
+  "seeded": {
+    "assets": 1000,
+    "latest": 20000,
+    "snapshots": 48000,
+    "rollups": 48000,
+    "alerts": 50
+  },
+  "results": [
+    {
+      "name": "资产分页查询（1000 台）",
+      "path": "/assets?page=1&pageSize=200",
+      "iterations": 20,
+      "p50": 25,
+      "p95": 38,
+      "p99": 38,
+      "max": 38,
+      "errorRate": 0,
+      "thresholdP95": 500,
+      "pass": true
+    },
+    {
+      "name": "最新值批量（50 台 × 20 指标）",
+      "path": "/metrics/latest?assetIds=bench-asset-0000,bench-asset-0001,bench-asset-0002,bench-asset-0003,bench-asset-0004,bench-asset-0005,bench-asset-0006,bench-asset-0007,bench-asset-0008,bench-asset-0009,bench-asset-0010,bench-asset-0011,bench-asset-0012,bench-asset-0013,bench-asset-0014,bench-asset-0015,bench-asset-0016,bench-asset-0017,bench-asset-0018,bench-asset-0019,bench-asset-0020,bench-asset-0021,bench-asset-0022,bench-asset-0023,bench-asset-0024,bench-asset-0025,bench-asset-0026,bench-asset-0027,bench-asset-0028,bench-asset-0029,bench-asset-0030,bench-asset-0031,bench-asset-0032,bench-asset-0033,bench-asset-0034,bench-asset-0035,bench-asset-0036,bench-asset-0037,bench-asset-0038,bench-asset-0039,bench-asset-0040,bench-asset-0041,bench-asset-0042,bench-asset-0043,bench-asset-0044,bench-asset-0045,bench-asset-0046,bench-asset-0047,bench-asset-0048,bench-asset-0049",
+      "iterations": 20,
+      "p50": 500,
+      "p95": 702,
+      "p99": 863,
+      "max": 863,
+      "errorRate": 0,
+      "thresholdP95": null,
+      "pass": null
+    },
+    {
+      "name": "趋势查询（6 小时 / 5 分钟粒度）",
+      "path": "/metrics/query?assetId=bench-asset-0000&metricCode=bench_metric_0&from=2026-11-27%2009%3A15%3A54&to=2026-11-27%2015%3A15%3A54&step=300",
+      "iterations": 20,
+      "p50": 13,
+      "p95": 17,
+      "p99": 26,
+      "max": 26,
+      "errorRate": 0,
+      "thresholdP95": 2000,
+      "pass": true
+    },
+    {
+      "name": "3D 状态（单机房 1000 台）",
+      "path": "/twin/status?datacenterId=DC-BENCH",
+      "iterations": 20,
+      "p50": 9,
+      "p95": 12,
+      "p99": 25,
+      "max": 25,
+      "errorRate": 0,
+      "thresholdP95": 3000,
+      "pass": true
+    },
+    {
+      "name": "拓扑链路查询",
+      "path": "/topology/links?assetId=bench-asset-0000",
+      "iterations": 20,
+      "p50": 12,
+      "p95": 15,
+      "p99": 16,
+      "max": 16,
+      "errorRate": 0,
+      "thresholdP95": null,
+      "pass": null
+    },
+    {
+      "name": "批量写入 2 万点位（G-04）",
+      "path": "(metricStore.writeBatch)",
+      "iterations": 1,
+      "p50": 5535,
+      "p95": 5535,
+      "p99": 5535,
+      "max": 5535,
+      "errorRate": 0,
+      "thresholdP95": 300000,
+      "pass": true,
+      "written": 20000
+    }
+  ],
+  "failed": [],
+  "pass": true
+}

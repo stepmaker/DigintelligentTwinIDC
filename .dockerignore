@@ -1,0 +1,32 @@
+# 依赖与构建产物
+node_modules
+dist
+mock-dist
+src/.umi
+src/.umi-production
+
+# 离线部署镜像包（大文件，勿入构建上下文）
+offline
+deploy-offline
+
+# 版本控制与工程化
+.git
+.gitignore
+.husky
+*.log
+yarn-error.log
+
+# 文档与截图（镜像内不需要）
+docs
+screenshots
+README.md
+README_EN.md
+CHANGELOG.md
+
+# 部署编排文件（由宿主机 docker compose 读取）
+docker-compose.yml
+*.cmd
+
+# 测试与覆盖率
+coverage
+tests

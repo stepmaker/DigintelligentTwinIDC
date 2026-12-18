@@ -1,0 +1,103 @@
+{
+  "description": "§10.5 工单三类各 3 条（Incident / Change / UserRequest），字段对齐 src/services/workorder/types.ts CreateTicketParams",
+  "target": "iTop REST（ITOP_BASE_URL）",
+  "prerequisite": "iTop 可达且 ITOP_API_USER/ITOP_API_KEY 有效；不可达时执行器标记 BLOCKED，不做本地伪建单",
+  "cases": [
+    {
+      "id": "WC-INC-01",
+      "type": "incident",
+      "title": "验收-事件工单-01 验收服务器 A-01 服务不可用",
+      "description": "验收数据集：ACC10-DEV-A-01 健康检查连续失败，需按 S-09 处置。",
+      "ciBindings": [{ "type": "device", "id": "ACC10-DEV-A-01", "name": "验收服务器 A-01" }],
+      "priority": { "impact": 2, "urgency": 2, "priority": 3 },
+      "requester": "acceptance",
+      "assignee": "acceptance"
+    },
+    {
+      "id": "WC-INC-02",
+      "type": "incident",
+      "title": "验收-事件工单-02 验收机房 B 温度过低",
+      "description": "验收数据集：DC-ACCB 温度低于阈值 16℃，关联规则 acc10_temp_low。",
+      "ciBindings": [{ "type": "datacenter", "id": "ACC10-DC-B", "name": "验收机房 B" }],
+      "priority": { "impact": 3, "urgency": 2, "priority": 3 },
+      "requester": "acceptance",
+      "assignee": "acceptance"
+    },
+    {
+      "id": "WC-INC-03",
+      "type": "incident",
+      "title": "验收-事件工单-03 机柜 A-03 U 位越界",
+      "description": "验收数据集：CAB-ACA03 存在 U 位越界设备，需现场核对资产台账。",
+      "ciBindings": [{ "type": "cabinet", "id": "ACC10-CAB-A-03", "name": "验收机柜 A-03" }],
+      "priority": { "impact": 3, "urgency": 3, "priority": 4 },
+      "requester": "acceptance",
+      "assignee": "acceptance"
+    },
+    {
+      "id": "WC-CHG-01",
+      "type": "change",
+      "title": "验收-变更工单-01 验收服务器 A-02 内存扩容",
+      "description": "验收数据集：将 ACC10-DEV-A-02 内存扩容至 128G，需窗口期执行。",
+      "ciBindings": [{ "type": "device", "id": "ACC10-DEV-A-02", "name": "验收服务器 A-02" }],
+      "priority": { "impact": 2, "urgency": 3, "priority": 3 },
+      "requester": "acceptance",
+      "assignee": "acceptance",
+      "changeRisk": "medium",
+      "rollbackPlan": "回滚至原内存配置并重启校验"
+    },
+    {
+      "id": "WC-CHG-02",
+      "type": "change",
+      "title": "验收-变更工单-02 验收机房 C 列头柜巡检",
+      "description": "验收数据集：CAB-ACC01 至 CAB-ACC12 季度巡检。",
+      "ciBindings": [{ "type": "cabinet", "id": "ACC10-CAB-C-01", "name": "验收机柜 C-01" }],
+      "priority": { "impact": 3, "urgency": 4, "priority": 4 },
+      "requester": "acceptance",
+      "assignee": "acceptance",
+      "changeRisk": "low",
+      "rollbackPlan": "巡检不产生变更，异常时按现场规程恢复"
+    },
+    {
+      "id": "WC-CHG-03",
+      "type": "change",
+      "title": "验收-变更工单-03 验收设备固件升级",
+      "description": "验收数据集：ACC10-DEV-B-05 固件升级，升级前备份配置。",
+      "ciBindings": [{ "type": "device", "id": "ACC10-DEV-B-05", "name": "验收服务器 B-05" }],
+      "priority": { "impact": 2, "urgency": 2, "priority": 2 },
+      "requester": "acceptance",
+      "assignee": "acceptance",
+      "changeRisk": "high",
+      "rollbackPlan": "使用备份固件降级并恢复配置"
+    },
+    {
+      "id": "WC-REQ-01",
+      "type": "service_request",
+      "title": "验收-服务请求-01 新设备上架",
+      "description": "验收数据集：在 CAB-ACB05 上架 2 台服务器并登记台账。",
+      "ciBindings": [{ "type": "cabinet", "id": "ACC10-CAB-B-05", "name": "验收机柜 B-05" }],
+      "priority": { "impact": 4, "urgency": 3, "priority": 4 },
+      "requester": "acceptance",
+      "assignee": "acceptance"
+    },
+    {
+      "id": "WC-REQ-02",
+      "type": "service_request",
+      "title": "验收-服务请求-02 开通监控采集",
+      "description": "验收数据集：为 ACC10-DEV-C-10 开通 CPU/内存采集。",
+      "ciBindings": [{ "type": "device", "id": "ACC10-DEV-C-10", "name": "验收服务器 C-10" }],
+      "priority": { "impact": 4, "urgency": 4, "priority": 5 },
+      "requester": "acceptance",
+      "assignee": "acceptance"
+    },
+    {
+      "id": "WC-REQ-03",
+      "type": "service_request",
+      "title": "验收-服务请求-03 导出资产台账",
+      "description": "验收数据集：导出 ACC10 数据集设备台账用于核对。",
+      "ciBindings": [{ "type": "datacenter", "id": "ACC10-DC-A", "name": "验收机房 A" }],
+      "priority": { "impact": 4, "urgency": 4, "priority": 5 },
+      "requester": "acceptance",
+      "assignee": "acceptance"
+    }
+  ]
+}

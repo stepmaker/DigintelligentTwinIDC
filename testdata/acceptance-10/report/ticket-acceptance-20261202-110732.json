@@ -1,0 +1,45 @@
+{
+  "generatedAt": "2026-12-02T03:07:32.870Z",
+  "status": "FAIL",
+  "baseUrl": "http://localhost:8000",
+  "marker": "[P4-ACCEPT] 20261202-110731",
+  "agentId": null,
+  "ticket": {
+    "ref": "I-000010",
+    "itopKey": "10",
+    "finalStatus": "closed"
+  },
+  "reason": null,
+  "steps": [
+    {
+      "name": "创建工单",
+      "ok": true,
+      "detail": "I-000010",
+      "note": "10"
+    },
+    {
+      "name": "指派",
+      "ok": true,
+      "detail": "status=assigned",
+      "note": "未指定 agent-id"
+    },
+    {
+      "name": "处理完成",
+      "ok": true,
+      "detail": "status=resolved",
+      "note": ""
+    },
+    {
+      "name": "验收关闭",
+      "ok": true,
+      "detail": "status=closed",
+      "note": ""
+    },
+    {
+      "name": "审计留痕",
+      "ok": false,
+      "detail": "public_log 15 字符",
+      "note": ""
+    }
+  ]
+}

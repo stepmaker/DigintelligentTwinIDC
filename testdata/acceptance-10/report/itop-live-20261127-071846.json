@@ -1,0 +1,60 @@
+{
+  "timestamp": "2026-11-27T07:18:53.554Z",
+  "tag": "SMOKE-MWYNH5Y3",
+  "itop": {
+    "baseUrl": "http://127.0.0.1:8080",
+    "apiUser": "workorder_api",
+    "orgId": "1"
+  },
+  "opsDb": "itop_ops_test",
+  "results": [
+    {
+      "name": "UserRequest 建单与回读",
+      "detail": {
+        "ref": "R-000014",
+        "id": "14",
+        "status": "new",
+        "readBack": true
+      },
+      "pass": true,
+      "note": "ref=R-000014 status=new"
+    },
+    {
+      "name": "Incident 建单与回读",
+      "detail": {
+        "ref": "I-000015",
+        "id": "15",
+        "status": "new",
+        "readBack": true
+      },
+      "pass": true,
+      "note": "ref=I-000015 status=new"
+    },
+    {
+      "name": "Change 建单与回读",
+      "detail": {
+        "ref": "C-000016",
+        "id": "16",
+        "status": "new",
+        "readBack": true
+      },
+      "pass": true,
+      "note": "ref=C-000016 status=new"
+    },
+    {
+      "name": "告警转工单（createTicketForAlert）",
+      "detail": {
+        "alertId": 11005,
+        "ticketId": "R-000017",
+        "ticketClass": "UserRequest",
+        "relCreated": true,
+        "alertUpdated": true,
+        "duplicated": false
+      },
+      "pass": true,
+      "note": "ticket=R-000017"
+    }
+  ],
+  "pass": true,
+  "note": "SLA/流转需 iTop 组织、服务与触发器配置就绪后补测；本报告仅验证 REST 建单、回读与平台告警转单链路。"
+}

@@ -1,0 +1,73 @@
+{
+  "name": "acceptance-10",
+  "version": "1.0.0",
+  "source": "数智孪生数据中心运维研发平台实开发实施方案.md §10.1–§10.6",
+  "description": "按 §10.5 验收数据准备要求构建的完整测试用例数据集合；所有编码以 ACC10 前缀隔离，可重复导入。",
+  "databases": {
+    "governance": "itop_dg_test",
+    "ops": "itop_ops_test"
+  },
+  "prefix": "ACC10",
+  "expectations": {
+    "governance": {
+      "datacenters": 3,
+      "cabinetsPerDatacenter": 12,
+      "cabinetsTotal": 36,
+      "devices": 60,
+      "dirtyByRuleType": {
+        "required": 2,
+        "unique": 2,
+        "range": 2,
+        "regex": 2,
+        "cross_source": 2
+      },
+      "qualityJobs": 2
+    },
+    "ops": {
+      "metricTemplates": 5,
+      "alertRules": 5,
+      "collectDomains": 3,
+      "collectTasks": 3,
+      "runbooks": 3,
+      "serviceMaps": 3,
+      "projectedAssets": 99
+    },
+    "workorders": {
+      "types": ["incident", "change", "service_request"],
+      "perType": 3,
+      "total": 9
+    }
+  },
+  "records": {
+    "datacenters": [
+      { "externalId": "ACC10-DC-A", "assetCode": "DC-ACCA", "name": "验收机房 A" },
+      { "externalId": "ACC10-DC-B", "assetCode": "DC-ACCB", "name": "验收机房 B" },
+      { "externalId": "ACC10-DC-C", "assetCode": "DC-ACCC", "name": "验收机房 C" }
+    ],
+    "dirtyDevices": [
+      { "externalId": "ACC10-DEV-DIRTY-01", "rule": "required", "assetCode": null },
+      { "externalId": "ACC10-DEV-DIRTY-02", "rule": "required", "assetCode": null },
+      { "externalId": "ACC10-DEV-DIRTY-03", "rule": "unique", "serialNumber": "ACC10SNDUP0001" },
+      { "externalId": "ACC10-DEV-DIRTY-04", "rule": "unique", "serialNumber": "ACC10SNDUP0001" },
+      { "externalId": "ACC10-DEV-DIRTY-05", "rule": "range", "uStart": 61 },
+      { "externalId": "ACC10-DEV-DIRTY-06", "rule": "range", "uStart": 72 },
+      { "externalId": "ACC10-DEV-DIRTY-07", "rule": "regex", "managementIp": "10.20.9" },
+      { "externalId": "ACC10-DEV-DIRTY-08", "rule": "regex", "managementIp": "invalid-ip" }
+    ],
+    "dirtyCabinets": [
+      { "externalId": "ACC10-CAB-DIRTY-01", "datacenterCode": "DC-XREF9" },
+      { "externalId": "ACC10-CAB-DIRTY-02", "datacenterCode": "DC-XREF9" }
+    ],
+    "alertRules": [
+      { "ruleCode": "acc10_memory_high", "metric": "memory_usage", "durationSec": 180 },
+      { "ruleCode": "acc10_port_in_high", "metric": "port_in_octets", "durationSec": 300 },
+      { "ruleCode": "acc10_temp_low", "metric": "temperature", "durationSec": 120 }
+    ]
+  },
+  "fixtures": {
+    "seed": ["seed/01_governance_dataset.sql", "seed/02_ops_dataset.sql"],
+    "workorders": "fixtures/workorders.json",
+    "apiSmoke": "fixtures/api-smoke.json",
+    "coverage": "cases/coverage.json"
+  }
+}

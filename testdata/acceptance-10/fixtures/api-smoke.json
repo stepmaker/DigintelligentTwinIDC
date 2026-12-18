@@ -1,0 +1,169 @@
+{
+  "description": "§10.1/§10.2 接口层冒烟用例：200/401/403/404 与关键只读接口；写操作用例由单元/真实库套件覆盖，避免污染验收数据。",
+  "auth": { "user": "acceptance", "role": "admin" },
+  "cases": [
+    {
+      "id": "G-01",
+      "layer": "接口",
+      "scene": "治理健康检查",
+      "method": "GET",
+      "path": "/api/governance/v1/health",
+      "role": "admin",
+      "expect": { "status": 200 }
+    },
+    {
+      "id": "TC-01-LIST",
+      "layer": "接口",
+      "scene": "字典列表分页",
+      "method": "GET",
+      "path": "/api/governance/v1/standard/dicts?page=1&pageSize=5",
+      "role": "admin",
+      "expect": { "status": 200 }
+    },
+    {
+      "id": "TC-02-LIST",
+      "layer": "接口",
+      "scene": "编码规范列表",
+      "method": "GET",
+      "path": "/api/governance/v1/standard/code-specs?page=1&pageSize=5",
+      "role": "admin",
+      "expect": { "status": 200 }
+    },
+    {
+      "id": "TC-03-LIST",
+      "layer": "接口",
+      "scene": "业务规则列表",
+      "method": "GET",
+      "path": "/api/governance/v1/standard/rules?page=1&pageSize=5",
+      "role": "admin",
+      "expect": { "status": 200 }
+    },
+    {
+      "id": "XC-01-LEDGER",
+      "layer": "接口",
+      "scene": "资产台账可查（验收数据集）",
+      "method": "GET",
+      "path": "/api/governance/v1/ledger?page=1&pageSize=5&keyword=ACC10",
+      "role": "admin",
+      "expect": { "status": 200 }
+    },
+    {
+      "id": "M-12-QUALITY",
+      "layer": "接口",
+      "scene": "质量任务列表",
+      "method": "GET",
+      "path": "/api/governance/v1/quality-jobs?page=1&pageSize=5",
+      "role": "admin",
+      "expect": { "status": 200 }
+    },
+    {
+      "id": "TC-11-GOV",
+      "layer": "接口",
+      "scene": "viewer 调治理写接口",
+      "method": "POST",
+      "path": "/api/governance/v1/standard/dicts",
+      "role": "viewer",
+      "body": {},
+      "expect": { "status": 403, "errorCode": "DG-4030" }
+    },
+    {
+      "id": "TC-404-GOV",
+      "layer": "接口",
+      "scene": "治理未知路由",
+      "method": "GET",
+      "path": "/api/governance/v1/acceptance-not-exist",
+      "role": "admin",
+      "expect": { "status": 404, "errorCode": "DG-4040" }
+    },
+    {
+      "id": "OC-HEALTH",
+      "layer": "接口",
+      "scene": "运维健康检查",
+      "method": "GET",
+      "path": "/api/ops/v1/health",
+      "role": "admin",
+      "expect": { "status": 200 }
+    },
+    {
+      "id": "OC-11-TOPO",
+      "layer": "接口",
+      "scene": "拓扑关系查询（网络链路 + 自定义关系）",
+      "method": "GET",
+      "path": "/api/ops/v1/topology/links",
+      "role": "admin",
+      "expect": { "status": 200 }
+    },
+    {
+      "id": "IC-RUNBOOK",
+      "layer": "接口",
+      "scene": "Runbook 列表（3 个智能场景）",
+      "method": "GET",
+      "path": "/api/ops/v1/runbooks",
+      "role": "admin",
+      "expect": { "status": 200 }
+    },
+    {
+      "id": "L-METRICS",
+      "layer": "接口",
+      "scene": "L-01～L-07 指标接口",
+      "method": "GET",
+      "path": "/api/ops/v1/operations/metrics",
+      "role": "admin",
+      "expect": { "status": 200 }
+    },
+    {
+      "id": "I4-OVERVIEW",
+      "layer": "接口",
+      "scene": "自适应运营总览",
+      "method": "GET",
+      "path": "/api/ops/v1/adaptive/overview",
+      "role": "admin",
+      "expect": { "status": 200 }
+    },
+    {
+      "id": "OC-03-EVENTS",
+      "layer": "接口",
+      "scene": "事件列表分页",
+      "method": "GET",
+      "path": "/api/ops/v1/events?page=1&pageSize=5",
+      "role": "admin",
+      "expect": { "status": 200 }
+    },
+    {
+      "id": "OC-15-OPS",
+      "layer": "接口",
+      "scene": "viewer 调运维写接口",
+      "method": "POST",
+      "path": "/api/ops/v1/events",
+      "role": "viewer",
+      "body": {
+        "assetId": "ACC10-DEV-A-01",
+        "sceneCode": "S-09",
+        "eventType": "service_unavailable",
+        "symptom": "health_check_failed",
+        "evidence": [{ "type": "metric", "ref": "health_status", "value": 0 }]
+      },
+      "expect": { "status": 403, "errorCode": "OPS-4030" }
+    },
+    {
+      "id": "OC-404-OPS",
+      "layer": "接口",
+      "scene": "运维未知路由",
+      "method": "GET",
+      "path": "/api/ops/v1/acceptance-not-exist",
+      "role": "admin",
+      "expect": { "status": 404, "errorCode": "OPS-4040" }
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "IC-04",
+      "layer": "接口",
+      "scene": "自动处置演练（dry-run 全链路）",
+      "assetId": "ACC10-DEV-A-01",
+      "sceneCode": "S-09",
+      "planCode": "RB-S09-RESTART-SERVICE",
+      "expect": { "dryRun": true, "statusNot": "failed" }
+    }
+  ]
+}

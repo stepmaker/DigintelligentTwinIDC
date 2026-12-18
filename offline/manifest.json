@@ -1,0 +1,85 @@
+﻿{
+    "package":  "AI Digital Twin Data Center offline",
+    "builtAt":  "2026-12-16 00:00:00",
+    "builtOn":  "EDGAR2025",
+    "images":  [
+                   {
+                       "tag":  "3d-datacenter:local",
+                       "file":  "3d-datacenter.tar",
+                       "imageId":  "sha256:d544ac77b4180ea236bc2769af0924d93084522c8fdb4259f6722c2d9e4efd70",
+                       "created":  "2026-12-14T06:35:03.621133124Z",
+                       "sizeMB":  59.3,
+                       "sha256":  "6CFF22240B2173A831F6EFADB524D9F244973B4989DDCA042A68D8C297479394"
+                   },
+                   {
+                       "tag":  "itop:patched",
+                       "file":  "itop-patched.tar",
+                       "imageId":  "sha256:08b9ced71617882edd56cd630ebc0d798f24b5a4651ff3bcc0ee3abaefaa66a1",
+                       "created":  "2026-11-16T09:28:35.121290869Z",
+                       "sizeMB":  526.8,
+                       "sha256":  "EDA907E2441924C854F8D4BB41288E476BB056F94BFC8B2B48CE4F0BFF6D2A7F"
+                   },
+                   {
+                       "tag":  "mysql:8.0",
+                       "file":  "mysql-8.0.tar",
+                       "imageId":  "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+                       "created":  "2026-05-04T23:01:20.676190479Z",
+                       "sizeMB":  237.5,
+                       "sha256":  "E1BBE87AAC69474CE2EDE7722D9BD4A1ED233FB7F5ACD58579220F40BADDEAE8"
+                   },
+                   {
+                       "tag":  "node:22-alpine",
+                       "file":  "node-22-alpine.tar",
+                       "imageId":  "sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498",
+                       "created":  "2026-12-09T17:25:20.722100487Z",
+                       "sizeMB":  59.1,
+                       "sha256":  "E97AD6E8C82B7DE6ED671319F761F96D4627DF4F5FEACEFDF7551FDF492AAC18"
+                   },
+                   {
+                       "tag":  "postgres:16",
+                       "file":  "postgres-16.tar",
+                       "imageId":  "sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a",
+                       "created":  "2026-11-24T04:30:55.71654319Z",
+                       "sizeMB":  164.4,
+                       "sha256":  "384762BA33BC2C8BB91A02CC96B83B13F1DC832F2991DE5993B55A34A6135939"
+                   },
+                   {
+                       "tag":  "openmaic:local",
+                       "file":  "openmaic-local.tar",
+                       "imageId":  "sha256:b8c17822ca88f82347475df649f20a8dff5c422d983213e6bccf2b59d3b20227",
+                       "created":  "2026-12-14T09:40:57.493770483Z",
+                       "sizeMB":  208.7,
+                       "sha256":  "27FDD462C825B7ABBA58667781B5E33E1E506321D36B4D0245072C07B8805A28"
+                   },
+                   {
+                       "tag":  "ollama/ollama:latest",
+                       "file":  "ollama-latest.tar",
+                       "imageId":  "sha256:d7edb5650ebf7affccf385e66c64dd65c73bb4d49b8d56f9d1250f5873ffcc06",
+                       "created":  "2026-12-11T05:02:00.780293806Z",
+                       "sizeMB":  3296.2,
+                       "sha256":  "0C5590CE8DB9D0B42C7A7A279A58DAA56E8BE7ABE63C91BA5E69FAF75B2FBD7C"
+                   }
+               ],
+    "sources":  [
+                    {
+                        "name":  "OpenMAIC",
+                        "file":  "openmaic-v1.6.1-src.tar.gz",
+                        "type":  "source",
+                        "version":  "v1.6.1",
+                        "commit":  "0ec55e460d43a5d01d46735962ba140c31c108e2",
+                        "license":  "MIT",
+                        "upstream":  "https://github.com/THU-MAIC/OpenMAIC",
+                        "rootDir":  "OpenMAIC-1.6.1",
+                        "buildRequires":  [
+                                              "node:22-alpine",
+                                              "postgres:16"
+                                          ],
+                        "buildCommand":  "docker build -t openmaic:local --build-arg NPM_REGISTRY=https://registry.npmmirror.com --build-arg ALPINE_MIRROR=mirrors.aliyun.com .",
+                        "buildPatch":  "Dockerfile 的 `RUN pnpm build` 前需注入 NODE_OPTIONS=--max-old-space-size=6144；上游默认堆在 8GB Docker VM 下 TypeScript 阶段 OOM（已实测）",
+                        "sizeMB":  95.1,
+                        "sha256":  "D03FB4B63AA64D98D9D7DF0CBE351B0D0554B5A58BFD5E45CEDDC1C2F1259506",
+                        "addedAt":  "2026-12-14"
+                    }
+                ],
+    "aiStack":  true
+}

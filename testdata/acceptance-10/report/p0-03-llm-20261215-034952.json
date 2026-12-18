@@ -1,0 +1,152 @@
+{
+  "model": {
+    "name": "qwen2.5-coder:3b",
+    "host": "http://127.0.0.1:11434",
+    "sizeGB": 0,
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen2",
+      "families": [
+        "qwen2"
+      ],
+      "parameter_size": "3.1B",
+      "quantization_level": "Q4_K_M"
+    }
+  },
+  "ttft": {
+    "ttft": {
+      "count": 20,
+      "min": 1.38,
+      "max": 4.82,
+      "mean": 2.15,
+      "p50": 1.93,
+      "p95": 3.59,
+      "p99": 4.82,
+      "unit": "ms"
+    },
+    "total": {
+      "count": 20,
+      "min": 1071.75,
+      "max": 2627.28,
+      "mean": 1625,
+      "p50": 1728.29,
+      "p95": 2581.57,
+      "p99": 2627.28,
+      "unit": "ms"
+    },
+    "tokensPerSec": {
+      "mean": 2.09,
+      "totalTokens": 68,
+      "totalSeconds": 32.5
+    },
+    "errors": 0
+  },
+  "concurrency": {
+    "1": {
+      "concurrency": 1,
+      "requests": 20,
+      "errors": 0,
+      "wallSeconds": 29.66,
+      "tokensPerSec": 2.29,
+      "latency": {
+        "count": 20,
+        "min": 995.9,
+        "max": 1983.95,
+        "mean": 1477.07,
+        "p50": 1379.73,
+        "p95": 1958.93,
+        "p99": 1983.95,
+        "unit": "ms"
+      }
+    },
+    "2": {
+      "concurrency": 2,
+      "requests": 20,
+      "errors": 0,
+      "wallSeconds": 19.49,
+      "tokensPerSec": 3.49,
+      "latency": {
+        "count": 20,
+        "min": 1023.8,
+        "max": 2782.12,
+        "mean": 1906.58,
+        "p50": 1947.07,
+        "p95": 2729.5,
+        "p99": 2782.12,
+        "unit": "ms"
+      }
+    },
+    "4": {
+      "concurrency": 4,
+      "requests": 20,
+      "errors": 0,
+      "wallSeconds": 16.22,
+      "tokensPerSec": 4.19,
+      "latency": {
+        "count": 20,
+        "min": 1347.36,
+        "max": 4595.99,
+        "mean": 2979.53,
+        "p50": 2827.65,
+        "p95": 4259.41,
+        "p99": 4595.99,
+        "unit": "ms"
+      }
+    },
+    "8": {
+      "concurrency": 8,
+      "requests": 24,
+      "errors": 0,
+      "wallSeconds": 34.37,
+      "tokensPerSec": 2.33,
+      "latency": {
+        "count": 24,
+        "min": 1314.81,
+        "max": 13475.27,
+        "mean": 9942.76,
+        "p50": 10875.37,
+        "p95": 13309.21,
+        "p99": 13475.27,
+        "unit": "ms"
+      }
+    }
+  },
+  "health": {
+    "models": [
+      {
+        "name": "qwen2.5-coder:3b",
+        "sizeGB": 1.8
+      }
+    ],
+    "running": [
+      "qwen2.5-coder:3b"
+    ],
+    "cpuLoadAvg": null,
+    "memory": null
+  },
+  "evaluation": {
+    "modelTag": "qwen2.5-coder",
+    "modelSizeTag": "3b",
+    "criteria": {
+      "ttft_p95_le_10s": {
+        "pass": true,
+        "value": 3.59,
+        "threshold": 10000,
+        "label": "TTFT P95 ≤ 10s"
+      },
+      "no_errors_at_conc8": {
+        "pass": true,
+        "value": 0,
+        "label": "并发 8 无失败"
+      },
+      "conc8_tokens_per_sec": {
+        "pass": false,
+        "value": 2.33,
+        "threshold": 40,
+        "label": "并发 8 吞吐 ≥ 40 tok/s"
+      }
+    }
+  },
+  "timestamp": "2026-12-15T03:52:04.660Z"
+}

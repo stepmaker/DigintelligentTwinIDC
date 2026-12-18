@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<property_type xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="DashletBadge" xsi:type="Combodo-PropertyType" xsi:noNamespaceSchemaLocation="https://www.combodo.com/itop-schema/3.3">
+  <extends>Dashlet</extends>
+  <definition xsi:type="Combodo-ValueType-PropertyTree">
+    <nodes>
+      <node id="class" xsi:type="Combodo-ValueType-Class">
+        <label>UI:DashletBadge:Prop-Class</label>
+        <categories-csv>bizmodel</categories-csv>
+      </node>
+    </nodes>
+  </definition>
+</property_type>

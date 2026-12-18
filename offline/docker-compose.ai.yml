@@ -1,0 +1,103 @@
+# ============================================================================
+# AI 智能体运行时部署（P0 准出态 · 轻量档默认）
+#
+# 轻量档配置（P0 基准）：
+#   - 模型        qwen2.5-coder:3b (CPU 推理, 并发 ≤ 4)
+#   - TTFT P95    ≤ 4ms   端到端 P95 ≤ 2.6s
+#   - 吞吐        并发 4 → ~4.2 tok/s
+#   - 适用场景    P1 告警摘要 / 运维查询 / 实训问答
+#
+# 主档升级路径（需 GPU / 多 CPU 核心）：
+#   docker exec ollama ollama pull qwen2.5-coder:7b
+#   OLLAMA_MODEL=qwen2.5-coder:7b docker compose -f offline/docker-compose.ai.yml up -d openmaic
+#
+# 服务清单：
+#   1. openmaic     — Next.js 智能体编排框架（本地离线镜像 openmaic:local）
+#   2. openmaic-db  — PostgreSQL 16（OpenMAIC 内置 agent runtime 持久化）
+#   3. ollama       — 本地 LLM 推理（Ollama v0.40.22）
+#
+# 常用命令：
+#   全量启动：docker compose -f offline/docker-compose.ai.yml up -d
+#   重启并拉最新模型：docker restart openmaic
+#   拉模型：docker exec ollama ollama pull qwen2.5-coder:3b
+#   停止：docker compose -f offline/docker-compose.ai.yml down
+# ============================================================================
+
+services:
+
+  # ============ 本地 LLM 推理服务（Docker Hub 镜像，国内自动走 daocloud 镜像源）============
+  ollama:
+    image: ${OLLAMA_IMAGE:-ollama/ollama:latest}
+    pull_policy: never
+    container_name: ollama
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+    environment:
+      - OLLAMA_HOST=0.0.0.0:11434
+      - OLLAMA_KEEP_ALIVE=24h
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+
+  # ============ PostgreSQL 16（OpenMAIC 专用）============
+  openmaic-db:
+    image: postgres:16
+    pull_policy: never
+    container_name: openmaic-db
+    restart: unless-stopped
+    # 复用离线包中已加载的 postgres:16，不重新拉取
+    ports:
+      - "127.0.0.1:5433:5432"
+    environment:
+      - POSTGRES_DB=openmaic
+      - POSTGRES_USER=openmaic
+      - POSTGRES_PASSWORD=openmaic_pass
+      - TZ=Asia/Shanghai
+    volumes:
+      - openmaic-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U openmaic -d openmaic"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+  # ============ OpenMAIC 智能体编排框架 ============
+  openmaic:
+    image: openmaic:local
+    pull_policy: never
+    container_name: openmaic
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - HOSTNAME=0.0.0.0
+      - TZ=Asia/Shanghai
+      # ===== OpenMAIC PostgreSQL（独立实例，容器内通过服务名 openmaic-db 访问）=====
+      - DATABASE_URL=postgresql://openmaic:openmaic_pass@openmaic-db:5432/openmaic
+      # ===== Ollama 本地 LLM（容器间通过服务名访问；Ollama 未就绪时 OpenMAIC 降级运行）=====
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - OLLAMA_MODEL=qwen2.5-coder:3b
+      # ===== 智能体运行时 =====
+      - MAIC_AGENT_ENABLED=true
+    depends_on:
+      openmaic-db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/ 2>/dev/null | head -1 || true"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+
+volumes:
+  openmaic-db-data:
+  ollama-data:

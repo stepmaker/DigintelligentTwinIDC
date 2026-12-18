@@ -1,0 +1,181 @@
+# ============================================================================
+# P1-5 高可用部署编排（双应用副本 + 共享 MySQL + binlog）
+#
+# 启动：docker compose -f docker-compose.ha.yml up -d --build
+# 前端入口：app-a :8000 / app-b :8001，需在外层负载均衡按 /readyz 做健康检查。
+#
+# 单实例约束：
+#   - 运维调度使用 MySQL 行级租约锁（OPS_SCHEDULER_SINGLE_INSTANCE=true），
+#     两副本均可开启，同一时刻只有持有租约者执行采集/告警/聚合；
+#   - 治理调度无租约锁，用 DG_ENABLE_SCHEDULER 仅在第一副本开启；
+#   - 迁移只在 app-a 执行，app-b 设置 *_SKIP_MIGRATION=1。
+# ============================================================================
+
+x-app-env: &app-env
+  TZ: Asia/Shanghai
+  ITOP_BASE_URL: http://itop:80
+  ITOP_API_USER: ${ITOP_API_USER:-workorder_api}
+  ITOP_API_KEY: ${ITOP_API_KEY:-changeme}
+  AUDIT_DATA_DIR: /app/data
+  DG_DB_HOST: itop-db
+  DG_DB_PORT: "3306"
+  DG_DB_NAME: ${DG_DB_NAME:-itop_dg}
+  DG_DB_USER: ${DG_DB_USER:-itop}
+  DG_DB_PASSWORD: ${ITOP_DB_PWD:-itop_pass}
+  OPS_DB_HOST: itop-db
+  OPS_DB_PORT: "3306"
+  OPS_DB_NAME: ${OPS_DB_NAME:-itop_ops}
+  OPS_DB_USER: itop
+  OPS_DB_PASSWORD: ${ITOP_DB_PWD:-itop_pass}
+  OPS_ENABLED: "true"
+  OPS_ENABLE_SCHEDULER: "true"
+  OPS_SCHEDULER_SINGLE_INSTANCE: "true"
+  OPS_SCHEDULER_LOCK_TTL_SEC: "300"
+  OPS_SCHEDULER_INTERVAL_MS: ${OPS_SCHEDULER_INTERVAL_MS:-60000}
+  OPS_METRIC_STORE: ${OPS_METRIC_STORE:-mysql}
+  OPS_SNAPSHOT_MODE: ${OPS_SNAPSHOT_MODE:-latest}
+  OPS_EXECUTOR_MODE: ${OPS_EXECUTOR_MODE:-dry-run}
+  OPS_SECRET_KEY: ${OPS_SECRET_KEY:-}
+  OPS_ITOP_TICKET_CLASS: ${OPS_ITOP_TICKET_CLASS:-UserRequest}
+  OPS_ITOP_ORG_ID: ${OPS_ITOP_ORG_ID:-1}
+
+services:
+
+  # ============ 应用副本 A（执行迁移 + 治理调度）============
+  3d-datacenter-a:
+    build:
+      context: .
+      target: runtime
+      args:
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmjs.org/}
+        NODE_BASE: ${NODE_BASE:-docker.m.daocloud.io/library/node:20-alpine}
+    image: 3d-datacenter:local
+    container_name: 3d-datacenter-a
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    environment:
+      <<: *app-env
+      DG_ENABLE_SCHEDULER: "true"
+      OPS_SKIP_MIGRATION: "0"
+      DG_SKIP_MIGRATION: "0"
+    volumes:
+      - audit-data:/app/data
+    depends_on:
+      itop:
+        condition: service_healthy
+      itop-db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8000/readyz"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+
+  # ============ 应用副本 B（不跑迁移与治理调度，运维调度靠租约竞争）============
+  3d-datacenter-b:
+    build:
+      context: .
+      target: runtime
+      args:
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmjs.org/}
+        NODE_BASE: ${NODE_BASE:-docker.m.daocloud.io/library/node:20-alpine}
+    image: 3d-datacenter:local
+    container_name: 3d-datacenter-b
+    ports:
+      - "8001:8000"
+    restart: unless-stopped
+    environment:
+      <<: *app-env
+      DG_ENABLE_SCHEDULER: "false"
+      OPS_SKIP_MIGRATION: "1"
+      DG_SKIP_MIGRATION: "1"
+    volumes:
+      - audit-data:/app/data
+    depends_on:
+      itop:
+        condition: service_healthy
+      itop-db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8000/readyz"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+
+  # ============ iTop（与单副本部署一致）============
+  itop:
+    build:
+      context: ./docker/itop
+      dockerfile: Dockerfile
+    image: itop:patched
+    container_name: itop
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    environment:
+      - ITOP_DB_HOST=itop-db
+      - ITOP_DB_PORT=3306
+      - ITOP_DB_NAME=itop
+      - ITOP_DB_USER=itop
+      - ITOP_DB_PASSWORD=${ITOP_DB_PWD:-itop_pass}
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PWD:-root_pass}
+      - ITOP_ADMIN_PASSWORD=${ITOP_ADMIN_PWD:-admin123}
+      - TZ=Asia/Shanghai
+    volumes:
+      - itop-data:/var/www/html/data
+      - itop-env:/var/www/html/env-production
+      - itop-conf:/var/www/html/conf/production
+    depends_on:
+      - itop-db
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 90s
+
+  # ============ 共享 MySQL（开启 binlog，支持按时间点恢复）============
+  itop-db:
+    image: mysql:8.0
+    container_name: itop-db
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:13306:3306"
+    environment:
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PWD:-root_pass}
+      - MYSQL_DATABASE=itop
+      - MYSQL_USER=itop
+      - MYSQL_PASSWORD=${ITOP_DB_PWD:-itop_pass}
+      - TZ=Asia/Shanghai
+      - MYSQL_CHARSET=utf8mb4
+      - MYSQL_COLLATION=utf8mb4_unicode_ci
+    volumes:
+      - itop-db-data:/var/lib/mysql
+      - ./docker/mysql/initdb:/docker-entrypoint-initdb.d:ro
+    command:
+      - --default-authentication-plugin=mysql_native_password
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      # P1-5 备份恢复：ROW 格式 binlog + 7 天保留，RPO ≤5 分钟
+      - --server-id=1
+      - --log-bin=mysql-bin
+      - --binlog-format=ROW
+      - --sync-binlog=1
+      - --binlog-expire-logs-seconds=604800
+      - --max-binlog-size=256M
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${MYSQL_ROOT_PWD:-root_pass}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+volumes:
+  audit-data:
+  itop-data:
+  itop-env:
+  itop-conf:
+  itop-db-data:

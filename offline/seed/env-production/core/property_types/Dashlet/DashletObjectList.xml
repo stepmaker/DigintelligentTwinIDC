@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<property_type xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="DashletObjectList" xsi:type="Combodo-PropertyType" xsi:noNamespaceSchemaLocation="https://www.combodo.com/itop-schema/3.3">
+  <extends>Dashlet</extends>
+  <definition xsi:type="Combodo-ValueType-PropertyTree">
+    <nodes>
+      <node id="title" xsi:type="Combodo-ValueType-Label">
+        <label>UI:DashletObjectList:Prop-Title</label>
+      </node>
+      <node id="query" xsi:type="Combodo-ValueType-OQL">
+        <label>UI:DashletObjectList:Prop-Query</label>
+      </node>
+      <node id="menu" xsi:type="Combodo-ValueType-Boolean">
+        <label>UI:DashletObjectList:Prop-Menu</label>
+        <on>
+          <!-- not so cute, but matches exactly 3.2 implementation of boolean fields -->
+          <label>UI:UserManagement:ActionAllowed:Yes</label>
+          <value>true</value>
+        </on>
+        <off>
+          <label>UI:UserManagement:ActionAllowed:No</label>
+          <value>false</value>
+        </off>
+      </node>
+    </nodes>
+  </definition>
+</property_type>

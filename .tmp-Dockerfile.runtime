@@ -1,0 +1,26 @@
+# 临时运行时镜像（本地产物直出，用于在构建资源受限时验证部署）
+FROM docker.m.daocloud.io/library/node:20-alpine
+
+ENV NODE_ENV=production \
+    PORT=8000 \
+    ITOP_BASE_URL=http://itop:80 \
+    ITOP_API_USER=workorder_api \
+    ITOP_API_KEY=changeme \
+    SYNC_INTERVAL_MIN=5
+
+WORKDIR /app
+
+RUN npm init -y >/dev/null 2>&1 \
+    && npm install --omit=dev --no-audit --no-fund --registry=https://registry.npmmirror.com \
+       express@^4 mockjs@^1 mysql2@^3
+
+COPY dist ./dist
+COPY mock-dist ./mock-dist
+COPY dependency-audit.json ./dependency-audit.json
+COPY mock-server.js ./scripts/mock-server.js
+COPY sync-itop-ci.js ./scripts/sync-itop-ci.js
+COPY server ./server
+
+EXPOSE 8000
+
+CMD ["node", "scripts/mock-server.js"]

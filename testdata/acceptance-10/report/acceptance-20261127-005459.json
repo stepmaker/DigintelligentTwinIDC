@@ -1,0 +1,521 @@
+{
+  "generatedAt": "2026-11-27T00:55:03.952Z",
+  "source": "数智孪生数据中心运维研发平台实开发实施方案.md §10.1–§10.6",
+  "env": {
+    "dg": "itop_dg_test",
+    "ops": "itop_ops_test",
+    "phases": [
+      "dataset",
+      "quality",
+      "static",
+      "api",
+      "metrics"
+    ]
+  },
+  "summary": {
+    "checks": {
+      "total": 0,
+      "passed": 0
+    },
+    "apiCases": {
+      "total": 0,
+      "passed": 0
+    },
+    "commands": {
+      "total": 0,
+      "passed": 0
+    },
+    "coverage": {
+      "automated": 37,
+      "partial": 11,
+      "manual": 2,
+      "blocked": 5
+    },
+    "verdict": "PASS"
+  },
+  "dataset": {
+    "expectations": {
+      "governance": {
+        "datacenters": 3,
+        "cabinetsPerDatacenter": 12,
+        "cabinetsTotal": 36,
+        "devices": 60,
+        "dirtyByRuleType": {
+          "required": 2,
+          "unique": 2,
+          "range": 2,
+          "regex": 2,
+          "cross_source": 2
+        },
+        "qualityJobs": 2
+      },
+      "ops": {
+        "metricTemplates": 5,
+        "alertRules": 5,
+        "collectDomains": 3,
+        "collectTasks": 3,
+        "runbooks": 3,
+        "serviceMaps": 1,
+        "projectedAssets": 99
+      },
+      "workorders": {
+        "types": [
+          "incident",
+          "change",
+          "service_request"
+        ],
+        "perType": 3,
+        "total": 9
+      }
+    }
+  },
+  "checks": [],
+  "apiCases": [],
+  "commandResults": [],
+  "phases": [],
+  "coverage": {
+    "summary": {
+      "automated": 37,
+      "partial": 11,
+      "manual": 2,
+      "blocked": 5
+    },
+    "groups": [
+      {
+        "id": "TC",
+        "name": "治理",
+        "cases": [
+          {
+            "id": "TC-01",
+            "scene": "重复字典编码",
+            "status": "automated",
+            "ref": "standard.api.test.js"
+          },
+          {
+            "id": "TC-02",
+            "scene": "非法正则保存",
+            "status": "automated",
+            "ref": "standard.api.test.js"
+          },
+          {
+            "id": "TC-03",
+            "scene": "采集任务重复触发",
+            "status": "automated",
+            "ref": "metadata.api.test.js"
+          },
+          {
+            "id": "TC-04",
+            "scene": "iTop 不可达",
+            "status": "partial",
+            "ref": "collector.test.js",
+            "note": "适配器层覆盖；真实网络故障注入需 iTop 环境"
+          },
+          {
+            "id": "TC-05",
+            "scene": "连续两次采集",
+            "status": "automated",
+            "ref": "collector.test.js"
+          },
+          {
+            "id": "TC-06",
+            "scene": "IP 重复",
+            "status": "automated",
+            "ref": "quality.test.js + 验收数据集脏数据"
+          },
+          {
+            "id": "TC-07",
+            "scene": "U 位越界/重叠",
+            "status": "automated",
+            "ref": "quality.test.js + 验收数据集脏数据"
+          },
+          {
+            "id": "TC-08",
+            "scene": "编码不合规",
+            "status": "automated",
+            "ref": "quality.test.js + 验收数据集脏数据"
+          },
+          {
+            "id": "TC-09",
+            "scene": "跨源机房不一致",
+            "status": "automated",
+            "ref": "quality.test.js + 验收数据集脏数据"
+          },
+          {
+            "id": "TC-10",
+            "scene": "修改标准留痕",
+            "status": "automated",
+            "ref": "audit.api.test.js"
+          },
+          {
+            "id": "TC-11",
+            "scene": "viewer 调写接口",
+            "status": "automated",
+            "ref": "api-smoke.json + scope.test.js"
+          },
+          {
+            "id": "TC-12",
+            "scene": "导出 1 万行",
+            "status": "partial",
+            "ref": "ledger.test.js",
+            "note": "导出链路覆盖；1 万行压测需批量数据档位"
+          },
+          {
+            "id": "TC-13",
+            "scene": "服务重启迁移幂等",
+            "status": "automated",
+            "ref": "各 *.integration.test.js 迁移断言"
+          },
+          {
+            "id": "TC-14",
+            "scene": "存量接口回归",
+            "status": "automated",
+            "ref": "s5/s6/e2e/health 等套件"
+          },
+          {
+            "id": "TC-15",
+            "scene": "导入模板 BOM",
+            "status": "automated",
+            "ref": "importer.test.js"
+          },
+          {
+            "id": "TC-16",
+            "scene": "导入表头缺列/多列",
+            "status": "automated",
+            "ref": "importer.test.js"
+          },
+          {
+            "id": "TC-17",
+            "scene": "导入父级不存在",
+            "status": "partial",
+            "ref": "importer.test.js",
+            "note": "行级错误码覆盖，端到端需 iTop 数据"
+          },
+          {
+            "id": "TC-18",
+            "scene": "批次内 external_id 重复",
+            "status": "automated",
+            "ref": "importer.test.js"
+          },
+          {
+            "id": "TC-19",
+            "scene": "同文件重复导入",
+            "status": "automated",
+            "ref": "importer.test.js"
+          },
+          {
+            "id": "TC-20",
+            "scene": "导入与采集同码",
+            "status": "partial",
+            "ref": "importer.test.js"
+          },
+          {
+            "id": "TC-21",
+            "scene": "错误报告下载",
+            "status": "automated",
+            "ref": "importer.test.js"
+          },
+          {
+            "id": "TC-22",
+            "scene": "采集/导入自动注册元数据",
+            "status": "automated",
+            "ref": "metadata.api.test.js"
+          },
+          {
+            "id": "TC-23~32",
+            "scene": "元数据判重、标签 CRUD、批量、删除联动、上限与颜色校验",
+            "status": "automated",
+            "ref": "metadata.api.test.js"
+          }
+        ]
+      },
+      {
+        "id": "OC",
+        "name": "运维",
+        "cases": [
+          {
+            "id": "OC-01",
+            "scene": "采集正常/超时/认证失败/离线",
+            "status": "automated",
+            "ref": "ops.collect-adapter.test.js"
+          },
+          {
+            "id": "OC-02",
+            "scene": "阈值触发产生 1 条告警",
+            "status": "automated",
+            "ref": "ops.alert.test.js"
+          },
+          {
+            "id": "OC-03",
+            "scene": "并发重复触发仍 1 条",
+            "status": "automated",
+            "ref": "ops.alert.test.js"
+          },
+          {
+            "id": "OC-04",
+            "scene": "持续时长第 5 分钟才告警",
+            "status": "automated",
+            "ref": "ops.alert.test.js"
+          },
+          {
+            "id": "OC-05",
+            "scene": "重启后计时连续",
+            "status": "automated",
+            "ref": "ops.integration.test.js"
+          },
+          {
+            "id": "OC-06",
+            "scene": "同规则两台设备独立计时",
+            "status": "automated",
+            "ref": "ops.alert.test.js"
+          },
+          {
+            "id": "OC-07",
+            "scene": "机柜根告警不重复通知",
+            "status": "automated",
+            "ref": "ops.alert-scope.test.js"
+          },
+          {
+            "id": "OC-08",
+            "scene": "条件恢复自动清除",
+            "status": "automated",
+            "ref": "ops.alert.test.js"
+          },
+          {
+            "id": "OC-09",
+            "scene": "告警转工单幂等",
+            "status": "partial",
+            "ref": "ops.itop.test.js",
+            "note": "iTop 不可达时返回 OPS-5020 由单测覆盖；真实建单见 WC 组"
+          },
+          {
+            "id": "OC-10",
+            "scene": "3D 30s 内变色",
+            "status": "manual",
+            "ref": "§10.4 第 1 步（/datacenter3d）"
+          },
+          {
+            "id": "OC-11",
+            "scene": "1000 台查询 P95",
+            "status": "partial",
+            "ref": "ops.report.test.js",
+            "note": "查询逻辑覆盖；P95 需 1000 台压测档位"
+          },
+          {
+            "id": "OC-12",
+            "scene": "latest 模式恒 1 行",
+            "status": "automated",
+            "ref": "ops.integration.test.js"
+          },
+          {
+            "id": "OC-13",
+            "scene": "分区清理只删过期",
+            "status": "automated",
+            "ref": "ops.integration.test.js"
+          },
+          {
+            "id": "OC-14",
+            "scene": "凭据无敏感字段",
+            "status": "automated",
+            "ref": "ops.credential.test.js"
+          },
+          {
+            "id": "OC-15",
+            "scene": "权限矩阵",
+            "status": "automated",
+            "ref": "ops.auth.test.js + api-smoke.json"
+          }
+        ]
+      },
+      {
+        "id": "WC",
+        "name": "工单",
+        "cases": [
+          {
+            "id": "WC-01",
+            "scene": "三类工单创建",
+            "status": "blocked",
+            "ref": "fixtures/workorders.json",
+            "note": "依赖 iTop REST；离线/无 iTop 时为 BLOCKED"
+          },
+          {
+            "id": "WC-02",
+            "scene": "流转按钮可用性",
+            "status": "blocked",
+            "ref": "§10.4 第 8 步",
+            "note": "需 iTop 工单实例"
+          },
+          {
+            "id": "WC-03",
+            "scene": "SLA 倒计时",
+            "status": "blocked",
+            "ref": "§10.4 第 8 步",
+            "note": "需 iTop SLA 数据"
+          },
+          {
+            "id": "WC-04",
+            "scene": "3D 定位",
+            "status": "manual",
+            "ref": "§10.4 第 8 步"
+          },
+          {
+            "id": "WC-05",
+            "scene": "告警转工单关联 alarm_id",
+            "status": "blocked",
+            "ref": "fixtures/workorders.json",
+            "note": "需 iTop"
+          },
+          {
+            "id": "WC-06",
+            "scene": "数据权限仅见本机房",
+            "status": "blocked",
+            "ref": "§10.4 第 8 步",
+            "note": "需 iTop 工单样本"
+          },
+          {
+            "id": "WC-07",
+            "scene": "合规导出",
+            "status": "partial",
+            "ref": "audit.api.test.js",
+            "note": "治理侧导出已覆盖；工单导出依赖 iTop"
+          }
+        ]
+      },
+      {
+        "id": "XC",
+        "name": "跨模块",
+        "cases": [
+          {
+            "id": "XC-01",
+            "scene": "资产四层一致性",
+            "status": "partial",
+            "ref": "run-acceptance.mjs dataset 阶段",
+            "note": "校验 dg_asset ↔ ops_asset_ref；3D/iTop 两层需现场环境"
+          },
+          {
+            "id": "XC-02",
+            "scene": "治理字典 → 运维指标引用一致",
+            "status": "partial",
+            "ref": "e2e.api.test.js"
+          },
+          {
+            "id": "XC-03",
+            "scene": "运维元数据 → 治理地图",
+            "status": "partial",
+            "ref": "metadata.api.test.js"
+          },
+          {
+            "id": "XC-04",
+            "scene": "全链路审计",
+            "status": "automated",
+            "ref": "audit.api.test.js + ops.integration.test.js"
+          }
+        ]
+      },
+      {
+        "id": "IC",
+        "name": "智能场景",
+        "cases": [
+          {
+            "id": "IC-01",
+            "scene": "异常检测回放",
+            "status": "automated",
+            "ref": "ops.i1.test.js + ops.i0.test.js"
+          },
+          {
+            "id": "IC-02",
+            "scene": "告警聚合",
+            "status": "automated",
+            "ref": "ops.i1.test.js"
+          },
+          {
+            "id": "IC-03",
+            "scene": "根因回放 Top3",
+            "status": "automated",
+            "ref": "ops.i2.test.js + ops.i2.integration.test.js"
+          },
+          {
+            "id": "IC-04",
+            "scene": "自动处置演练 dry-run/真实/回退",
+            "status": "automated",
+            "ref": "ops.i3.test.js + ops.i3.integration.test.js + api-smoke.json 场景"
+          },
+          {
+            "id": "IC-05",
+            "scene": "自治等级晋升/降级",
+            "status": "automated",
+            "ref": "ops.i3.test.js + ops.i4.test.js"
+          },
+          {
+            "id": "IC-06",
+            "scene": "效果评估 M 指标",
+            "status": "partial",
+            "ref": "run-acceptance.mjs metrics 阶段",
+            "note": "公式与取数可复现；生产基线缺失时返回 null，不伪造达标"
+          }
+        ]
+      }
+    ],
+    "demoSteps": [
+      {
+        "step": 1,
+        "scene": "3D 场景与实时状态",
+        "status": "manual",
+        "ref": "/datacenter3d"
+      },
+      {
+        "step": 2,
+        "scene": "字典新增/修改 + 变更快照",
+        "status": "manual",
+        "ref": "/governance/standard/dict + /governance/audit/change"
+      },
+      {
+        "step": 3,
+        "scene": "机柜模板下载→上传预检→执行→错误报告",
+        "status": "partial",
+        "ref": "importer.test.js"
+      },
+      {
+        "step": 4,
+        "scene": "台账筛选导出 CSV",
+        "status": "partial",
+        "ref": "ledger.test.js"
+      },
+      {
+        "step": 5,
+        "scene": "质量任务 + 血缘图",
+        "status": "partial",
+        "ref": "quality.test.js + lineage.test.js"
+      },
+      {
+        "step": 6,
+        "scene": "手动采集与趋势",
+        "status": "manual",
+        "ref": "/ops/collect"
+      },
+      {
+        "step": 7,
+        "scene": "告警确认→清除→转工单",
+        "status": "partial",
+        "ref": "ops.alert.test.js；转工单依赖 iTop"
+      },
+      {
+        "step": 8,
+        "scene": "工单流转 + 3D 定位",
+        "status": "blocked",
+        "ref": "依赖 iTop 与 3D 实例"
+      },
+      {
+        "step": 9,
+        "scene": "审计导出 + 依赖审计",
+        "status": "partial",
+        "ref": "audit.api.test.js"
+      },
+      {
+        "step": 10,
+        "scene": "断网 compose 重启",
+        "status": "blocked",
+        "ref": "需离线 Docker 环境"
+      }
+    ]
+  }
+}

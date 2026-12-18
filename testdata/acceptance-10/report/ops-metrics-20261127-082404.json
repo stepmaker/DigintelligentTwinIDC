@@ -1,0 +1,228 @@
+{
+  "generatedAt": "2026-11-27 16:24:10",
+  "sceneCode": null,
+  "baseline": null,
+  "observe": {
+    "start": "2026-10-28 16:24:04",
+    "end": "2026-11-27 16:24:05",
+    "l": {
+      "window": {
+        "start": "2026-10-28 16:24:04",
+        "end": "2026-11-27 16:24:05"
+      },
+      "sceneCode": null,
+      "l01": {
+        "label": "L-01 事件闭环率",
+        "total": 0,
+        "closed": 0,
+        "rate": null
+      },
+      "l02": {
+        "label": "L-02 自动闭环率",
+        "total": 0,
+        "autoClosed": 0,
+        "rate": null
+      },
+      "l03": {
+        "label": "L-03 链路断点率",
+        "total": 0,
+        "descriptionBreak": null,
+        "decisionBreak": null,
+        "executeBreak": null,
+        "verifyBreak": null
+      },
+      "l04": {
+        "label": "L-04 平均闭环时长（分钟）",
+        "sample": 0,
+        "mttrMinutes": null
+      },
+      "l05": {
+        "label": "L-05 决策采纳率",
+        "total": 0,
+        "accepted": 0,
+        "rate": null
+      },
+      "l06": {
+        "label": "L-06 知识复用率",
+        "total": 0,
+        "reused": 0,
+        "rate": null
+      },
+      "l07": {
+        "label": "L-07 误动作率",
+        "total": 0,
+        "wrong": 0,
+        "dryRun": 0,
+        "rate": null
+      },
+      "audit": {
+        "label": "审计完整率",
+        "total": 0,
+        "complete": 0,
+        "rate": null
+      },
+      "execution": {
+        "label": "执行成功率（非 dry-run）",
+        "total": 0,
+        "realTotal": 0,
+        "success": 0,
+        "successRate": null,
+        "rollbackSuccessRate": null
+      },
+      "generatedAt": "2026-11-27 16:24:10"
+    }
+  },
+  "metrics": [
+    {
+      "code": "M-01",
+      "name": "自动化处置率",
+      "calcCode": "auto_rate",
+      "target": "I3 ≥40%",
+      "value": 0,
+      "baselineValue": null,
+      "detail": {},
+      "sampleCount": 2,
+      "pass": false,
+      "note": ""
+    },
+    {
+      "code": "M-02",
+      "name": "平均故障恢复时间",
+      "calcCode": "mttr",
+      "target": "较基线下降≥30%",
+      "value": null,
+      "baselineValue": null,
+      "detail": {},
+      "sampleCount": 0,
+      "pass": null,
+      "note": "窗口内无已验证闭环事件，MTTR 无样本；缺少基线期对照，暂不判定"
+    },
+    {
+      "code": "M-03",
+      "name": "告警准确率",
+      "calcCode": "alert_accuracy",
+      "target": "≥85%",
+      "value": null,
+      "baselineValue": null,
+      "detail": {},
+      "sampleCount": 0,
+      "pass": null,
+      "note": "缺少告警复盘有效性标注（ops_feature alert_validity_label）"
+    },
+    {
+      "code": "M-04",
+      "name": "告警量降幅",
+      "calcCode": "alert_reduction",
+      "target": "≥40%",
+      "value": null,
+      "baselineValue": null,
+      "detail": {},
+      "sampleCount": 0,
+      "pass": null,
+      "note": "缺少基线期，无法计算告警量降幅；缺少基线期对照，暂不判定"
+    },
+    {
+      "code": "M-05",
+      "name": "根因 Top3 命中率",
+      "calcCode": "top3_hit_rate",
+      "target": "≥80%",
+      "value": null,
+      "baselineValue": null,
+      "detail": {},
+      "sampleCount": 0,
+      "pass": null,
+      "note": "缺少人工复核的根因标注，Top3 命中率不判定"
+    },
+    {
+      "code": "M-06",
+      "name": "预测有效性",
+      "calcCode": "prediction_validity",
+      "target": "提前≥24h且准确≥80%",
+      "value": null,
+      "baselineValue": null,
+      "detail": {},
+      "sampleCount": 0,
+      "pass": null,
+      "note": "缺少预测到期回验数据，预测有效性不判定"
+    },
+    {
+      "code": "M-07",
+      "name": "人均管理机柜数",
+      "calcCode": "cabinets_per_operator",
+      "target": "较基线提升≥50%",
+      "value": null,
+      "baselineValue": null,
+      "detail": {},
+      "sampleCount": 0,
+      "pass": null,
+      "note": "机柜/人数为当前快照，缺少历史基线档案，提升类目标暂不判定"
+    },
+    {
+      "code": "M-08",
+      "name": "夜间无人值守时长",
+      "calcCode": "unattended_hours",
+      "target": "目标场景≥8h/天",
+      "value": null,
+      "baselineValue": null,
+      "detail": {},
+      "sampleCount": 0,
+      "pass": null,
+      "note": "需生产连续运行与夜班工单标注，测试库不取数"
+    },
+    {
+      "code": "M-09",
+      "name": "自动执行可靠性",
+      "calcCode": "execution_reliability",
+      "target": "执行≥98%；回退100%",
+      "value": null,
+      "baselineValue": null,
+      "detail": {},
+      "sampleCount": 0,
+      "pass": null,
+      "note": "窗口内无真实执行样本，执行可靠性不判定"
+    },
+    {
+      "code": "M-10",
+      "name": "变更失败率",
+      "calcCode": "change_failure_rate",
+      "target": "≤5%",
+      "value": null,
+      "baselineValue": null,
+      "detail": {},
+      "sampleCount": 0,
+      "pass": null,
+      "note": "依赖 iTop 变更单失败记录，当前无同步样本"
+    },
+    {
+      "code": "M-11",
+      "name": "数据服务可用性",
+      "calcCode": "service_availability",
+      "target": "≥99.9%；P95<500ms",
+      "value": null,
+      "baselineValue": null,
+      "detail": {},
+      "sampleCount": 0,
+      "pass": null,
+      "note": "窗口内无服务调用度量，可用性不判定"
+    },
+    {
+      "code": "M-12",
+      "name": "数据质量六性达标率",
+      "calcCode": "quality_compliance",
+      "target": "≥95%",
+      "value": 80,
+      "baselineValue": null,
+      "detail": {},
+      "sampleCount": 5,
+      "pass": false,
+      "note": "规则 4/5 达标（得分 ≥95）"
+    }
+  ],
+  "summary": {
+    "total": 12,
+    "computed": 2,
+    "passed": 0,
+    "failed": 2,
+    "undetermined": 10
+  }
+}

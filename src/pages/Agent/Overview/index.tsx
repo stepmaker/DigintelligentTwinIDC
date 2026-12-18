@@ -353,9 +353,9 @@ export default function AgentOverview() {
                 sampleCount={metrics?.sampleCount ?? 0}
               />
               <MetricCard
-                title="no_answer 率"
+                title="无回答率"
                 value={percent(metrics?.noAnswerRate)}
-                desc="意图需澄清 / need_clarify=1 占比"
+                desc="意图需澄清 / 置信度不足标记 占比"
                 valueStyle={{ color: metrics && metrics.noAnswerRate > 0.1 ? '#fa8c16' : undefined }}
                 insufficient={metrics?.insufficient}
                 sampleCount={metrics?.sampleCount ?? 0}

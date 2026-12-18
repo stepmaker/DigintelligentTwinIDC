@@ -477,7 +477,7 @@ export default function AgentSecurity() {
           <Row gutter={12}>
             <Col span={12}>
               <Form.Item name="asset_code" label="资产编码" rules={[{ required: true, message: '必填' }]} disabled={!!assetEditing}>
-                <Input placeholder="skill_xxx / prompt_xxx / model_xxx" />
+                <Input placeholder="格式如 skill_reasoning 或 model_qwen2_7b" />
               </Form.Item>
             </Col>
             <Col span={12}>

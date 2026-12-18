@@ -931,8 +931,8 @@ export default function AgentOrchestration() {
               </Form.Item>
             </Col>
             <Col span={8}>
-              <Form.Item name="skill_code" label="Skill Code" rules={[{ required: true, message: '必填' }]}>
-                <Input placeholder="skill_xxx" />
+              <Form.Item name="skill_code" label="技能编码" rules={[{ required: true, message: '必填' }]}>
+                <Input placeholder="格式如 skill_reasoning" />
               </Form.Item>
             </Col>
           </Row>

@@ -419,7 +419,7 @@ export default function TechAssetPage() {
             重置
           </Button>
           <Typography.Text type="secondary" style={{ fontSize: 12 }}>
-            映射规则：dg_asset 1:1 引用、ops_device 引用设备台账，技术依赖写 dg_lineage。
+            映射规则：资产台账与资产管理1:1对应、设备台账引用设备主数据，技术依赖写入依赖图谱。
           </Typography.Text>
         </Space>
       </Card>
@@ -555,10 +555,10 @@ export default function TechAssetPage() {
           </Space>
           <Space size={12} style={{ width: '100%' }} wrap>
             <Form.Item name="dgAssetId" label="数据资产映射 ID" style={{ width: 190 }}>
-              <InputNumber min={1} style={{ width: '100%' }} placeholder="dg_asset.id" />
+              <InputNumber min={1} style={{ width: '100%' }} placeholder="关联资产记录编号" />
             </Form.Item>
             <Form.Item name="opsDeviceId" label="设备映射 ID" style={{ width: 190 }}>
-              <InputNumber min={1} style={{ width: '100%' }} placeholder="ops_asset_ref.id" />
+              <InputNumber min={1} style={{ width: '100%' }} placeholder="关联设备记录编号" />
             </Form.Item>
           </Space>
           <Form.Item name="description" label="描述">

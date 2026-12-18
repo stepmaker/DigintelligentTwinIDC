@@ -182,8 +182,8 @@ export default function TechOverviewPage() {
       <Alert
         type="info"
         showIcon
-        message="技术治理以 tech_* 为唯一权威源"
-        description="设备引用 ops_device、数据资产映射 dg_asset、技术依赖写入 dg_lineage；本模块不重复建设工单、审计与权限。"
+        message="技术治理以技术资产台账为唯一权威源"
+        description="设备引用设备台账、数据资产映射资产清单、技术依赖写入依赖图谱；本模块不重复建设工单、审计与权限。"
         style={{ marginBottom: 16 }}
       />
 

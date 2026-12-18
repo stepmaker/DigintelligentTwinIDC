@@ -27,7 +27,7 @@ export default function AgentTraining() {
         type="info"
         showIcon
         message="实训后端已接入"
-        description={`后端 /train 运行可用：${courses.length} 门课程 / ${scenarios.length} 个情景 / ${scenarios.filter(s => s.status === 'published').length} 已发布。沙盘库 _train 独立，实训数据不进入 ops_model_eval。`}
+        description={`实训接口已就绪：${courses.length} 门课程 / ${scenarios.length} 个情景 / ${scenarios.filter(s => s.status === 'published').length} 已发布。实训沙盘库独立命名空间，数据隔离不进入生产评估指标。`}
         style={{ marginBottom: 16 }}
       />
 

@@ -482,9 +482,9 @@ export const AGENT_PERMISSIONS = [
 
 /** 实训沙盘隔离约定（方案 §5.4） */
 export const TRAIN_ISOLATION = [
-  { key: 'db', item: '数据库', rule: '独立库 <prod_db>_train，生产账号不可达', status: '未接入' },
+  { key: 'db', item: '数据库', rule: '独立实训库（不与生产共库），生产账号不可达', status: '未接入' },
   { key: 'ns', item: '命名空间', rule: '请求头 X-Agent-Sandbox，跨命名空间调用直接拒绝', status: '未接入' },
   { key: 'twin', item: '3D 沙盘', rule: 'datacenter_code=DC-TRAIN-*，前端只读该编码', status: '未接入' },
   { key: 'reset', item: '每日重置', rule: 'ops_scheduler_lock 保证单实例，历史归档', status: '未接入' },
-  { key: 'metric', item: '指标隔离', rule: '实训数据不进 ops_model_eval，避免污染评估', status: '已约定' },
+  { key: 'metric', item: '指标隔离', rule: '实训数据不进入生产评估指标，避免污染评估', status: '已约定' },
 ];

@@ -25,7 +25,7 @@ export default function AgentTrainingScore() {
         type="info"
         showIcon
         message="AI 评分已接入"
-        description="五维 rubric 由评分 Agent 训练 skill（training.js）依据 agent_train_step 与 ops_runbook_step 步骤差异计算，人工复评可覆盖。"
+        description="五维评分标准由评分智能体训练技能依据实训步骤与运维手册步骤差异计算，人工复评可覆盖。"
         style={{ marginBottom: 16 }}
       />
 

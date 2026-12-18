@@ -230,7 +230,7 @@ export default function AgentTrainingPlay() {
       <Card size="small" style={{ marginBottom: 16 }}>
         <Descriptions column={3} size="small" bordered>
           <Descriptions.Item label="会话 ID">{sessionId}</Descriptions.Item>
-          <Descriptions.Item label="沙盘库">_train</Descriptions.Item>
+          <Descriptions.Item label="沙盘库">实训独立库</Descriptions.Item>
           <Descriptions.Item label="用户">{userId}</Descriptions.Item>
           <Descriptions.Item label="已得分">
             <Typography.Text strong>{gained}</Typography.Text> / {total}

@@ -379,7 +379,7 @@ export default function TechXinchuangPage() {
         type="info"
         showIcon
         message="证据口径"
-        description="适配结论必须登记报告编号与哈希校验和；缺失时证据无效，机检 T9 判定不通过。"
+        description="适配结论必须登记报告编号与哈希校验和；缺失时证据无效，机检·信创证据项判定不通过。"
         style={{ marginBottom: 16 }}
       />
       <Tabs

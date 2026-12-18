@@ -239,7 +239,7 @@ export default function TechOverviewPage() {
           <Col xs={24} xl={14}>
             <Card
               size="small"
-              title="数据一致性机检 T1–T12"
+              title="数据一致性机检（12 项）"
               extra={
                 summary ? (
                   <Space size={4}>
@@ -294,8 +294,8 @@ export default function TechOverviewPage() {
                 <Alert
                   type="success"
                   showIcon
-                  message="T4 全量版本"
-                  description="T1–T12 机检已全部落地；未通过项按证据给出失败条数与修复建议，严格区分通过 / 不通过。"
+                  message="全量版本（当前最新）"
+                  description="十二项机检已全部落地；未通过项按证据给出失败条数与修复建议，严格区分通过 / 不通过。"
                 />
               </Space>
             </Card>

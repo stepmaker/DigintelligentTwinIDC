@@ -566,7 +566,7 @@ export default function TechAssetPage() {
           </Form.Item>
           <Descriptions size="small" column={1}>
             <Descriptions.Item label="校验口径">
-              编码唯一（冲突 409）；映射必须存在且未删除；许可证策略在 T2 阶段接入。
+              编码唯一（冲突 409）；映射必须存在且未删除；许可证策略将在后续版本接入。
             </Descriptions.Item>
           </Descriptions>
         </Form>

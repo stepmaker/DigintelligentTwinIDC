@@ -216,7 +216,7 @@ export default function TechAuditPage() {
           }}
         />
         <Typography.Text type="secondary" style={{ fontSize: 12 }}>
-          T4 起已覆盖资产、准入、基线、变更、信创、债务、供应链与例外等写操作；仅检索对象标识以技术资产前缀开头的事件。
+          后续版本已覆盖资产、准入、基线、变更、信创、债务、供应链与例外等写操作；仅检索对象标识以技术资产前缀开头的事件。
         </Typography.Text>
       </Card>
     </PageContainer>

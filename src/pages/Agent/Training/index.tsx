@@ -50,7 +50,7 @@ export default function AgentTraining() {
         <Col span={6}>
           <Card>
             <Statistic
-              title="实训 Agent"
+              title="实训智能体"
               value={TRAINING_AGENTS.length}
               suffix="类"
             />

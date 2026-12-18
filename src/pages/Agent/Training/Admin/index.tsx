@@ -173,7 +173,7 @@ export default function AgentTrainingAdmin() {
     >
       <Alert
         showIcon type="info" style={{ marginBottom: 16 }}
-        message="数据直接落 MySQL：agent_train_course / scenario / question / runbook 四张表；真实文件存 /uploads/runbooks（运维手册附件）。"
+        message="数据直接落 MySQL：课程/情景/题库/运维手册四张表；运维手册真实附件存文件上传目录（括号内为技术表名仅供内部参考）。"
       />
 
       <Tabs
@@ -271,7 +271,7 @@ export default function AgentTrainingAdmin() {
                   </Card>
                 </Col>
                 <Col span={10}>
-                  <Card title="Runbook · 真实文件" extra={
+                  <Card title="运维手册 · 真实文件" extra={
                     <Upload {...runbookUploadProps}>
                       <Button icon={<InboxOutlined />}>上传文件</Button>
                     </Upload>

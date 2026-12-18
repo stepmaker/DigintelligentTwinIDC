@@ -120,7 +120,7 @@ export default function AgentTrainingPlay() {
       >
         <Card title="开始演练" size="small">
           <Form layout="vertical">
-            <Form.Item label="沙盘情景（后端 /train/scenarios 真实数据）">
+            <Form.Item label="沙盘情景（实训接口真实数据）">
               <Select
                 value={selectedScenarioId ?? undefined}
                 loading={scenarios.length === 0}

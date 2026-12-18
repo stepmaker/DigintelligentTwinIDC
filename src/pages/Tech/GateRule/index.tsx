@@ -245,7 +245,7 @@ export default function TechGateRulePage() {
               rules={[{ required: true, message: '请输入规则名称' }]}
               style={{ width: 320 }}
             >
-              <Input placeholder="SBOM 必须存在" maxLength={128} />
+              <Input placeholder="软件物料清单必须存在" maxLength={128} />
             </Form.Item>
           </Space>
           <Space size={12} style={{ width: '100%' }} wrap>

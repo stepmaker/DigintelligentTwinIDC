@@ -126,7 +126,7 @@ export default function AlgoEvaluatePage() {
 
   return (
     <PageContainer
-      subTitle="评估历史、漂移趋势与再训练状态（与 /ops 同源）"
+      subTitle="评估历史、漂移趋势与再训练状态（数据来源与智慧运维模块同源）"
       extra={
         <Button icon={<RefreshCw size={16} />} onClick={() => load()} loading={loading}>
           刷新

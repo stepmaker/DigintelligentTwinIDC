@@ -146,7 +146,7 @@ const AlgorithmPackagePage: React.FC = () => {
       }
       const sbom = parseJsonInput(values.sbom);
       if (typeof sbom === 'string') {
-        setFormError('SBOM 必须是 JSON 对象');
+        setFormError('软件物料清单必须是 JSON 对象');
         return;
       }
       await createAlgoPackage({
@@ -216,7 +216,7 @@ const AlgorithmPackagePage: React.FC = () => {
     <PageContainer
       header={{
         title: '算法包与环境基线',
-        subTitle: '登记 manifest、依赖校验和与 SBOM，校验不通过不允许进入门禁',
+        subTitle: '登记算法包清单、依赖校验和与软件物料清单，校验不通过不允许进入门禁',
       }}
       extra={
         <Space>
@@ -326,7 +326,7 @@ const AlgorithmPackagePage: React.FC = () => {
               ),
             },
             {
-              title: 'manifest 摘要',
+              title: '算法包清单摘要',
               key: 'manifest',
               width: 200,
               render: (_: unknown, record) => (
@@ -426,7 +426,7 @@ const AlgorithmPackagePage: React.FC = () => {
               style={{ fontFamily: 'monospace', fontSize: 12 }}
             />
           </Form.Item>
-          <Form.Item name="sbom" label="SBOM（JSON，可选）">
+          <Form.Item name="sbom" label="软件物料清单（JSON，可选）">
             <Input.TextArea
               rows={4}
               placeholder='{"components":[{"name":"numpy","version":"1.26.4","license":"BSD-3-Clause"}]}'
@@ -448,7 +448,7 @@ const AlgorithmPackagePage: React.FC = () => {
         <Alert
           type="warning"
           showIcon
-          message="校验项：manifest 结构与语义、依赖清单校验和、SBOM 完整性、运行时契约探活（5s 超时）。任一项未通过即置为校验失败。"
+          message="校验项：算法包清单结构与语义、依赖清单校验和、软件物料清单完整性、运行时契约探活（5s 超时）。任一项未通过即置为校验失败。"
         />
       </Modal>
 

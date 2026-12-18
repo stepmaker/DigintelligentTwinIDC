@@ -437,7 +437,7 @@ export default function AlgoReleasePage() {
           <Alert
             type="info"
             showIcon
-            message="影子发布可无审批；后续提升灰度 / 全量必须提供 approved 且未过期的审批"
+            message="影子发布可无审批；后续提升灰度 / 全量必须提供已审批且未过期的审批"
           />
         </Form>
       </Modal>
@@ -466,7 +466,7 @@ export default function AlgoReleasePage() {
             </Descriptions>
             <Form.Item label="审批 ID" required>
               <InputNumber
-                placeholder="输入 approved 且未过期的 approvalId"
+                placeholder="输入已审批且未过期的审批编号"
                 style={{ width: '100%' }}
                 min={1}
                 onChange={(v) => setPromoteApprovalId(v as number)}
@@ -477,8 +477,8 @@ export default function AlgoReleasePage() {
               showIcon
               message={
                 promoteChannel === 'active'
-                  ? '提升为全量前，系统会检查：① 影子对比无 drift / decision_impact ② 一级风险算法存在可解释归因 ③ 审批未过期'
-                  : '提升为灰度前，系统会检查：审批 approved 且未过期'
+                  ? '提升为全量前，系统会检查：① 影子对比无漂移 / 决策影响可接受 ② 一级风险算法存在可解释归因 ③ 审批未过期'
+                  : '提升为灰度前，系统会检查：审批已审批且未过期'
               }
             />
           </Space>
@@ -500,7 +500,7 @@ export default function AlgoReleasePage() {
               type="error"
               showIcon
               icon={<ShieldAlert size={16} />}
-              message={`回滚会将通道置为 rolled_back，若当前为 active，算法生命周期将从 published 退回到 approved`}
+              message={`回滚会将通道置为已回滚状态；若当前为全量发布，算法生命周期将从已发布退回到已审批`}
             />
             <Input.TextArea
               rows={3}
@@ -578,7 +578,7 @@ export default function AlgoReleasePage() {
             type={catalogCached ? 'success' : 'info'}
             showIcon
             message={catalogCached ? '命中 15 秒缓存' : '实时查询'}
-            description="仅显示 published 且审批 approved 未过期的算法。仅供联调，页面不可改数据。"
+            description="仅显示已发布且审批通过未过期的算法。仅供联调，页面不可改数据。"
           />
           <Table<AlgoCatalogRow>
             size="small"

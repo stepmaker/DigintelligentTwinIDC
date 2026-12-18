@@ -38,7 +38,7 @@ export default function AlgoCatalogPage() {
         icon={<Eye size={16} />}
         style={{ marginBottom: 16 }}
         message={cached ? '命中 15 秒缓存' : '实时查询'}
-        description="仅展示 published 且审批 approved 未过期的算法。页面只读，供运行时 / 孪生 / 告警模块联调对接。"
+        description="仅展示已发布且审批通过未过期的算法。页面只读，供运行时 / 孪生 / 告警模块联调对接。"
       />
       <Table<AlgoCatalogRow>
         size="small"

@@ -85,7 +85,7 @@ const METRIC_LABELS: Record<string, string> = {
   p95_latency_ms: 'P95 时延(ms)',
   unit_coverage: '单元测试覆盖率',
   unit_pass_rate: '单元测试通过率',
-  sbom_complete: 'SBOM 完整性',
+  sbom_complete: '软件物料清单完整性',
   explain_topk: 'Top-N 归因',
   robust_severe: '鲁棒性严重异常数',
   simulate_out_of_bound: '仿真越界次数',

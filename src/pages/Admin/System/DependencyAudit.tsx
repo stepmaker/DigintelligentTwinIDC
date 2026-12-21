@@ -51,7 +51,7 @@ const DependencyAudit: React.FC = () => {
     try {
       setReport(await fetchDependencyAudit(refresh));
     } catch {
-      message.error('依赖审计结果加载失败，可执行 npm run audit:deps 生成');
+      message.error('依赖审计结果加载失败，请重试或联系管理员生成审计报告');
       setReport(null);
     } finally {
       setLoading(false);
@@ -149,7 +149,7 @@ const DependencyAudit: React.FC = () => {
         icon={<ShieldCheck size={16} />}
         style={{ marginBottom: 16 }}
         message="自主可控依赖审计"
-        description="扫描 package.json 全部依赖并读取本地 node_modules 的 license 字段，不访问 npm registry，可离线执行。构建期可运行 npm run audit:deps，发现 GPL / LGPL / 闭源依赖时中断。"
+        description="扫描项目依赖清单中的全部依赖项并读取本地包许可证信息，全程离线运行、不访问外部软件源。构建阶段可执行一键审计命令，发现 GPL、LGPL 或闭源等协议风险依赖时自动中断。"
       />
 
       <Row gutter={16} style={{ marginBottom: 16 }}>

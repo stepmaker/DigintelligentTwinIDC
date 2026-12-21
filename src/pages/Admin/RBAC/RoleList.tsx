@@ -64,14 +64,7 @@ const RoleList: React.FC = () => {
       render: (code: string) => <Tag color="default">{code}</Tag>,
     },
     ...roles.map((role) => ({
-      title: (
-        <>
-          <div>{role.name}</div>
-          <div style={{ color: 'rgba(0,0,0,0.45)', fontSize: 12 }}>
-            {role.code}
-          </div>
-        </>
-      ),
+      title: role.name,
       key: role.code,
       align: 'center' as const,
       render: (_: unknown, record: PermissionDefinition) => (

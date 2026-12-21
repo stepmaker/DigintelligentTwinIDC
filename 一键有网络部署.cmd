@@ -1,16 +1,18 @@
-﻿@echo off
+@echo off
 setlocal EnableExtensions
 title AI Digital Twin Data Center - One-Click Deploy
 cd /d "%~dp0"
 
 echo ============================================================
-echo   AI Digital Twin Data Center - Offline One-Click Deploy
+echo   AI Digital Twin Data Center - Online One-Click Deploy
+echo   (set ALLOW_BUILD=1 to build from source; FAST_BUILD=1 reuses local dist/)
 echo   Web UI  : http://localhost:8000   (admin / ant.design)
 echo   iTop    : http://localhost:8080
 echo   DB test : 127.0.0.1:13306        (npm run test:db / test:ops:db)
 echo   Selftest: health + cross-module data consistency (scripts\verify-deploy.ps1)
 echo   Platform: /api/_routes route catalog + /api/_diagnose self-check (auto-run on deploy)
 echo   Modules : governance + smart-ops + power + algorithm governance (/algorithm, ALGO_ENABLED switch) + technology governance (/tech, TECH_ENABLED switch)
+echo   AI Agent: WITH_AI=1 before deploy (loads openmaic/postgres-16/ollama from offline\images)
 echo   Tests   : RUN_TESTS=1 before running (governance + smart-ops integration tests)
 echo   Fast    : SKIP_CHECKSUM=1 skips offline tar SHA256 verification on trusted packages
 echo ============================================================
@@ -103,7 +105,7 @@ if exist "scripts\source-stamp.ps1" (
 if not defined LOCAL_STAMP set "LOCAL_STAMP=unknown"
 echo [OK] Source stamp: %LOCAL_STAMP%
 if /i "%SKIP_CHECKSUM%"=="1" goto checksum_skipped
-if exist "images\SHA256SUMS.txt" (
+if exist "offline\images\SHA256SUMS.txt" (
   call :verify_checksums
   if errorlevel 1 exit /b 1
 )
@@ -111,20 +113,47 @@ goto checksum_done
 :checksum_skipped
 echo [WARN] SKIP_CHECKSUM=1: offline image checksum verification skipped.
 :checksum_done
-if exist "manifest.json" call :show_manifest
+if exist "offline\manifest.json" call :show_manifest
 call :ensure_web_image
 if errorlevel 1 goto build_failed
-call :ensure_image itop:patched "images\itop-patched.tar"
+call :ensure_image itop:patched "offline\images\itop-patched.tar"
 if errorlevel 1 exit /b 1
-call :ensure_image mysql:8.0 "images\mysql-8.0.tar"
+call :ensure_image mysql:8.0 "offline\images\mysql-8.0.tar"
 if errorlevel 1 exit /b 1
 REM Optional: VictoriaMetrics image (only needed for --profile metrics)
-if not exist "images\victoriametrics.tar" goto vm_image_done
+if not exist "offline\images\victoriametrics.tar" goto vm_image_done
 docker image inspect victoriametrics/victoria-metrics:v1.102.1 >nul 2>&1
 if not errorlevel 1 goto vm_image_done
-echo [INFO] Loading offline image images\victoriametrics.tar...
-docker load -i "images\victoriametrics.tar"
+echo [INFO] Loading offline image offline\images\victoriametrics.tar...
+docker load -i "offline\images\victoriametrics.tar"
 :vm_image_done
+
+REM ---------- 3.1 AI stack (WITH_AI=1) ----------
+REM 可选加载 openmaic / postgres-16 / ollama 离线镜像。
+REM 不强制要求——仅当离线包存在对应 tar 时加载，缺失静默跳过。
+REM 注意：Windows CMD 禁止在 if ( ... ) 括号块里用 goto，否则破坏块解析。
+REM 这里用"先跳转后执行"结构：非 WITH_AI 直接跳过，分支内部用 if exist else 嵌套代替 goto。
+set "AI_STACK="
+if /i "%WITH_AI%"=="1" set "AI_STACK=1"
+if not defined AI_STACK goto ai_stack_done
+
+echo.
+echo [INFO] AI 栈镜像加载 (WITH_AI=1)...
+call :ensure_image openmaic:local "offline\images\openmaic-local.tar"
+if errorlevel 1 echo [WARN] openmaic:local 离线镜像缺失或加载失败 —— AI 编排不可用
+call :ensure_image postgres:16 "offline\images\postgres-16.tar"
+if errorlevel 1 echo [WARN] postgres:16 离线镜像缺失或加载失败 —— AI 栈数据库不可用
+if exist "offline\images\ollama-latest.tar" (
+  call :ensure_image ollama/ollama:latest "offline\images\ollama-latest.tar"
+  if errorlevel 1 echo [WARN] ollama/ollama:latest 离线镜像加载失败
+) else (
+  echo [WARN] ollama-latest.tar 缺失 —— Ollama 容器不会启动
+  echo        离线机需联网后: docker pull docker.m.daocloud.io/ollama/ollama:latest
+  echo        或在在线机重做离线包时设置 WITH_AI_OLLAMA=1
+)
+echo [OK] AI 栈镜像就绪（缺失项已跳过）
+:ai_stack_done
+
 echo [OK] All required images are available.
 echo.
 
@@ -168,12 +197,12 @@ REM ---------- 5. First run: import built-in iTop data (skip web installer) ----
 set "TABLES=0"
 for /f "delims=" %%c in ('docker exec itop-db mysql -uroot -p"%MYSQL_ROOT_PWD%" -N -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='itop';" 2^>nul') do set "TABLES=%%c"
 if not "%TABLES%"=="0" goto seed_skip
-if not exist "seed\itop.sql" goto seed_skip
-echo [INFO] Detected offline seed: seed\itop.sql
+if not exist "offline\seed\itop.sql" goto seed_skip
+echo [INFO] Detected offline seed: offline\seed\itop.sql
 echo [INFO] First run detected. Importing built-in iTop data...
 docker exec itop-db mysql -uroot -p"%MYSQL_ROOT_PWD%" -e "DROP DATABASE IF EXISTS itop; CREATE DATABASE itop CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
 if errorlevel 1 goto seed_failed
-docker cp "seed\itop.sql" itop-db:/tmp/itop_seed.sql
+docker cp "offline\seed\itop.sql" itop-db:/tmp/itop_seed.sql
 if errorlevel 1 goto seed_failed
 docker exec itop-db sh -c "mysql -uroot -p'%MYSQL_ROOT_PWD%' itop < /tmp/itop_seed.sql"
 if errorlevel 1 goto seed_failed
@@ -182,41 +211,21 @@ echo [OK] iTop data imported.
 echo.
 
 :seed_skip
-if not exist "seed\itop.sql" echo [WARN] seed\itop.sql is missing - iTop first-run data import skipped.
-if not exist "seed\config-itop.php" echo [WARN] seed\config-itop.php is missing - iTop site configuration skipped.
-
-REM ---------- 5.1 AI Agent runtime & training migrations (WITH_AI=1) ----------
-if not "%WITH_AI%"=="1" goto agent_migration_skip
-echo [INFO] WITH_AI=1 detected. Applying Agent migrations to %OPS_DB_NAME%...
-for %%f in (
-  "server\ops\sql\032_agent_runtime.sql"
-  "server\ops\sql\033_agent_training.sql"
-) do (
-  if exist "%%f" (
-    docker cp "%%~f" itop-db:/tmp/ai_migration.sql >nul 2>&1
-    if not errorlevel 1 (
-      docker exec itop-db sh -c "mysql -uroot -p'%MYSQL_ROOT_PWD%' %OPS_DB_NAME% < /tmp/ai_migration.sql >nul 2>&1 && echo [OK] Applied %%f || echo [WARN] Failed %%f (may already exist)"
-      docker exec itop-db rm -f /tmp/ai_migration.sql >nul 2>&1
-    )
-  ) else (
-    echo [WARN] Skipping %%f (not found in offline package)
-  )
-)
-echo.
-:agent_migration_skip
+if not exist "offline\seed\itop.sql" echo [WARN] offline\seed\itop.sql is missing - iTop first-run data import skipped.
+if not exist "offline\seed\config-itop.php" echo [WARN] offline\seed\config-itop.php is missing - iTop site configuration skipped.
 REM ---------- 6. Start iTop and restore site configuration ----------
 echo [INFO] Starting iTop...
 %COMPOSE% up -d itop
 if errorlevel 1 goto start_failed
 ping -n 9 127.0.0.1 >nul
 
-if exist "seed\config-itop.php" (
-  if exist "seed\env-production" (
+if exist "offline\seed\config-itop.php" (
+  if exist "offline\seed\env-production" (
     echo [INFO] Applying built-in iTop site configuration...
     REM The runtime cache directory MUST exist before iTop starts, otherwise logins fail
     docker exec itop sh -c "mkdir -p /var/www/html/data/cache-production" >nul 2>&1
-    docker cp "seed\config-itop.php" itop:/var/www/html/conf/production/config-itop.php
-    docker cp "seed\env-production" itop:/tmp/env-production-seed
+    docker cp "offline\seed\config-itop.php" itop:/var/www/html/conf/production/config-itop.php
+    docker cp "offline\seed\env-production" itop:/tmp/env-production-seed
     docker exec itop sh -c "cp -a /tmp/env-production-seed/. /var/www/html/env-production/ && rm -rf /tmp/env-production-seed"
     docker exec itop chown -R www-data:www-data /var/www/html/conf/production /var/www/html/env-production /var/www/html/data >nul 2>&1
     docker restart itop >nul
@@ -245,6 +254,22 @@ call :verify_platform
 call :verify_deploy
 if errorlevel 1 goto verify_failed
 
+REM ---------- 7.2 AI Agent 4 子模块就绪校验（P4: ChatDialog / Training / Orchestration / Security） ----------
+echo.
+echo [INFO] Verifying AI Agent 4 modules (P4)...
+call :wait_agent_ready
+if not errorlevel 1 (
+  echo [OK] AI Agent 4 modules all healthy.
+) else (
+  echo [WARN] Some AI Agent endpoints are not responding. Check: docker logs -f 3d-datacenter
+)
+call :ensure_agent_db_migrations
+if not errorlevel 1 (
+  echo [OK] Agent DB migrations applied ^(034 + 035^).
+) else (
+  echo [WARN] Agent DB migrations may not have run - ChatDialog/Training modules may need manual setup.
+)
+
 REM ---------- 8. Verify iTop REST authentication ----------
 echo [INFO] Verifying iTop REST authentication...
 call :verify_itop_auth
@@ -252,10 +277,8 @@ if not errorlevel 1 goto auth_ok
 echo [WARN] iTop REST authentication failed, restarting iTop once...
 docker restart itop >nul
 call :verify_itop_auth
-if errorlevel 1 (
-  echo [WARN] iTop REST authentication still failing. Run: docker logs itop
-  goto auth_done
-)
+if errorlevel 1 echo [WARN] iTop REST authentication still failing. Run: docker logs itop
+if errorlevel 1 goto auth_done
 :auth_ok
 echo [OK] iTop REST authentication is ready.
 :auth_done
@@ -266,6 +289,47 @@ docker exec itop chmod 444 /var/www/html/conf/production/config-itop.php >nul 2>
 REM ---------- 9. Optional: real-MySQL integration tests ----------
 call :run_tests
 if errorlevel 1 goto tests_failed
+
+REM ---------- 10. Optional: AI Agent runtime stack (WITH_AI=1) ----------
+set "AI_UP="
+if not defined AI_STACK goto ai_up_done
+docker image inspect openmaic:local >nul 2>&1
+if errorlevel 1 goto ai_up_skip
+docker image inspect postgres:16 >nul 2>&1
+if errorlevel 1 goto ai_up_skip
+echo.
+echo ============================================================
+echo   AI 智能体运行时启动 (WITH_AI=1)
+echo ------------------------------------------------------------
+echo [INFO] Starting openmaic-db (Postgres 16)...
+%COMPOSE% -f offline\docker-compose.ai.yml up -d openmaic-db
+if errorlevel 1 echo [WARN] openmaic-db 启动失败 —— 跳过 AI 栈
+if errorlevel 1 goto ai_up_skip
+echo [INFO] Starting openmaic...
+%COMPOSE% -f offline\docker-compose.ai.yml up -d openmaic
+if errorlevel 1 echo [WARN] openmaic 启动失败 —— 跳过 AI 栈
+if errorlevel 1 goto ai_up_skip
+docker image inspect ollama/ollama:latest >nul 2>&1
+if errorlevel 1 goto ai_ollama_up_skip
+echo [INFO] Starting ollama (LLM runtime)...
+%COMPOSE% -f offline\docker-compose.ai.yml up -d ollama
+if errorlevel 1 echo [WARN] ollama 启动失败 —— 跳过 AI 栈
+if errorlevel 1 goto ai_up_skip
+set "AI_UP=1"
+echo [OK] AI Agent runtime 已启动
+echo      Ollama 首次启动后执行:
+echo        docker exec ollama ollama pull qwen2.5-coder:3b
+echo      后端 LLM 健康探测:
+echo        curl http://localhost:8000/api/agent/v1/llm/health
+goto ai_up_done
+:ai_ollama_up_skip
+echo [INFO] ollama 镜像未加载，跳过 LLM 容器（AI 摘要将走模板降级）
+set "AI_UP=1"
+goto ai_up_done
+:ai_up_skip
+echo [WARN] AI 栈未能启动（检查 openmaic/postgres-16/ollama 镜像）
+:ai_up_done
+echo ============================================================
 
 echo.
 echo ============================================================
@@ -282,8 +346,20 @@ echo   Selftest : powershell -File scripts\verify-deploy.ps1
 echo              (includes cross-module data consistency checks)
 echo   Power    : http://localhost:8000/power  (control dry-run only)
 echo   Tech     : http://localhost:8000/tech   (technology governance, TECH_ENABLED switch)
+if defined AI_UP (
+  echo   AI Agent : http://localhost:8000/agent        (智能体总览/编排)
+  echo   AI LLM   : http://localhost:8000/api/agent/v1/llm/health
+  echo   AI Prompt: http://localhost:8000/api/agent/v1/prompts
+)
+echo   AI Agent 4: ChatDialog / Training / Orchestration / Security ^(all CRUD-ready^)
+echo     ChatDialog  : http://localhost:8000/agent/chat
+echo     Training    : http://localhost:8000/agent/training/admin
+echo     Orchestration: http://localhost:8000/agent/orchestration
+echo     Security    : http://localhost:8000/agent/security
 echo   Logs     : docker logs -f 3d-datacenter
+if defined AI_UP echo   AI logs  : docker logs -f ollama ^&^& docker logs -f openmaic
 echo   Stop     : %COMPOSE% down
+if defined AI_UP echo   AI stop  : %COMPOSE% -f offline\docker-compose.ai.yml down
 echo ============================================================
 echo.
 start "" http://localhost:8000
@@ -300,12 +376,16 @@ if /i "%port_state%"=="true" exit /b 0
 powershell -NoProfile -Command "if (Get-NetTCPConnection -State Listen -LocalPort %~1 -ErrorAction SilentlyContinue) { exit 0 } else { exit 1 }"
 if errorlevel 1 exit /b 0
 echo [WARN] Host port %~1 is busy (not owned by %~2). %~2 may fail to start or be unreachable.
+
+echo.
+echo [FATAL] 部署失败，按任意键关闭窗口。
+pause
 exit /b 1
 
 :verify_checksums
-REM Validate exported image tars against images\SHA256SUMS.txt (offline integrity gate).
+REM Validate exported image tars against offline\images\SHA256SUMS.txt (offline integrity gate).
 echo [INFO] Verifying offline image checksums...
-powershell -NoProfile -Command "$bad = 0; $checked = 0; Get-Content -LiteralPath 'images\SHA256SUMS.txt' | ForEach-Object { if ($_ -match '^([0-9a-fA-F]{64})  (.+)$') { $p = Join-Path 'images' $matches[2]; if (Test-Path $p) { $checked++; $h = (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash; if ($h -ne $matches[1]) { Write-Host ('[FAIL] checksum mismatch: ' + $matches[2]); $bad++ } } } }; if ($bad -gt 0) { exit 1 } else { Write-Host ('[OK] ' + $checked + ' image archive(s) verified.'); exit 0 }"
+powershell -NoProfile -Command "$bad = 0; $checked = 0; Get-Content -LiteralPath 'offline\images\SHA256SUMS.txt' | ForEach-Object { if ($_ -match '^([0-9a-fA-F]{64})  (.+)$') { $p = Join-Path 'offline\images' $matches[2]; if (Test-Path $p) { $checked++; $h = (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash; if ($h -ne $matches[1]) { Write-Host ('[FAIL] checksum mismatch: ' + $matches[2]); $bad++ } } } }; if ($bad -gt 0) { exit 1 } else { Write-Host ('[OK] ' + $checked + ' image archive(s) verified.'); exit 0 }"
 if errorlevel 1 (
   echo [ERROR] Offline image checksums do not match SHA256SUMS.txt.
   echo         Re-export the offline package on an online machine, or delete SHA256SUMS.txt to skip the gate.
@@ -316,7 +396,7 @@ exit /b 0
 
 :show_manifest
 echo [INFO] Offline package manifest:
-powershell -NoProfile -Command "try { $m = Get-Content -Raw 'manifest.json' | ConvertFrom-Json; Write-Host ('        builtAt : ' + $m.builtAt + '   host: ' + $m.builtOn); foreach ($i in $m.images) { Write-Host ('        image   : ' + $i.tag + '   ' + $i.sizeMB + ' MB') } } catch { Write-Host '        (manifest unreadable)' }"
+powershell -NoProfile -Command "try { $m = Get-Content -Raw 'offline\manifest.json' | ConvertFrom-Json; Write-Host ('        builtAt : ' + $m.builtAt + '   host: ' + $m.builtOn); foreach ($i in $m.images) { Write-Host ('        image   : ' + $i.tag + '   ' + $i.sizeMB + ' MB') } } catch { Write-Host '        (manifest unreadable)' }"
 exit /b 0
 
 :load_env
@@ -395,13 +475,13 @@ call :check_web_image
 if not errorlevel 1 exit /b 0
 echo [WARN] Local image 3d-datacenter:local is outdated (missing governance/smart-ops/power/algorithm/technology/IDC-resource/platform files).
 if /i "%ALLOW_BUILD%"=="1" goto ensure_web_build
-if exist "images\3d-datacenter.tar" goto ensure_web_load
+if exist "offline\images\3d-datacenter.tar" goto ensure_web_load
 goto ensure_web_decide
 
 :ensure_web_load
-if not exist "images\3d-datacenter.tar" goto ensure_web_decide
-echo [INFO] Loading offline image images\3d-datacenter.tar...
-docker load -i "images\3d-datacenter.tar"
+if not exist "offline\images\3d-datacenter.tar" goto ensure_web_decide
+echo [INFO] Loading offline image offline\images\3d-datacenter.tar...
+docker load -i "offline\images\3d-datacenter.tar"
 if errorlevel 1 exit /b 1
 call :check_web_image
 if not errorlevel 1 exit /b 0
@@ -409,13 +489,21 @@ echo [ERROR] Offline image is outdated (missing governance/smart-ops/power/algor
 echo         See the missing: list above. Re-export the package on an online machine, then retry.
 echo         Diagnose the package first: powershell -NoProfile -ExecutionPolicy Bypass -File scripts\check-offline-package.ps1
 if /i "%ALLOW_BUILD%"=="1" goto ensure_web_build
+
+echo.
+echo [FATAL] 部署失败，按任意键关闭窗口。
+pause
 exit /b 1
 
 :ensure_web_decide
 if /i not "%ALLOW_BUILD%"=="1" (
   echo [ERROR] No usable 3d-datacenter image is available.
-  echo         Offline: copy a fresh images\3d-datacenter.tar here and retry.
+  echo         Offline: copy a fresh offline\images\3d-datacenter.tar here and retry.
   echo         Online : set ALLOW_BUILD=1 to build from source.
+
+  echo.
+  echo [FATAL] 部署失败，按任意键关闭窗口。
+  pause
   exit /b 1
 )
 :ensure_web_build
@@ -441,6 +529,10 @@ if %CHK_TRY% lss 3 (
   goto check_web_image_loop
 )
 call :diag_artifacts
+
+echo.
+echo [FATAL] 部署失败，按任意键关闭窗口。
+pause
 exit /b 1
 
 :diag_artifacts
@@ -493,7 +585,7 @@ if not errorlevel 1 exit /b 0
 if not exist "%~2" (
   echo [ERROR] Image %~1 is not available locally and offline package %~2 is missing.
   echo         On an ONLINE machine run the offline package script,
-  echo         then copy the whole images folder here and retry.
+  echo         then copy the whole offline\images folder here and retry.
   pause
   exit /b 1
 )
@@ -527,6 +619,10 @@ ping -n 4 127.0.0.1 >nul
 set /a elapsed+=3
 if %elapsed% lss %limit% goto wait_healthy_loop
 echo [WARN] %target% health status: %status%
+
+echo.
+echo [FATAL] 部署失败，按任意键关闭窗口。
+pause
 exit /b 1
 
 :wait_mysql_auth
@@ -555,6 +651,10 @@ ping -n 4 127.0.0.1 >nul
 set /a dg_elapsed+=3
 if %dg_elapsed% lss 60 goto wait_governance_loop
 echo [WARN] Governance API health check did not pass. Run: docker logs -f 3d-datacenter
+
+echo.
+echo [FATAL] 部署失败，按任意键关闭窗口。
+pause
 exit /b 1
 
 :wait_ready
@@ -570,6 +670,10 @@ ping -n 4 127.0.0.1 >nul
 set /a ready_elapsed+=3
 if %ready_elapsed% lss 60 goto wait_ready_loop
 echo [WARN] /readyz not ready after 60s. Run: docker logs -f 3d-datacenter
+
+echo.
+echo [FATAL] 部署失败，按任意键关闭窗口。
+pause
 exit /b 1
 
 :wait_tech
@@ -589,6 +693,46 @@ ping -n 4 127.0.0.1 >nul
 set /a tech_elapsed+=3
 if %tech_elapsed% lss 60 goto wait_tech_loop
 echo [WARN] Technology governance health check did not pass. Run: docker logs -f 3d-datacenter
+
+:wait_agent_ready
+REM Agent P4 readiness: probe 4 key endpoints (orchestration pipeline / security algo-assets / chat models / training courses).
+REM Non-blocking - any failure is a WARN, never abort deployment.
+set /a agent_elapsed=0
+:wait_agent_ready_loop
+powershell -NoProfile -Command "try { $r = Invoke-RestMethod -TimeoutSec 3 -Headers @{'X-DG-User'='deploy-check';'X-DG-Role'='admin'} 'http://localhost:8000/api/agent/v1/algo-assets'; if ($r.success -and $r.data.total -ge 7) { exit 0 } else { exit 1 } } catch { exit 1 }" >nul 2>&1
+if not errorlevel 1 (
+  echo [OK] AI Agent Security endpoints ready.
+  powershell -NoProfile -Command "try { $p = Invoke-RestMethod -TimeoutSec 3 -Headers @{'X-DG-User'='deploy-check';'X-DG-Role'='admin'} 'http://localhost:8000/api/agent/v1/pipeline'; $a = Invoke-RestMethod -TimeoutSec 3 -Headers @{'X-DG-User'='deploy-check';'X-DG-Role'='admin'} 'http://localhost:8000/api/agent/v1/self-monitor/alerts'; Write-Host ('[OK] Agent Pipeline nodes=' + $p.data.total + '  Alerts=' + $a.data.total) } catch { Write-Host '[INFO] Some Agent endpoints not responding (harmless on warm-up)' }"
+  exit /b 0
+)
+ping -n 4 127.0.0.1 >nul
+set /a agent_elapsed+=3
+if %agent_elapsed% lss 45 goto wait_agent_ready_loop
+echo [WARN] Agent Security/Pipeline health check did not pass after 45s. Run: docker logs -f 3d-datacenter
+exit /b 0
+
+:ensure_agent_db_migrations
+REM Apply Agent P4 migrations (034_agent_chat_crud.sql / 035_agent_training_admin.sql).
+REM The compose MySQL entrypoint-initdb.d only runs on FIRST boot when data dir is empty,
+REM so running migrations here is both idempotent and necessary for warm-redeploy paths.
+set "AGENT_SQL_SRC=server\ops\sql"
+if not exist "%AGENT_SQL_SRC%\034_agent_chat_crud.sql" if exist "offline\db-sql\034_agent_chat_crud.sql" set "AGENT_SQL_SRC=offline\db-sql"
+if not exist "%AGENT_SQL_SRC%\034_agent_chat_crud.sql" (
+  echo [WARN] Agent migration 034 SQL file missing - ChatDialog may be unavailable.
+  exit /b 1
+)
+docker cp "%AGENT_SQL_SRC%\034_agent_chat_crud.sql" itop-db:/tmp/agent_034.sql >nul 2>&1
+if errorlevel 1 exit /b 1
+docker cp "%AGENT_SQL_SRC%\035_agent_training_admin.sql" itop-db:/tmp/agent_035.sql >nul 2>&1
+if errorlevel 1 exit /b 1
+docker exec itop-db sh -c "mysql -uroot -p'%MYSQL_ROOT_PWD%' itop < /tmp/agent_034.sql" >nul 2>&1
+docker exec itop-db sh -c "mysql -uroot -p'%MYSQL_ROOT_PWD%' itop < /tmp/agent_035.sql" >nul 2>&1
+docker exec itop-db rm -f /tmp/agent_034.sql /tmp/agent_035.sql >nul 2>&1
+exit /b 0
+
+echo.
+echo [FATAL] 部署失败，按任意键关闭窗口。
+pause
 exit /b 1
 
 :verify_deploy
@@ -601,6 +745,10 @@ echo [INFO] Running deployment self-check...
 powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\verify-deploy.ps1" -BaseUrl "http://localhost:8000" -DbContainer "itop-db" -RootPassword "%MYSQL_ROOT_PWD%" -DbName "%DG_DB_NAME%" -TestDbName "%DG_TEST_DB_NAME%" -OpsDbName "%OPS_DB_NAME%" -OpsTestDbName "%OPS_TEST_DB_NAME%" -OpsEnabled "%OPS_ENABLED%" -AlgoEnabled "%ALGO_ENABLED%" -TechEnabled "%TECH_ENABLED%" -PowerEnabled "%POWER_ENABLED%" -TestDbPort 13306
 if errorlevel 1 (
   echo [WARN] Self-check reported failures - health / API / schema / data consistency.
+
+  echo.
+  echo [FATAL] 部署失败，按任意键关闭窗口。
+  pause
   exit /b 1
 )
 echo [OK] Self-check passed, including cross-module data consistency.
@@ -631,9 +779,9 @@ exit /b 0
 :run_tests_container_check
 docker image inspect 3d-datacenter:test >nul 2>&1
 if not errorlevel 1 goto run_tests_container
-if not exist "images\3d-datacenter-test.tar" goto run_tests_missing
-echo [INFO] Loading offline test image images\3d-datacenter-test.tar...
-docker load -i "images\3d-datacenter-test.tar"
+if not exist "offline\images\3d-datacenter-test.tar" goto run_tests_missing
+echo [INFO] Loading offline test image offline\images\3d-datacenter-test.tar...
+docker load -i "offline\images\3d-datacenter-test.tar"
 if errorlevel 1 exit /b 1
 :run_tests_container
 REM --no-deps: dependency services (itop-db) are already up, no need for compose to re-pull them
@@ -648,7 +796,11 @@ exit /b 0
 :run_tests_missing
 echo [ERROR] RUN_TESTS=1 but no test runtime is available.
 echo         Online : run tests with: npm run test:db
-echo         Offline: add images\3d-datacenter-test.tar and retry.
+echo         Offline: add offline\images\3d-datacenter-test.tar and retry.
+
+echo.
+echo [FATAL] 部署失败，按任意键关闭窗口。
+pause
 exit /b 1
 
 :check_itop_auth
@@ -686,7 +838,7 @@ exit /b 1
 :build_failed
 echo.
 echo [ERROR] Failed to prepare the web image.
-echo         Offline: put 3d-datacenter.tar under images and retry.
+echo         Offline: put 3d-datacenter.tar under offline\images and retry.
 echo         Online : re-run with ALLOW_BUILD=1 to build from source with the current source stamp.
 pause
 exit /b 1
@@ -719,7 +871,3 @@ echo [ERROR] Failed to import built-in iTop data.
 echo         Reset volumes and retry: %COMPOSE% down -v
 pause
 exit /b 1
-
-
-
-

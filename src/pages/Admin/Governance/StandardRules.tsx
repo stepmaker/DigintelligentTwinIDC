@@ -228,14 +228,19 @@ const StandardRules: React.FC = () => {
       title: '类型',
       dataIndex: 'ruleType',
       width: 110,
+      valueType: 'select',
       valueEnum: {
         required: { text: '必填' },
         unique: { text: '唯一' },
         range: { text: '数值区间' },
         regex: { text: '正则' },
+        enum: { text: '值域' },
         cross_source: { text: '跨源一致' },
         timeliness: { text: '时效性' },
         accessibility: { text: '可访问性' },
+      },
+      fieldProps: {
+        options: RULE_TYPE_OPTIONS,
       },
       render: (_, record) => (
         <Tag color={RULE_TYPE_META[record.ruleType]?.color}>

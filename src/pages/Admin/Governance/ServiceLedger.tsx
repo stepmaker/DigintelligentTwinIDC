@@ -47,6 +47,16 @@ const QUALITY_TAG: Record<string, { color: string; text: string }> = {
   fail: { color: 'red', text: '失败' },
 };
 
+const SERVICE_STATUS_LABEL: Record<string, string> = {
+  online: '在线',
+  offline: '离线',
+  warning: '告警',
+  error: '错误',
+  unknown: '未知',
+  healthy: '健康',
+  unhealthy: '异常',
+};
+
 interface LedgerSort {
   [key: string]: 'ascend' | 'descend' | null;
 }
@@ -204,7 +214,7 @@ const ServiceLedger: React.FC = () => {
       dataIndex: 'status',
       width: 100,
       hideInSearch: true,
-      render: (_, record) => record.status || '-',
+      render: (_, record) => record.status ? SERVICE_STATUS_LABEL[record.status] ?? record.status : '-',
     },
     {
       title: '负责人',

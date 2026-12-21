@@ -107,7 +107,7 @@ const Notification: React.FC = () => {
         showIcon
         style={{ marginBottom: 16 }}
         message="通知渠道说明"
-        description="当前阶段仅站内消息实际生效；邮件与 Webhook 为预留通道，配置项保存在浏览器本地，后续接入真实通知服务时由服务端读取。"
+        description="当前阶段仅站内消息实际生效；邮件与第三方回调为预留通道，配置项保存在浏览器本地，后续接入真实通知服务时由服务端读取。"
       />
 
       <Form form={form} layout="vertical" initialValues={config}>
@@ -124,7 +124,7 @@ const Notification: React.FC = () => {
 
               <Form.Item
                 label="邮件通知"
-                extra="依赖 SMTP 服务，接入后生效"
+                extra="依赖邮件传输服务，接入后生效"
               >
                 <Space>
                   <Switch
@@ -163,8 +163,8 @@ const Notification: React.FC = () => {
           </Col>
         </Row>
 
-        <Card title="Webhook" style={{ marginTop: 16 }}>
-          <Form.Item label="Webhook 通知">
+        <Card title="网络钩子" style={{ marginTop: 16 }}>
+          <Form.Item label="网络钩子通知">
             <Space>
               <Switch
                 checked={webhookEnabled}

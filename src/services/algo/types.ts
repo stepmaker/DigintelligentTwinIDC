@@ -559,7 +559,32 @@ export interface AlgoExplainLatest {
   exists: boolean;
   requiresExplain: boolean;
   riskLevel: number;
+  retentionDaysLeft: number | null;
   latest: AlgoExplainRow | null;
+}
+
+export interface AlgoExplainAuditItem {
+  assetCode: string;
+  modelName: string;
+  version: string;
+  riskLevel: number;
+  lifecycleStatus: string;
+  requiresExplain: boolean;
+  hasExplain: boolean;
+  explainTime: string | null;
+  method: string | null;
+  checksum: string | null;
+  topkCount: number;
+  retentionDaysLeft: number | null;
+  /** 一级风险且缺失归因 → 门禁阻断 */
+  blocker: boolean;
+}
+
+export interface AlgoExplainAudit {
+  total: number;
+  withExplain: number;
+  missing: number;
+  items: AlgoExplainAuditItem[];
 }
 
 /** ---------------- A4 评估漂移与审计回溯 ---------------- */

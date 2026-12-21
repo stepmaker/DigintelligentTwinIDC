@@ -30,6 +30,13 @@ const SCOPE_LABEL: Record<DataScope['type'], string> = {
   teams: '指定班组',
 };
 
+const ROLE_LABEL: Record<string, string> = {
+  admin: '系统管理员',
+  engineer: '数据工程师',
+  operator: '运维操作员',
+  viewer: '只读用户',
+};
+
 const PermissionList: React.FC = () => {
   const { hasPerm } = usePermission();
   const canWrite = hasPerm(PERMISSIONS.ADMIN_WRITE);
@@ -89,7 +96,7 @@ const PermissionList: React.FC = () => {
       title: '角色',
       dataIndex: 'role',
       width: 110,
-      render: (role: string) => <Tag color="blue">{role}</Tag>,
+      render: (role: string) => <Tag color="blue">{ROLE_LABEL[role] || role}</Tag>,
     },
     {
       title: '权限范围',
@@ -192,7 +199,7 @@ const PermissionList: React.FC = () => {
             </Form.Item>
           )}
           <Space style={{ color: 'rgba(0,0,0,0.45)', fontSize: 12 }}>
-            保存后需重新登录（或刷新页面）使 currentUser 重新加载。
+            保存后需重新登录（或刷新页面）使当前用户信息重新加载。
           </Space>
         </Form>
       </Modal>

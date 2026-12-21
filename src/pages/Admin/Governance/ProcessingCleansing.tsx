@@ -48,16 +48,35 @@ import {
   type CleanRunResult,
 } from '@/services/governance/processing';
 
+const RULE_TYPE_LABEL: Record<string, string> = {
+  trim: '去首尾空格',
+  upper: '转大写',
+  lower: '转小写',
+  ip_normalize: 'IPv4 归一化',
+  default_value: '空值填充',
+  regex_replace: '正则替换',
+  enum_map: '枚举映射',
+  truncate: '超长截断',
+  replace: '文本替换',
+};
+
+const STATUS_LABEL: Record<string, string> = {
+  success: '成功',
+  failed: '失败',
+  running: '执行中',
+  pending: '等待中',
+};
+
 const RULE_TYPE_OPTIONS = [
-  { label: '去首尾空格 trim', value: 'trim' },
-  { label: '转大写 upper', value: 'upper' },
-  { label: '转小写 lower', value: 'lower' },
-  { label: 'IPv4 归一化 ip_normalize', value: 'ip_normalize' },
-  { label: '空值填充 default_value', value: 'default_value' },
-  { label: '正则替换 regex_replace', value: 'regex_replace' },
-  { label: '枚举映射 enum_map', value: 'enum_map' },
-  { label: '超长截断 truncate', value: 'truncate' },
-  { label: '文本替换 replace', value: 'replace' },
+  { label: '去首尾空格', value: 'trim' },
+  { label: '转大写', value: 'upper' },
+  { label: '转小写', value: 'lower' },
+  { label: 'IPv4 归一化', value: 'ip_normalize' },
+  { label: '空值填充', value: 'default_value' },
+  { label: '正则替换', value: 'regex_replace' },
+  { label: '枚举映射', value: 'enum_map' },
+  { label: '超长截断', value: 'truncate' },
+  { label: '文本替换', value: 'replace' },
 ];
 
 const FIELD_LABELS = Object.fromEntries(ASSET_FIELD_OPTIONS.map((item) => [item.value, item.label]));
@@ -296,7 +315,12 @@ const ProcessingCleansing: React.FC = () => {
       title: '最近结果',
       dataIndex: 'lastStatus',
       width: 100,
-      render: (value: string | null) => value ? <Tag color={value === 'success' ? 'green' : 'red'}>{value}</Tag> : '-',
+      render: (value: string | null) =>
+        value ? (
+          <Tag color={value === 'success' ? 'green' : value === 'failed' ? 'red' : 'blue'}>
+            {STATUS_LABEL[value] ?? value}
+          </Tag>
+        ) : '-',
     },
     { title: '上次执行', dataIndex: 'lastRunAt', width: 170, render: (value: string) => value || '-' },
     {
@@ -319,7 +343,7 @@ const ProcessingCleansing: React.FC = () => {
 
   const ruleColumns = [
     { title: '顺序', dataIndex: 'sortNo', width: 70 },
-    { title: '规则类型', dataIndex: 'ruleType', width: 170, render: (value: string) => <Tag color="purple">{value}</Tag> },
+    { title: '规则类型', dataIndex: 'ruleType', width: 170, render: (value: string) => <Tag color="purple">{RULE_TYPE_LABEL[value] ?? value}</Tag> },
     { title: '目标字段', dataIndex: 'targetField', width: 170, render: (value: string) => FIELD_LABELS[value] || value },
     {
       title: '参数',
@@ -399,7 +423,7 @@ const ProcessingCleansing: React.FC = () => {
           style={{ marginTop: 16 }}
           extra={
             <Space>
-              <Button icon={<ThunderboltOutlined />} loading={running} onClick={() => handleRun(selectedJob, true)} disabled={!rules.some((rule) => rule.status === 1)}>Dry-Run 预演</Button>
+              <Button icon={<ThunderboltOutlined />} loading={running} onClick={() => handleRun(selectedJob, true)} disabled={!rules.some((rule) => rule.status === 1)}>预演</Button>
               <Button type="primary" icon={<PlayCircleOutlined />} loading={running} onClick={() => handleRun(selectedJob, false)} disabled={!rules.some((rule) => rule.status === 1)}>立即执行</Button>
               <Button icon={<PlusOutlined />} onClick={openCreateRule}>新增规则</Button>
             </Space>
@@ -429,7 +453,7 @@ const ProcessingCleansing: React.FC = () => {
                       { title: '变更资产', dataIndex: 'changed', width: 100 },
                       { title: '变更字段', dataIndex: 'changeCount', width: 100, render: (value: number, row) => value ?? row.changes?.reduce((sum, item) => sum + item.changes.length, 0) ?? '-' },
                       { title: '操作人', dataIndex: 'operator', width: 100 },
-                      { title: '状态', dataIndex: 'status', width: 90, render: (value: string) => <Tag color={value === 'success' ? 'green' : 'default'}>{value || 'success'}</Tag> },
+                      { title: '状态', dataIndex: 'status', width: 90, render: (value: string) => <Tag color={value === 'success' ? 'green' : 'default'}>{STATUS_LABEL[value || 'success'] ?? value}</Tag> },
                       { title: '操作', key: 'action', width: 110, render: (_: unknown, row: CleanRunResult) => <Button type="link" size="small" onClick={() => showResult(row)}>变更明细</Button> },
                     ]}
                     pagination={{ current: historyPage, pageSize: 10, total: historyTotal, onChange: setHistoryPage }}

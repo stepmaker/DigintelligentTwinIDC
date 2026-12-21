@@ -38,9 +38,9 @@ export const COLLECT_MODE_OPTIONS = [
 ];
 
 export const COLLECT_CLASS_OPTIONS = [
-  { label: '机柜 Rack', value: 'Rack' },
-  { label: '服务器 Server', value: 'Server' },
-  { label: '网络设备 NetworkDevice', value: 'NetworkDevice' },
+  { label: '机柜', value: 'Rack' },
+  { label: '服务器', value: 'Server' },
+  { label: '网络设备', value: 'NetworkDevice' },
 ];
 
 /** §8.8 分类分级选项：L1 公开 / L2 内部 / L3 敏感 / L4 核心 */
@@ -208,15 +208,15 @@ export function batchUnbindTag(tagId: number, metadataIds: number[]) {
 
 // ==================== 外部导入 ====================
 export const IMPORT_ENTITY_OPTIONS = [
-  { label: '机房 Datacenter', value: 'datacenter' },
-  { label: '机柜 Cabinet', value: 'cabinet' },
-  { label: '服务器 Server', value: 'server' },
-  { label: '网络设备 NetworkDevice', value: 'network_device' },
+  { label: '机房', value: 'datacenter' },
+  { label: '机柜', value: 'cabinet' },
+  { label: '服务器', value: 'server' },
+  { label: '网络设备', value: 'network_device' },
 ];
 
 export const IMPORT_MODE_OPTIONS = [
-  { label: '覆盖更新 upsert', value: 'upsert' },
-  { label: '仅新增 insert_only', value: 'insert_only' },
+  { label: '覆盖更新', value: 'upsert' },
+  { label: '仅新增', value: 'insert_only' },
 ];
 
 export function getImportTemplates() {

@@ -973,7 +973,7 @@ const MetadataCollect: React.FC = () => {
         type="info"
         showIcon
         message="采集说明"
-        description="仅调用 iTop REST core/check 与 core/get；密钥取自数据源配置的环境变量，不在治理库中保存明文。"
+        description="通过 iTop REST 接口 core/check 和 core/get 完成数据采集；所有密钥均从数据源配置的环境变量读取，治理库中不保存任何明文凭证。"
         style={{ marginBottom: 16 }}
       />
 

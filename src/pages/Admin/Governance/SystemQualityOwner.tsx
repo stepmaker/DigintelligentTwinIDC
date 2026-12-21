@@ -37,6 +37,13 @@ import {
 const DIMENSION_LABEL = Object.fromEntries(QUALITY_DIMENSION_OPTIONS.map((item) => [item.value, item.label]));
 const REMEDIATION_STATUS = { 0: '待整改', 1: '整改中', 2: '已完成' } as const;
 const REMEDIATION_COLOR: Record<number, string> = { 0: 'orange', 1: 'blue', 2: 'green' };
+const CYCLE_LABEL: Record<string, string> = {
+  daily: '日度',
+  weekly: '周度',
+  monthly: '月度',
+  quarterly: '季度',
+  yearly: '年度',
+};
 
 const ENTITY_OPTIONS = [
   { label: '机房', value: 'datacenter' },
@@ -132,7 +139,7 @@ const SystemQualityOwner: React.FC = () => {
     },
     { title: '责任人', dataIndex: 'owner', width: 120 },
     { title: '备岗', dataIndex: 'backupOwner', width: 110 },
-    { title: '周期', dataIndex: 'cycle', width: 100, hideInSearch: true },
+    { title: '周期', dataIndex: 'cycle', width: 100, hideInSearch: true, render: (v) => CYCLE_LABEL[v] ?? v },
     { title: '目标分', dataIndex: 'targetScore', width: 100, hideInSearch: true },
     {
       title: '状态',
@@ -312,7 +319,7 @@ const SystemQualityOwner: React.FC = () => {
             <Input placeholder="张三" />
           </Form.Item>
           <Form.Item name="backupOwner" label="备岗责任人"><Input /></Form.Item>
-          <Form.Item name="cycle" label="整改周期"><Input placeholder="monthly" /></Form.Item>
+          <Form.Item name="cycle" label="整改周期"><Input placeholder="如：月度 monthly" /></Form.Item>
           <Form.Item name="targetScore" label="目标质量分"><InputNumber style={{ width: '100%' }} min={0} max={100} /></Form.Item>
           <Form.Item name="status" label="状态">
             <Select options={[{ label: '启用', value: 1 }, { label: '停用', value: 0 }]} />

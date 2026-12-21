@@ -1,6 +1,11 @@
 /** A3 可解释归因服务 */
 import { algoRequest } from './client';
-import type { AlgoExplainRow, AlgoExplainTopKItem, AlgoExplainLatest } from './types';
+import type {
+  AlgoExplainAudit,
+  AlgoExplainRow,
+  AlgoExplainTopKItem,
+  AlgoExplainLatest,
+} from './types';
 
 export interface SubmitExplainInput {
   algoCode: string;
@@ -31,4 +36,9 @@ export function listExplains(algoCode: string) {
 
 export function getExplainLatest(algoCode: string) {
   return algoRequest<AlgoExplainLatest>(`/explain/${algoCode}/latest`);
+}
+
+/** 全局归因健康度审计 */
+export function getExplainAudit() {
+  return algoRequest<AlgoExplainAudit>('/explain/audit');
 }

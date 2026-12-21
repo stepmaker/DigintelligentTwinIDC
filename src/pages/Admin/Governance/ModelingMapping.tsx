@@ -36,6 +36,19 @@ const FALLBACK_CLASS_OPTIONS = ['Rack', 'Server', 'NetworkDevice'].map(
     value,
   }),
 );
+const DATA_TYPE_LABEL: Record<string, string> = {
+  string: '字符串',
+  number: '数值',
+  datetime: '时间',
+  boolean: '布尔',
+};
+const TRANSFORM_LABEL: Record<string, string> = {
+  none: '无',
+  trim: '去空格',
+  upper: '转大写',
+  lower: '转小写',
+  itop_status: 'iTop状态映射',
+};
 const FALLBACK_DATA_TYPES = ['string', 'number', 'datetime', 'boolean'];
 const FALLBACK_TRANSFORMS = ['none', 'trim', 'upper', 'lower', 'itop_status'];
 
@@ -51,21 +64,22 @@ const rowColumns: TableColumnsType<MappingFormValues> = [
   { title: '本地字段', dataIndex: 'localField', width: 150 },
   { title: 'iTop 字段', dataIndex: 'itopField', width: 150 },
   {
-    title: 'dataType',
+    title: '数据类型',
     dataIndex: 'dataType',
     width: 100,
+    render: (v) => DATA_TYPE_LABEL[v] ?? v,
   },
   {
-    title: 'required',
+    title: '必填',
     dataIndex: 'required',
     width: 90,
     render: (_, record) => (record.required ? <Tag color="red">是</Tag> : '否'),
   },
   {
-    title: 'transform',
+    title: '转换规则',
     dataIndex: 'transform',
-    width: 90,
-    render: (_, record) => record.transform || 'none',
+    width: 110,
+    render: (v) => TRANSFORM_LABEL[v || 'none'] ?? (v || '无'),
   },
 ];
 
@@ -132,10 +146,10 @@ const ModelingMapping: React.FC = () => {
   }));
   const dataTypeOptions = (
     constants?.dataTypes?.length ? constants.dataTypes : FALLBACK_DATA_TYPES
-  ).map((value) => ({ label: value, value }));
+  ).map((value) => ({ label: DATA_TYPE_LABEL[value] ?? value, value }));
   const transformOptions = (
     constants?.transforms?.length ? constants.transforms : FALLBACK_TRANSFORMS
-  ).map((value) => ({ label: value, value }));
+  ).map((value) => ({ label: TRANSFORM_LABEL[value] ?? value, value }));
   const itopFieldOptions =
     itopClass && constants?.itopFieldsByClass?.[itopClass]
       ? constants.itopFieldsByClass[itopClass].map((value) => ({
@@ -239,13 +253,14 @@ const ModelingMapping: React.FC = () => {
       width: 150,
     },
     {
-      title: 'dataType',
+      title: '数据类型',
       dataIndex: 'dataType',
       width: 100,
       hideInSearch: true,
+      render: (v) => DATA_TYPE_LABEL[v] ?? v,
     },
     {
-      title: 'required',
+      title: '必填',
       dataIndex: 'required',
       width: 80,
       hideInSearch: true,
@@ -253,11 +268,11 @@ const ModelingMapping: React.FC = () => {
         record.required ? <Tag color="red">是</Tag> : '否',
     },
     {
-      title: 'transform',
+      title: '转换规则',
       dataIndex: 'transform',
-      width: 90,
+      width: 110,
       hideInSearch: true,
-      render: (_, record) => record.transform || 'none',
+      render: (v) => TRANSFORM_LABEL[v || 'none'] ?? (v || '无'),
     },
     {
       title: '版本',
@@ -494,7 +509,7 @@ const ModelingMapping: React.FC = () => {
                   >
                     {dataTypeOptions.map((opt) => (
                       <option key={opt.value} value={opt.value}>
-                        {opt.value}
+                        {opt.label}
                       </option>
                     ))}
                   </select>
@@ -531,7 +546,7 @@ const ModelingMapping: React.FC = () => {
                   >
                     {transformOptions.map((opt) => (
                       <option key={opt.value} value={opt.value}>
-                        {opt.value}
+                        {opt.label}
                       </option>
                     ))}
                   </select>

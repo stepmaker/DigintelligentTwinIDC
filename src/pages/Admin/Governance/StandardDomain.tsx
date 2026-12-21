@@ -36,6 +36,95 @@ const RANGE_TYPE_LABEL: Record<string, string> = {
   date: '日期',
 };
 
+/** 枚举值 → 中文翻译（后端存英文技术标识，UI 展示中文语义） */
+const DOMAIN_VALUE_LABELS: Record<string, string> = {
+  // 电力 / 网络设备状态
+  online: '在线',
+  offline: '离线',
+  warning: '告警',
+  error: '错误',
+  active: '活跃',
+  inactive: '非活跃',
+  faulty: '故障',
+  fault: '故障',
+  disabled: '禁用',
+  up: '启用',
+  down: '禁用',
+  normal: '正常',
+  // 供电回路
+  A: 'A路',
+  B: 'B路',
+  // 电力节点类型
+  utility: '市电',
+  ups: 'UPS',
+  pdu: 'PDU',
+  device: '设备',
+  // 线缆类型
+  Cat5e: '超五类',
+  Cat6: '六类',
+  Cat6a: '超六类',
+  Cat7: '七类',
+  SingleModeFiber: '单模光纤',
+  MultiModeFiber: '多模光纤',
+  DAC: 'DAC',
+  AOC: 'AOC',
+  PowerCable: '电源线',
+  // 连接类型
+  network: '网络',
+  power: '电力',
+  management: '管理',
+  storage: '存储',
+  stack: '堆叠',
+  // iTop 生命周期
+  stock: '库存',
+  implementation: '实施中',
+  production: '生产中',
+  obsolete: '已淘汰',
+  // 设备类型
+  switch: '交换机',
+  router: '路由器',
+  server: '服务器',
+  storage: '存储',
+  firewall: '防火墙',
+  loadbalancer: '负载均衡',
+  other: '其他',
+  // 设备运行状态
+  maintenance: '维护中',
+  retired: '已退役',
+  in_use: '使用中',
+  idle: '空闲',
+  // 机房设施
+  crac: '精密空调',
+  sensor: '传感器',
+  door: '门',
+  camera: '摄像头',
+  fire_extinguisher: '灭火器',
+  // 机房区域
+  zone: '区域',
+  hot_aisle: '热通道',
+  cold_aisle: '冷通道',
+  restricted: '限制区',
+  // 端口连接
+  connected: '已连接',
+  disconnected: '未连接',
+  // 接口类型
+  RJ45: 'RJ45',
+  SFP: 'SFP',
+  'SFP+': 'SFP+',
+  QSFP: 'QSFP',
+  'QSFP+': 'QSFP+',
+  QSFP28: 'QSFP28',
+  FC: 'FC',
+  USB: 'USB',
+  Console: '控制台',
+  // 其他
+  'N/A': '不适用',
+};
+
+const translateEnumValue = (value: string) => DOMAIN_VALUE_LABELS[value] ?? value;
+const translateEnumValues = (values?: string[]) =>
+  (values || []).map(translateEnumValue);
+
 const entityLabel = (value: string) =>
   ENTITY_OPTIONS.find((item) => item.value === value)?.label ?? value;
 
@@ -125,10 +214,11 @@ const StandardDomain: React.FC = () => {
       hideInSearch: true,
       render: (_, record) => {
         if (record.rangeType === 'enum') {
+          const translated = translateEnumValues(record.enumValues);
           return (
             <Space size={4} wrap>
-              {(record.enumValues || []).map((value) => (
-                <Tag key={value}>{value}</Tag>
+              {translated.map((value, idx) => (
+                <Tag key={`${record.rangeCode}-${idx}`}>{value}</Tag>
               ))}
             </Space>
           );

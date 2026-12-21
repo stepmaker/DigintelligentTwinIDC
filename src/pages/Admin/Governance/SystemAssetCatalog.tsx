@@ -66,7 +66,10 @@ const SystemAssetCatalog: React.FC = () => {
       dataIndex: 'dataLevel',
       width: 100,
       valueEnum: Object.fromEntries(DATA_LEVEL_OPTIONS.map((item) => [item.value, { text: item.label }])),
-      render: (_, record) => <Tag color={LEVEL_COLOR[record.dataLevel]}>{record.dataLevel}</Tag>,
+      render: (_, record) => {
+        const item = DATA_LEVEL_OPTIONS.find((o) => o.value === record.dataLevel);
+        return <Tag color={LEVEL_COLOR[record.dataLevel]}>{item?.label ?? record.dataLevel}</Tag>;
+      },
     },
     { title: '资产编码', dataIndex: 'assetCode', width: 170, copyable: true },
     { title: '资产名称', dataIndex: 'assetName', width: 180 },

@@ -36,7 +36,20 @@ import {
   type SysRole,
 } from '@/services/governance/map';
 
-const SCOPE_TYPE_OPTIONS = [{ label: '机房 datacenter', value: 'datacenter' }];
+const SCOPE_TYPE_LABEL: Record<string, string> = {
+  datacenter: '机房',
+  cabinet: '机柜',
+  device: '设备',
+};
+const SCOPE_TYPE_OPTIONS = Object.entries(SCOPE_TYPE_LABEL).map(([value, label]) => ({ label, value }));
+
+const ROLE_CODE_LABEL: Record<string, string> = {
+  admin: '系统管理员',
+  engineer: '数据工程师',
+  operator: '运维操作员',
+  viewer: '只读用户',
+  audit: '审计员',
+};
 
 const AuditPermissions: React.FC = () => {
   useGovernanceIdentity();
@@ -195,7 +208,7 @@ const AuditPermissions: React.FC = () => {
           <Space size={4} wrap>
             {value.map((code) => (
               <Tag key={code} color="geekblue">
-                {code}
+                {ROLE_CODE_LABEL[code] ?? code}
               </Tag>
             ))}
           </Space>
@@ -211,7 +224,7 @@ const AuditPermissions: React.FC = () => {
       title: '范围类型',
       dataIndex: 'scopeType',
       width: 130,
-      render: (value: string) => <Tag color="purple">{value}</Tag>,
+      render: (value: string) => <Tag color="purple">{SCOPE_TYPE_LABEL[value] ?? value}</Tag>,
     },
     { title: '范围值', dataIndex: 'scopeValue', width: 160 },
     {
@@ -257,7 +270,7 @@ const AuditPermissions: React.FC = () => {
         type="info"
         showIcon
         message="数据权限"
-        description="以 dg_sys_role / dg_sys_permission 为准管理治理权限点，并按用户配置机房数据范围。非 admin 角色仅能看到授权机房的数据，越权查询返回空集。"
+        description="治理权限点以系统角色表和权限表为准进行管理，并按用户配置机房数据范围。非系统管理员角色仅能看到授权机房的数据，越权查询返回空集。"
         style={{ marginBottom: 16 }}
       />
 

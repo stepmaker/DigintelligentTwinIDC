@@ -66,7 +66,10 @@ const SystemClassification: React.FC = () => {
       dataIndex: 'dataLevel',
       width: 100,
       valueEnum: Object.fromEntries(DATA_LEVEL_OPTIONS.map((item) => [item.value, { text: item.label }])),
-      render: (_, record) => <Tag color={LEVEL_COLOR[record.dataLevel]}>{record.dataLevel}</Tag>,
+      render: (_, record) => {
+        const item = DATA_LEVEL_OPTIONS.find((o) => o.value === record.dataLevel);
+        return <Tag color={LEVEL_COLOR[record.dataLevel]}>{item?.label ?? record.dataLevel}</Tag>;
+      },
     },
     { title: '条目编码', dataIndex: 'classCode', width: 170, copyable: true },
     {
@@ -134,7 +137,7 @@ const SystemClassification: React.FC = () => {
   ];
 
   return (
-    <PageContainer subTitle="L1–L4 分类分级、敏感识别、脱敏策略与风险监测（衔接 §8.8）">
+    <PageContainer subTitle="L1–L4 分类分级、敏感识别、脱敏策略与风险监测">
       <ProTable<DataClass, DataClassQuery>
         rowKey="id"
         actionRef={actionRef}
@@ -177,8 +180,8 @@ const SystemClassification: React.FC = () => {
           <Form.Item name="targetType" label="分类对象" rules={[{ required: true }]}>
             <Select options={[{ label: '实体', value: 'entity' }, { label: '字段', value: 'field' }, { label: '服务', value: 'service' }]} />
           </Form.Item>
-          <Form.Item name="entityCode" label="实体编码"><Input placeholder="device" /></Form.Item>
-          <Form.Item name="fieldCode" label="字段编码"><Input placeholder="management_ip" /></Form.Item>
+          <Form.Item name="entityCode" label="实体编码"><Input placeholder="如：device / server / cabinet" /></Form.Item>
+          <Form.Item name="fieldCode" label="字段编码"><Input placeholder="如：management_ip / asset_name" /></Form.Item>
           <Form.Item name="dataLevel" label="数据分级" rules={[{ required: true }]}>
             <Select options={DATA_LEVEL_OPTIONS} />
           </Form.Item>

@@ -50,6 +50,9 @@ const TAG_GROUP_OPTIONS = [
 const groupLabel = (value?: string | null) =>
   TAG_GROUP_OPTIONS.find((item) => item.value === value)?.label ?? value ?? '-';
 
+const colorLabel = (value?: string | null) =>
+  TAG_COLOR_OPTIONS.find((item) => item.value === value)?.label ?? value ?? '默认';
+
 const MetadataTags: React.FC = () => {
   useGovernanceIdentity();
   const { hasPerm } = usePermission();
@@ -189,7 +192,7 @@ const MetadataTags: React.FC = () => {
       width: 120,
       hideInSearch: true,
       render: (_, record) => (
-        <Tag color={record.color || undefined}>{record.color || '默认'}</Tag>
+        <Tag color={record.color || undefined}>{colorLabel(record.color)}</Tag>
       ),
     },
     {

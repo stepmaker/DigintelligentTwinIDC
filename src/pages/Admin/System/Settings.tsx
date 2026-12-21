@@ -163,7 +163,7 @@ const Settings: React.FC = () => {
                 )}
               </Descriptions.Item>
               <Descriptions.Item label="运行模式">
-                {snapshot.nodeEnv}
+                {snapshot.nodeEnv === 'production' ? '生产模式' : snapshot.nodeEnv === 'development' ? '开发模式' : snapshot.nodeEnv || '—'}
               </Descriptions.Item>
               <Descriptions.Item label="配置获取时间">
                 {snapshot.updatedAt?.replace('T', ' ').slice(0, 19) || '—'}

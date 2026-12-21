@@ -106,7 +106,7 @@ const MenuList: React.FC = () => {
         showIcon
         style={{ marginBottom: 16 }}
         message="菜单管理（树形 · 按角色配置）"
-        description="菜单结构来自 config/routes.ts；此处按「用户管理」中的角色分别控制菜单显隐，配置保存到后端并持久化。对应角色账号重新登录或刷新页面后，左侧导航不再展示被隐藏的菜单；直接访问 URL 仍受路由 access 守卫约束。"
+        description="菜单结构来自系统路由配置；此处按「用户管理」中的角色分别控制菜单显隐，配置保存到后端并持久化。对应角色账号重新登录或刷新页面后，左侧导航不再展示被隐藏的菜单；直接访问网址仍受路由权限守卫约束。"
       />
       <Card
         title="菜单树"
@@ -134,7 +134,7 @@ const MenuList: React.FC = () => {
           </Space>
           <Typography.Text type="secondary" style={{ fontSize: 12 }}>
             每个角色的菜单显隐独立保存、互不影响；修改即时写入后端
-            （data/menu-visibility.json），容器重建后依然保留。
+            （menu-visibility 持久化文件），容器重建后依然保留。
           </Typography.Text>
           <Spin spinning={loading}>
             <Tree
